@@ -1,2 +1,335 @@
-test
-  indent
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamery Rokytnice nad Jizerou</title>
+<style>
+:root{--bg:#0f1418;--card:#182027;--ink:#e8eef2;--mut:#8a99a6;--acc:#3fa9f5;--live:#e4002b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #26313a;position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:20px;margin:0}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctl label{color:var(--mut);font-size:13px}
+select,button{background:var(--card);color:var(--ink);border:1px solid #2e3a44;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:var(--acc)}
+#grid{display:grid;gap:12px;padding:14px 18px;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+@media(max-width:700px){header{position:static}}
+@media(max-width:900px){#grid{--cols:2!important}}
+@media(max-width:560px){#grid{--cols:1!important}}
+.cam{background:var(--card);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.view{position:relative;aspect-ratio:16/9;background:#000}
+.view iframe,.view img,.view video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;padding:10px}
+.cam.bad .err{display:flex}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 10px}
+.bar .n{flex:1;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11px;padding:2px 6px;border-radius:4px;background:#2a3540;color:var(--mut)}
+.tag.live{background:var(--live);color:#fff}
+.bar a,.bar button{font-size:12px;padding:3px 8px;color:var(--mut);text-decoration:none;border:1px solid #2e3a44;border-radius:5px;background:none}
+.bar a:hover,.bar button:hover{color:var(--ink);border-color:var(--acc)}
+.ts{font-size:11px;color:var(--mut);padding:0 10px 8px}
+.cam.big{position:fixed;inset:0;z-index:20;border-radius:0;background:#000}
+.cam.big .view{flex:1;aspect-ratio:auto}
+.cam.big .bar{order:-1;background:var(--card)}
+footer{color:var(--mut);font-size:12px;padding:10px 18px 24px}
+#temps{margin:14px 18px 0;background:var(--card);border-radius:8px;padding:12px 14px}
+#temps summary{cursor:pointer;font-weight:600;font-size:16px}
+#temps .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-top:10px}
+@media(max-width:800px){#temps .wrap{grid-template-columns:minmax(0,1fr)}}
+#chart{width:100%;height:380px;display:block}
+#chart text{fill:var(--mut);font-size:11px}
+#chart .lbl{fill:var(--ink);font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:4px 6px;border-bottom:1px solid #26313a;text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th{color:var(--mut);font-weight:500}
+.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.sq{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:4px}
+.note{font-size:12px;color:var(--mut);margin-top:8px}
+.num{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:18px;margin-right:6px}
+.tt{font-size:12px;font-weight:700;padding:2px 6px;border-radius:4px;background:#22303b;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kamery Rokytnice nad Jizerou</h1>
+  <div class="ctl">
+    <label for="flt">Zobrazit</label>
+    <select id="flt"><option value="all">Vše</option><option value="live">Jen živé (video)</option><option value="img">Jen snímky</option></select>
+    <label for="cols">Sloupce</label>
+    <select id="cols"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+    <label for="ivl">Obnova snímků</label>
+    <select id="ivl"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="120">2 min</option><option value="300">5 min</option><option value="0">vypnuto</option></select>
+    <label for="mdl">Model teplot</label>
+    <select id="mdl"><option value="best_match">Open-Meteo automaticky</option><option value="chmi_aladin_seamless">ČHMÚ ALADIN (1 km)</option><option value="dwd_icon_d2">DWD ICON-D2 (2 km)</option></select>
+    <button id="rf">Obnovit vše</button>
+  </div>
+</header>
+<details id="temps" open>
+  <summary>Teploty podle nadmořské výšky <span id="tstat" class="note"></span></summary>
+  <div class="wrap">
+    <div>
+      <svg id="chart" role="img" aria-label="Graf teploty podle nadmořské výšky"></svg>
+      <div class="lg"><span>Kolečko = model, čtvereček s oranžovým okrajem = naměřeno (kamera nebo web). Body jsou ve správné nadmořské výšce; tvar hory je jen ilustrační. Barva = teplota (modrá zima, žlutá/oranžová nad nulou).</span></div>
+    </div>
+    <div>
+      <table><thead><tr><th>Místo</th><th class="n">m n. m.</th><th class="n">model °C</th><th class="n">měřeno °C</th></tr></thead><tbody id="ttab"></tbody></table>
+      <div class="note">Model = vypočtená teplota přepočtená na výšku místa (Open-Meteo). Měřeno = teplota z kamer Dolní náměstí a Hydronet (OCR) a z webu Nahoru Resortu, aktualizace cca každých 10 min; starší než 90 min se nepoužije. Výšky označené ≈ jsou odhad. Měření ČHMÚ: poslední 10min hodnota, data ČHMÚ (opendata.chmi.cz). Obnova každých 10 min.</div>
+    </div>
+  </div>
+</details>
+<main id="grid"></main>
+<footer>Zdroj seznamu: rokytnice.com/cs/online-kamery. Obrazy patří provozovatelům kamer. Esc zavře zvětšení.</footer>
+<script>
+{
+// t: live = iframe s přehrávačem, img = obnovovaný snímek, video = mp4 smyčka
+const CAMS=[
+ {n:'Panorama Lysá hora & Kotel',t:'img',u:'https://www.rokytnice.com/webcams/rokytnice1/image.jpg'},
+ {n:'Dolní náměstí',t:'img',u:'https://www.rokytnice.com/webcams/rokytnice2/image.jpg'},
+ {n:'Centrum',t:'img',u:'https://webkamery-krkonose.cz/previews/kam_59.jpg',p:'https://webkamery-krkonose.cz/kamera/36-rokytnice-nad-jizerou-nmst'},
+ {n:'Lysá hora – západ',t:'img',u:'https://www.hydronet.cz/lysa-zapad/now.jpg'},
+ {n:'Lysá hora – jih',t:'img',u:'https://www.hydronet.cz/lysa-jih/now.jpg'},
+ {n:'Lysá hora – sever',t:'img',u:'https://www.hydronet.cz/lysa-sever/now.jpg'},
+ {n:'Lysá hora – východ',t:'img',u:'https://www.hydronet.cz/lysa-vychod/now.jpg'},
+ {n:'Nahoru Resort – Lysá hora',t:'live',u:'https://cams-1.netair.net/nhr-rokytnice-nad-jizerou-lysa-hora/embed.html'},
+ {n:'Nahoru Resort – areál (video)',t:'video',u:'https://exports.holidayinfo.cz/direct/loc_cams_expvideo_lastvideofile/rqrvktlouwev9l8h/2103_full.mp4'},
+ {n:'Nahoru Resort – areál (snímek)',t:'img',u:'https://exports.holidayinfo.cz/loc_cams_lastimage.php?dc=f611cujskmnd03ev&camid=2103'},
+ {n:'Nahoru Resort – Zalomený',t:'live',u:'https://cams-1.netair.net/nhr-rokytnice-nad-jizerou-zalomeny/embed.html'},
+ {n:'Nahoru Resort – Kaprunky',t:'live',u:'https://cams-1.netair.net/nhr-rokytnice-nad-jizerou-kaprun/embed.html'},
+ {n:'Dvoračky – panorama',t:'live',u:'https://cams-1.netair.net/dvoracky-panorama/embed.html'},
+ {n:'Chata Švadlenka',t:'live',u:'https://cams-1.netair.net/svadlenka-rokytnice-nad-jizerou/embed.html'},
+ {n:'Chata Švadlenka – PTZ',t:'live',u:'https://cams-1.netair.net/svadlenka-ptz-rokytnice-nad-jizerou/embed.html'},
+ {n:'Skiareál Pařez (Studenov)',t:'img',u:'https://www.skiparez.cz/kameryparez/parez.jpg'},
+ {n:'Skiareál Koupaliště (Studenov)',t:'img',u:'https://www.webkamery-krkonose.cz/previews/kam_17.jpg',p:'https://webkamery-krkonose.cz/kamera/33-rokytnice-nad-jizerou-vlek-u-koupalit'},
+ {n:'Udatný – dolní stanice lanovky',t:'img',u:'https://www.udatny.info/kamery/lanovka_dolni_st/images/now.jpg',p:'https://www.udatny.info/kamery/lanovka_dolni_st/'},
+ {n:'Udatný – horní stanice lanovky',t:'img',u:'https://www.udatny.info/kamery/lanovka_horni_st/images/now.jpg',p:'https://www.udatny.info/kamery/lanovka_horni_st/'},
+ {n:'Udatný – U Rokytky',t:'img',u:'https://www.udatny.info/kamery/rokytka_dolni_st/images/now.jpg',p:'https://www.udatny.info/kamery/rokytka_dolni_st/'},
+ {n:'Modrá hvězda – Bahýnka',t:'img',u:'https://www.rokytnice.com/webcams/rokytnice3/Image000M.jpg'},
+ {n:'Skiareál Sachrovka',t:'live',u:'https://rtsp.me/embed/tr4bGRR6/'},
+ {n:'Skiareál Karbo (Rokytno)',t:'img',u:'https://webkamery-krkonose.cz/previews/kam_54.jpg',p:'https://webkamery-krkonose.cz/kamera/34-rokytnice-nad-jizerou-skiarel-karbo-rokytno'},
+];
+// ---- Místa pro teploty (e = nadmořská výška, est = odhad) ----
+const LOCS={
+ dolni:{n:'Rokytnice – Dolní náměstí',lat:50.724,lon:15.443,e:480,est:1},
+ centrum:{n:'Rokytnice – centrum',lat:50.731,lon:15.450,e:540},
+ studD:{n:'Studenov – dole',lat:50.733,lon:15.432,e:630},
+ studH:{n:'Studenov – vrchol',lat:50.742,lon:15.418,e:933},
+ hdD:{n:'Horní Domky – Rokytka',lat:50.738,lon:15.470,e:657},
+ svad:{n:'Švadlenka (Horní Domky)',lat:50.741,lon:15.478,e:780,est:1},
+ hdM:{n:'Lovčenka (konec LD A1)',lat:50.745,lon:15.488,e:911},
+ dvor:{n:'Dvoračky',lat:50.752,lon:15.522,e:1140},
+ lysa:{n:'Lysá hora – horní st.',lat:50.755,lon:15.503,e:1315},
+ rokytno:{n:'Rokytno',lat:50.722,lon:15.480,e:700,est:1},
+};
+// kamera -> místo (podle názvu)
+const CAMLOC={'Panorama Lysá hora & Kotel':'centrum','Dolní náměstí':'dolni','Centrum':'centrum',
+ 'Lysá hora – západ':'lysa','Lysá hora – jih':'lysa','Lysá hora – sever':'lysa','Lysá hora – východ':'lysa',
+ 'Nahoru Resort – Lysá hora':'lysa','Nahoru Resort – areál (video)':'hdD','Nahoru Resort – areál (snímek)':'hdD',
+ 'Nahoru Resort – Zalomený':'hdM','Nahoru Resort – Kaprunky':'hdM','Dvoračky – panorama':'dvor',
+ 'Chata Švadlenka':'svad','Chata Švadlenka – PTZ':'svad','Skiareál Pařez (Studenov)':'studD',
+ 'Skiareál Koupaliště (Studenov)':'studD','Udatný – dolní stanice lanovky':'studD',
+ 'Udatný – horní stanice lanovky':'studH','Udatný – U Rokytky':'hdD','Skiareál Karbo (Rokytno)':'rokytno'};
+// stanice ČHMÚ v okolí (WSI, výška dle metadat ČHMÚ)
+const STAT=[
+ {id:'0-203-0-11606',n:'Harrachov',e:675},
+ {id:'0-203-0-11605',n:'Desná, Souš',e:772},
+ {id:'0-203-0-11644',n:'Benecko',e:780},
+ {id:'0-203-0-11559',n:'Kořenov, Jizerka',e:858},
+ {id:'0-203-0-11640',n:'Labská bouda',e:1320},
+];
+const TEMP={}; // loc id -> °C
+const fmt=v=>v==null||isNaN(v)?'–':(v>0?'+':'')+v.toFixed(1);
+
+async function loadModel(){
+  const ks=Object.keys(LOCS), L=ks.map(k=>LOCS[k]);
+  const u='https://api.open-meteo.com/v1/forecast?current=temperature_2m&timezone=Europe%2FPrague&models='+encodeURIComponent(st.mdl||'best_match')
+   +'&latitude='+L.map(l=>l.lat).join(',')+'&longitude='+L.map(l=>l.lon).join(',')+'&elevation='+L.map(l=>l.e).join(',');
+  const r=await fetch(u); if(!r.ok)throw new Error('Open-Meteo HTTP '+r.status);
+  let j=await r.json(); if(!Array.isArray(j))j=[j];
+  ks.forEach((k,i)=>TEMP[k]=j[i]?.current?.temperature_2m);
+  if(ks.every(k=>TEMP[k]==null))throw new Error('model bez dat');
+  return j[0]?.current?.time;
+}
+const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,''); // ČHMÚ soubory jsou podle data UTC
+async function loadStation(s){
+  for(const back of [0,1]){
+    const d=new Date(Date.now()-back*864e5);
+    const r=await fetch(`https://opendata.chmi.cz/meteorology/climate/now/data/10m-${s.id}-${ymd(d)}.json`);
+    if(!r.ok)continue;
+    const rows=(await r.json())?.data?.data?.values||[];
+    const t=rows.filter(v=>v[1]==='T'&&v[3]!=null);
+    if(t.length){const last=t[t.length-1]; s.t=+last[3]; s.dt=new Date(last[2]); return}
+  }
+  throw new Error('bez dat');
+}
+const ks0=()=>Object.keys(LOCS);
+// naměřené teploty (teploty.json, plní GitHub Actions); id měření -> místo na hoře
+const MEAS_URL='https://raw.githubusercontent.com/Dynomit51/rokytno-webkamery/main/teploty.json';
+const MEAS_LOC={dolni:'dolni',lysa:'lysa'};
+const FRESH=90*60*1000; // měření starší než 90 min se nepoužije
+let MEAS=[];
+async function loadMeas(){
+  const r=await fetch(MEAS_URL+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok)throw new Error(r.status);
+  MEAS=((await r.json()).measured||[]).map(m=>({...m,dt:m.time?new Date(m.time):null,
+    fresh:m.t!=null&&m.time&&Date.now()-new Date(m.time)<FRESH}));
+}
+const measFor=k=>MEAS.find(m=>MEAS_LOC[m.id]===k&&m.fresh);
+const tShow=k=>{const m=measFor(k);return m?m.t:TEMP[k]};
+async function loadTemps(){
+  $('#tstat').textContent='· načítám…';
+  const msg=[];
+  try{const tm=await loadModel(); msg.push($('#mdl').selectedOptions[0].text+' '+(tm?tm.slice(11,16):''))}
+  catch(e){ks0().forEach(k=>TEMP[k]=null);msg.push('model nedostupný')}
+  try{await loadMeas();const n=MEAS.filter(m=>m.fresh).length;msg.push(`měření ${n}/${MEAS.length}`)}
+  catch(e){MEAS=[];msg.push('měření nedostupné')}
+  const res=await Promise.allSettled(STAT.map(loadStation));
+  const ok=res.filter(r=>r.status==='fulfilled').length;
+  msg.push(ok?`ČHMÚ ${ok}/${STAT.length}`:'ČHMÚ nedostupné');
+  $('#tstat').textContent='· '+msg.join(' · ');
+  drawTable(); drawChart(); badges();
+}
+function rowsAll(){
+  const hm=d=>d?d.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'';
+  const loc=Object.entries(LOCS).map(([k,l])=>{const m=measFor(k);
+    return {n:l.n,e:l.e,est:l.est,mod:TEMP[k],meas:m?.t,mt:hm(m?.dt),t:m?m.t:TEMP[k],isM:!!m,m:1}});
+  const extra=MEAS.filter(m=>!MEAS_LOC[m.id]).map(m=>({n:m.name,e:m.e,mod:null,meas:m.fresh?m.t:null,mt:m.fresh?hm(m.dt):'',m:2}));
+  const st=STAT.map(s=>({n:s.n+' (ČHMÚ)',e:s.e,mod:null,meas:s.t,mt:hm(s.dt),m:0}));
+  return [...loc,...st,...extra].sort((a,b)=>(b.e??-1)-(a.e??-1));
+}
+function drawTable(){
+  const ico=r=>r.m===1?`<span class="dot" style="background:${r.t==null?'#888':tcol(r.t)}"></span>`:'<span class="sq" style="background:#ff8a3d"></span>';
+  $('#ttab').innerHTML=rowsAll().map(r=>`<tr><td>${ico(r)}${esc(r.n)}</td><td class="n">${r.e==null?'?':(r.est?'≈':'')+r.e}</td><td class="n">${fmt(r.mod)}</td><td class="n">${r.meas==null?'–':`<b>${fmt(r.meas)}</b> <span class="note">${r.mt}</span>`}</td></tr>`).join('');
+}
+// barva podle teploty (modrá = zima, oranžová = teplo)
+const tcol=t=>t<=-8?'#7fb2ff':t<=-4?'#9fd0ff':t<0?'#cfe9ff':t<4?'#ffe08a':'#ffb36b';
+// stylizovaný profil hory: [podíl šířky, m n. m.]; vrchol = Lysá hora, sedlo = Dvoračky
+const PROF=[[0,420],[.08,470],[.16,600],[.22,660],[.28,720],[.34,800],[.40,935],[.44,910],[.50,1180],[.56,1344],[.62,1260],[.68,1140],[.76,1185],[.86,990],[1,760]];
+const PEAK=9;
+function drawChart(){
+  const svg=$('#chart'), W=svg.clientWidth||600, H=svg.clientHeight||380;
+  const pts=rowsAll().filter(r=>r.m===1).sort((a,b)=>a.e-b.e);
+  const pl=40,pr=8,pt=26,pb=8,e0=400,e1=1400;
+  const X=f=>pl+f*(W-pl-pr), Y=e=>pt+(e1-e)/(e1-e0)*(H-pt-pb);
+  // poloha bodu na svahu podle výšky (levý svah; Dvoračky v sedle napravo)
+  const onSlope=(e,right)=>{
+    if(right){for(let i=PEAK;i<PROF.length-1;i++){const[a,ea]=PROF[i],[b,eb]=PROF[i+1];if((ea-e)*(eb-e)<=0)return a+(b-a)*(ea-e)/(ea-eb)}}
+    for(let i=0;i<PEAK;i++){const[a,ea]=PROF[i],[b,eb]=PROF[i+1];if(ea<=e&&eb>=e)return a+(b-a)*(e-ea)/(eb-ea)}
+    return PROF[PEAK][0];
+  };
+  let s=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4d5c"/><stop offset="1" stop-color="#1b2730"/></linearGradient>
+  <clipPath id="snow"><rect x="0" y="0" width="${W}" height="${Y(1150)}"/></clipPath></defs>`;
+  for(let e=e0;e<=e1;e+=200)s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(e)}" y2="${Y(e)}" stroke="#1f2a33"/><text x="${pl-5}" y="${Y(e)+4}" text-anchor="end">${e}</text>`;
+  s+=`<text x="4" y="12">m n. m.</text>`;
+  const poly=PROF.map(([f,e])=>X(f)+','+Y(e)).join(' ');
+  const area=`${X(0)},${H} ${poly} ${X(1)},${H}`;
+  s+=`<polygon points="${area}" fill="url(#mg)"/><polygon points="${area}" fill="#e8f1f8" opacity=".85" clip-path="url(#snow)"/>`;
+  s+=`<polyline points="${poly}" fill="none" stroke="#8fb0c8" stroke-width="1.5"/>`;
+  s+=`<text x="${X(PROF[PEAK][0])}" y="${Y(1344)-8}" text-anchor="middle" style="fill:var(--ink);font-weight:600">Lysá hora 1344</text>`;
+  // body + popisky (posunuté, aby se nepřekrývaly)
+  const L=pts.map(p=>{const right=p.n==='Dvoračky';const x=X(onSlope(p.e,right)),y=Y(p.e);return{p,x,y,right}});
+  const left=L.filter(l=>!l.right).sort((a,b)=>b.y-a.y); // odspodu
+  let prev=H+20; left.forEach(l=>{l.ly=Math.min(l.y+4,prev-15);prev=l.ly});
+  L.filter(l=>l.right).forEach(l=>l.ly=l.y+4);
+  L.forEach(({p,x,y,ly,right})=>{
+    const ok=p.t!=null&&!isNaN(p.t), cw=6.4, tl=fmt(p.t).length+4;
+    let nm=p.n, tw=(tl+nm.length)*cw;
+    // nevejde-li se doprava ani doleva (mobil), zkrátit název
+    if(x+14+tw>W-pr&&x-12-tw<0){nm=nm.replace(/\s*\(.*\)/,'');const max=Math.floor((W-pr-x-14)/cw)-tl;if(nm.length>max)nm=nm.slice(0,Math.max(3,max-1))+'…';tw=(tl+nm.length)*cw}
+    const flip=x+14+tw>W-pr, lx=flip?x-12:x+14; // když se nevejde doprava, popisek vlevo
+    if(Math.abs(ly-4-y)>3)s+=`<line x1="${x}" y1="${y}" x2="${flip?lx+3:lx-3}" y2="${ly-4}" stroke="#9fb3c2" stroke-width=".8"/>`;
+    s+=p.isM?`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="${tcol(p.t)}" stroke="#ff8a3d" stroke-width="2.5"/>`
+            :`<circle cx="${x}" cy="${y}" r="5.5" fill="${ok?tcol(p.t):'#888'}" stroke="#0f1418" stroke-width="1.5"/>`;
+    s+=`<text x="${lx}" y="${ly}" text-anchor="${flip?'end':'start'}" style="font-size:11.5px;paint-order:stroke;stroke:#0f1418;stroke-width:3px"><tspan style="fill:${ok?tcol(p.t):'#aaa'};font-weight:700">${fmt(p.t)} °C</tspan><tspan style="fill:var(--ink)"> ${esc(nm)}</tspan></text>`;
+  });
+  svg.innerHTML=s;
+}
+function badges(){
+  document.querySelectorAll('.tt[data-l]').forEach(b=>{const v=tShow(b.dataset.l);b.textContent=v==null?'':fmt(v)+' °C';b.style.display=v==null?'none':''});
+}
+const $=s=>document.querySelector(s), grid=$('#grid');
+const ro=new ResizeObserver(()=>drawChart()); ro.observe($('#chart'));
+const bust=u=>u+(u.includes('?')?'&':'?')+'_t='+Date.now();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LBL={live:'LIVE',img:'snímek',video:'video'};
+const media=(c,big)=>c.t==='live'
+  ? `<iframe src="${esc(c.u)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`
+  : c.t==='video'
+  ? `<video src="${esc(c.u)}" autoplay muted loop playsinline ${big?'controls':''}></video>`
+  : `<img src="${esc(bust(c.u))}" alt="${esc(c.n)}" loading="lazy">`;
+
+let st={flt:'all',cols:'3',ivl:'60',mdl:'best_match'};
+try{Object.assign(st,JSON.parse(localStorage.getItem('kamery-rokytnice')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('kamery-rokytnice',JSON.stringify(st))}catch(e){}};
+
+function render(){
+  big=null;document.body.style.overflow='';
+  grid.style.setProperty('--cols',st.cols);
+  grid.innerHTML=CAMS.map((c,i)=>{
+    if(st.flt==='live'&&c.t==='img')return'';
+    if(st.flt==='img'&&c.t!=='img')return'';
+    return `<div class="cam" data-i="${i}">
+      <div class="view">${media(c)}<div class="err">Snímek se nepodařilo načíst</div></div>
+      <div class="bar"><span class="n" title="${esc(c.n)}">${esc(c.n)}</span>
+        ${CAMLOC[c.n]?`<span class="tt" data-l="${CAMLOC[c.n]}" title="${esc(LOCS[CAMLOC[c.n]].n)} – model"></span>`:''}
+        <span class="tag ${c.t==='live'?'live':''}">${LBL[c.t]}</span>
+        <button data-z="${i}">Zvětšit</button>
+        <a href="${esc(c.p||c.u)}" target="_blank" rel="noopener">Zdroj</a></div>
+      ${c.t==='img'?'<div class="ts">načteno —</div>':''}</div>`;
+  }).join('');
+  grid.querySelectorAll('.cam img').forEach(hookImg);
+  badges();
+}
+function hookImg(img){
+  const cam=img.closest('.cam');
+  img.onload=()=>{cam.classList.remove('bad');const t=cam.querySelector('.ts');if(t)t.textContent='načteno '+new Date().toLocaleTimeString('cs-CZ')};
+  img.onerror=()=>cam.classList.add('bad');
+}
+function refreshImgs(){
+  grid.querySelectorAll('.cam').forEach(el=>{
+    const c=CAMS[el.dataset.i], img=el.querySelector('img');
+    if(img&&c.t==='img')img.src=bust(c.u);
+  });
+}
+let timer;
+function setTimer(){clearInterval(timer);const s=+st.ivl;if(s>0)timer=setInterval(refreshImgs,s*1000)}
+
+// Zvětšení: zvětší se přímo běžící dlaždice (přehrávač se nenačítá znovu),
+// ostatní živé streamy se po dobu zvětšení pozastaví, aby nebraly linku.
+let big=null;
+function zoom(cam){
+  big=cam; cam.classList.add('big'); document.body.style.overflow='hidden';
+  cam.querySelector('[data-z]').textContent='Zavřít ✕';
+  grid.querySelectorAll('.cam iframe, .cam video').forEach(f=>{
+    if(cam.contains(f))return;
+    if(f.tagName==='VIDEO'){f.pause();return}
+    f.dataset.src=f.src; f.src='about:blank';
+  });
+  const img=cam.querySelector('img'); if(img)img.src=bust(CAMS[cam.dataset.i].u);
+}
+function close(){
+  if(!big)return;
+  big.classList.remove('big'); document.body.style.overflow='';
+  big.querySelector('[data-z]').textContent='Zvětšit'; big=null;
+  grid.querySelectorAll('.cam iframe[data-src]').forEach(f=>{f.src=f.dataset.src;delete f.dataset.src});
+  grid.querySelectorAll('.cam video').forEach(v=>v.play().catch(()=>{}));
+}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('[data-z]');if(!b)return;
+  const cam=b.closest('.cam'); big===cam?close():(close(),zoom(cam));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+for(const k of ['flt','cols','ivl','mdl']){
+  $('#'+k).value=st[k];
+  $('#'+k).onchange=e=>{st[k]=e.target.value;save();k==='ivl'?setTimer():k==='mdl'?loadTemps():render()};
+}
+$('#rf').onclick=()=>{render()};
+render();setTimer();
+loadTemps(); setInterval(loadTemps,10*60*1000);
+}
+</script>
+</body>
+</html>
