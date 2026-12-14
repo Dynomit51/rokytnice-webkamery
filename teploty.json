@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T19:56:20+00:00",
+ "updated": "2026-12-14T19:59:16+00:00",
  "measured": [
   {
    "id": "dolni",
@@ -10,7 +10,7 @@
    "approx": false,
    "src": "kamera rokytnice.com",
    "t": -1.2,
-   "time": "2026-12-14T19:56:20+00:00"
+   "time": "2026-12-14T19:59:16+00:00"
   },
   {
    "id": "lysa",
@@ -21,7 +21,7 @@
    "approx": true,
    "src": "kamera hydronet.cz",
    "t": -3.3,
-   "time": "2026-12-14T19:56:20+00:00"
+   "time": "2026-12-14T19:59:16+00:00"
   },
   {
    "id": "nahoru",
@@ -32,7 +32,7 @@
    "approx": true,
    "src": "web rokytnice.nhr.cz",
    "t": -2.2,
-   "time": "2026-12-14T19:56:20+00:00"
+   "time": "2026-12-14T19:59:16+00:00"
   },
   {
    "id": "harr-dole",
@@ -42,8 +42,8 @@
    "lon": 15.4268,
    "approx": true,
    "src": "web skiareal.com",
-   "t": -1.5,
-   "time": "2026-12-14T19:56:20+00:00"
+   "t": -1.3,
+   "time": "2026-12-14T19:59:16+00:00"
   },
   {
    "id": "certova",
@@ -54,7 +54,7 @@
    "approx": false,
    "src": "web skiareal.com",
    "t": -2.3,
-   "time": "2026-12-14T19:56:20+00:00"
+   "time": "2026-12-14T19:59:16+00:00"
   },
   {
    "id": "hyd-vrbata",
@@ -76,8 +76,8 @@
    "lon": 15.42327,
    "approx": true,
    "src": "kamera hydronet.cz",
-   "t": -2.0,
-   "time": "2026-12-14T19:56:20+00:00"
+   "t": -1.9,
+   "time": "2026-12-14T19:59:16+00:00"
   },
   {
    "id": "hyd-rejdice",
@@ -88,7 +88,7 @@
    "approx": true,
    "src": "kamera hydronet.cz",
    "t": -1.0,
-   "time": "2026-12-14T19:56:20+00:00"
+   "time": "2026-12-14T19:59:16+00:00"
   },
   {
    "id": "hyd-korenov",
@@ -99,7 +99,7 @@
    "approx": true,
    "src": "kamera hydronet.cz",
    "t": -2.1,
-   "time": "2026-12-14T19:56:20+00:00"
+   "time": "2026-12-14T19:59:16+00:00"
   },
   {
    "id": "hyd-jizerka",
@@ -109,9 +109,8 @@
    "lon": 15.34548,
    "approx": true,
    "src": "kamera hydronet.cz",
-   "t": null,
-   "time": null,
-   "err": "teplota nenalezena v OCR textu: '14.12.2026 20:48:09\\nTeplota. -2.8 °C'"
+   "t": -2.8,
+   "time": "2026-12-14T19:59:16+00:00"
   },
   {
    "id": "chmi-dvor",
