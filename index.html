@@ -76,7 +76,7 @@ th{color:var(--mut);font-weight:500}
 .fcx{font-size:13px;color:var(--mut);margin-top:3px}.fcn{font-size:12px;color:var(--mut);margin-top:8px}
 .yr-tabs{display:flex;gap:6px;margin-bottom:8px}.yr-tabs button{background:#1b2530;color:var(--fg,#dde);border:1px solid #2f3d4a;border-radius:6px;padding:4px 10px;cursor:pointer;font:inherit;font-size:13px}.yr-tabs button.on{background:#2b5a8a;border-color:#3d7ab8}
 .yr-row{display:grid;grid-template-columns:1.5fr repeat(4,.8fr) 1.3fr .9fr .7fr;align-items:center;gap:4px;background:#17212b;border-radius:8px;padding:8px 10px;margin-bottom:6px}
-.yr-h{background:none;font-size:12px;color:var(--mut);padding:0 10px 2px;margin:0}.yr-h .yr-i{font-size:11px}
+.fcn a{color:#8cc4ff}.yr-h .yr-t{font-size:12px}.yr-h{background:none;font-size:12px;color:var(--mut);padding:0 10px 2px;margin:0}.yr-h .yr-i{font-size:11px}
 .yr-d{font-size:14px}.yr-i{text-align:center}.yr-i img{width:38px;height:38px;display:block;margin:auto}
 .yr-t{text-align:right;font-size:17px;white-space:nowrap}.yr-t .sl{color:#556;margin:0 3px}.yr-t .warm{color:#ff7a6b}.yr-t .cold{color:#6fb3ff}
 .yr-p{text-align:right;color:#6fb3ff;font-size:14px;white-space:nowrap}.yr-w{text-align:right;font-size:14px;white-space:nowrap}
@@ -337,7 +337,7 @@ function renderForecast(){
     if(step<=1&&e.data.next_1_hours)day.p+=e.data.next_1_hours.details.precipitation_amount||0;
     else if(e.data.next_6_hours&&(step>=6||!e.data.next_1_hours))day.p+=e.data.next_6_hours.details.precipitation_amount||0;
     const q=Math.floor(h/6); // 0 noc, 1 ráno, 2 odpoledne, 3 večer
-    if(e.data.next_6_hours&&h%6<=1&&!day.per[q])day.per[q]=e.data.next_6_hours.summary.symbol_code;
+    if(e.data.next_6_hours&&(h%6<=1||i===0)&&!day.per[q])day.per[q]=e.data.next_6_hours.summary.symbol_code;
   });
   const rows=days.map(d=>{
     const hi=d.t.length?Math.max(...d.t):null, lo=d.t.length?Math.min(...d.t):null;
@@ -348,7 +348,7 @@ function renderForecast(){
       +`<div class="yr-p">${d.p>=0.05?d.p.toFixed(1).replace('.',',')+' mm':''}</div><div class="yr-w">${Math.round(d.w)} m/s</div></div>`}).join('');
   const p=FCP[fcSel];
   $('#fc').className=''; $('#fc').innerHTML=`<div class="yr-tabs">${FCP.map((x,i)=>`<button class="${i===fcSel?'on':''}" data-i="${i}">${x.n} ${x.e} m</button>`).join('')}</div>
-    <div class="yr-row yr-h"><div class="yr-d"></div><div class="yr-i">Noc</div><div class="yr-i">Ráno</div><div class="yr-i">Odpoledne</div><div class="yr-i">Večer</div><div class="yr-t">Teplota max/min</div><div class="yr-p">Srážky</div><div class="yr-w">Vítr</div></div>${rows}
+    <div class="yr-row yr-h"><div class="yr-d"></div><div class="yr-i">Noc</div><div class="yr-i">Ráno</div><div class="yr-i">Odpoledne</div><div class="yr-i">Večer</div><div class="yr-t">max / min</div><div class="yr-p">Srážky</div><div class="yr-w">Vítr</div></div>${rows}
     <div class="fcn">Ikony: počasí v daném 6hodinovém úseku (noc 0–6, ráno 6–12, odpoledne 12–18, večer 18–24 h); Teplota = nejvyšší/nejnižší za den, srážky = součet za den, vítr = nejvyšší průměrná rychlost (ne nárazy). U dneška se počítají jen zbývající hodiny. ${p.n}: předpověď pro výšku ${p.e} m.<br>
     Předpověď: <a href="https://www.yr.no/" target="_blank" rel="noopener">Yr</a> / <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a>, licence <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, data přepočtena na denní souhrn. Ikony © Yr (MIT).</div>`;
   $('#fc').querySelectorAll('.yr-tabs button').forEach(b=>b.onclick=()=>{fcSel=+b.dataset.i;renderForecast()});
