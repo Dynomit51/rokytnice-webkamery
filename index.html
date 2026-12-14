@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kamery Rokytnice nad Jizerou</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 :root{--bg:#0f1418;--card:#182027;--ink:#e8eef2;--mut:#8a99a6;--acc:#3fa9f5;--live:#e4002b}
 *{box-sizing:border-box;min-width:0}
@@ -50,6 +52,17 @@ th{color:var(--mut);font-weight:500}
 .sq{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:4px}
 .note{font-size:12px;color:var(--mut);margin-top:8px}
 .num{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;font-weight:700;text-align:center;line-height:18px;margin-right:6px}
+.tabs{display:flex;gap:6px;margin:10px 0 6px}
+.tabs button.on{border-color:var(--acc);color:#fff;background:#1f3a52}
+#map{height:460px;border-radius:6px;background:#dfe8ee}
+@media(max-width:600px){#map{height:380px}}
+.lbl-t{position:relative;cursor:pointer;background:rgba(15,20,24,.88);color:#e8eef2;border:2px solid #3fa9f5;border-radius:6px;padding:1px 6px;font:12px/1.4 system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.lbl-t b{font-size:13px}
+.lbl-t{transform:translate(-8px,-50%)}
+.lbl-t::before{content:'';position:absolute;left:-7px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:inherit;border:2px solid currentColor}
+.lbl-t.m{border-color:#ff8a3d}
+.lbl-t small{color:#9fb3c2;display:block;font-size:10.5px}
+.mlogo img{width:90px;display:block}
 .tt{font-size:12px;font-weight:700;padding:2px 6px;border-radius:4px;background:#22303b;white-space:nowrap}
 </style>
 </head>
@@ -72,12 +85,14 @@ th{color:var(--mut);font-weight:500}
   <summary>Teploty podle nadmořské výšky <span id="tstat" class="note"></span></summary>
   <div class="wrap">
     <div>
+      <div class="tabs"><button id="tbMap" class="on">Zimní mapa</button><button id="tbHora">Hora</button></div>
+      <div id="map"></div>
       <svg id="chart" role="img" aria-label="Graf teploty podle nadmořské výšky"></svg>
-      <div class="lg"><span>Kolečko = model, čtvereček s oranžovým okrajem = naměřeno (kamera nebo web). Body jsou ve správné nadmořské výšce; tvar hory je jen ilustrační. Barva = teplota (modrá zima, žlutá/oranžová nad nulou).</span></div>
+      <div class="lg"><span>Oranžový rámeček / čtvereček = naměřeno (kamera nebo web), ostatní = model. Na mapě klikněte na štítek pro podrobnosti. V pohledu „Hora“ jsou body ve správné nadmořské výšce, tvar hory je ilustrační. Barva = teplota (modrá zima, žlutá/oranžová nad nulou).</span></div>
     </div>
     <div>
       <table><thead><tr><th>Místo</th><th class="n">m n. m.</th><th class="n">model °C</th><th class="n">měřeno °C</th></tr></thead><tbody id="ttab"></tbody></table>
-      <div class="note">Model = vypočtená teplota přepočtená na výšku místa (Open-Meteo). Měřeno = teplota z kamer Dolní náměstí a Hydronet (OCR) a z webu Nahoru Resortu, aktualizace cca každých 10 min; starší než 90 min se nepoužije. Výšky označené ≈ jsou odhad. Měření ČHMÚ: poslední 10min hodnota, data ČHMÚ (opendata.chmi.cz). Obnova každých 10 min.</div>
+      <div class="note">Model = vypočtená teplota přepočtená na výšku místa (Open-Meteo). Měřeno = teplota z kamer Dolní náměstí a Hydronet (OCR) a z webu Nahoru Resortu, aktualizace cca každých 10 min; starší než 90 min se nepoužije. Polohy a nadmořské výšky míst: Mapy.com. Měření ČHMÚ: poslední 10min hodnota, data ČHMÚ (opendata.chmi.cz). Obnova každých 10 min.</div>
     </div>
   </div>
 </details>
@@ -112,17 +127,17 @@ const CAMS=[
  {n:'Skiareál Karbo (Rokytno)',t:'img',u:'https://webkamery-krkonose.cz/previews/kam_54.jpg',p:'https://webkamery-krkonose.cz/kamera/34-rokytnice-nad-jizerou-skiarel-karbo-rokytno'},
 ];
 // ---- Místa pro teploty (e = nadmořská výška, est = odhad) ----
-const LOCS={
- dolni:{n:'Rokytnice – Dolní náměstí',lat:50.724,lon:15.443,e:480,est:1},
- centrum:{n:'Rokytnice – centrum',lat:50.731,lon:15.450,e:540},
- studD:{n:'Studenov – dole',lat:50.733,lon:15.432,e:630},
- studH:{n:'Studenov – vrchol',lat:50.742,lon:15.418,e:933},
- hdD:{n:'Horní Domky – Rokytka',lat:50.738,lon:15.470,e:657},
- svad:{n:'Švadlenka (Horní Domky)',lat:50.741,lon:15.478,e:780,est:1},
- hdM:{n:'Lovčenka (konec LD A1)',lat:50.745,lon:15.488,e:911},
- dvor:{n:'Dvoračky',lat:50.752,lon:15.522,e:1140},
- lysa:{n:'Lysá hora – horní st.',lat:50.755,lon:15.503,e:1315},
- rokytno:{n:'Rokytno',lat:50.722,lon:15.480,e:700,est:1},
+const LOCS={ // souřadnice a výšky: Mapy.com (geokódování + výškový model)
+ dolni:{s:'Dolní nám.',n:'Rokytnice – Dolní náměstí',lat:50.72905,lon:15.45053,e:536},
+ centrum:{s:'Horní nám.',n:'Rokytnice – Horní náměstí',lat:50.73047,lon:15.47248,e:599},
+ rokytno:{s:'Rokytno',n:'Rokytno',lat:50.72843,lon:15.48077,e:626},
+ hdD:{s:'Rokytka',n:'Horní Domky – Rokytka (LD A1)',lat:50.73687,lon:15.47719,e:640},
+ studD:{s:'Studenov',n:'Studenov – skiareál',lat:50.73786,lon:15.44185,e:674},
+ svad:{s:'Švadlenka',n:'Švadlenka',lat:50.74461,lon:15.49685,e:896},
+ hdM:{s:'Lovčenka',n:'Lovčenka',lat:50.74595,lon:15.48937,e:901},
+ studH:{s:'Studenov ↑',n:'Studenov – horní stanice',lat:50.7501,lon:15.4408,e:933},
+ dvor:{s:'Dvoračky',n:'Dvoračky',lat:50.74742,lon:15.51200,e:1126},
+ lysa:{s:'Lysá hora',n:'Lysá hora – horní st.',lat:50.75314,lon:15.50714,e:1315},
 };
 // kamera -> místo (podle názvu)
 const CAMLOC={'Panorama Lysá hora & Kotel':'centrum','Dolní náměstí':'dolni','Centrum':'centrum',
@@ -189,7 +204,7 @@ async function loadTemps(){
   const ok=res.filter(r=>r.status==='fulfilled').length;
   msg.push(ok?`ČHMÚ ${ok}/${STAT.length}`:'ČHMÚ nedostupné');
   $('#tstat').textContent='· '+msg.join(' · ');
-  drawTable(); drawChart(); badges();
+  drawTable(); drawChart(); drawMap(); badges();
 }
 function rowsAll(){
   const hm=d=>d?d.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'';
@@ -250,6 +265,39 @@ function badges(){
   document.querySelectorAll('.tt[data-l]').forEach(b=>{const v=tShow(b.dataset.l);b.textContent=v==null?'':fmt(v)+' °C';b.style.display=v==null?'none':''});
 }
 const $=s=>document.querySelector(s), grid=$('#grid');
+// ---- Zimní mapa Mapy.com ----
+const MAPY_KEY='xn4H3xvLCuhLhQJhu_xNbsBZWeXpOMtMK-eUbOjGg_g';
+let map=null, mk={};
+function initMap(){
+  if(map||!window.L)return;
+  map=L.map('map',{scrollWheelZoom:false});
+  L.tileLayer('https://api.mapy.com/v1/maptiles/winter/256/{z}/{x}/{y}?apikey='+MAPY_KEY,{minZoom:10,maxZoom:18,
+    attribution:'<a href="https://api.mapy.com/copyright" target="_blank">&copy; Seznam.cz a.s. a další</a>'}).addTo(map);
+  const Logo=L.Control.extend({options:{position:'bottomleft'},onAdd(){const d=L.DomUtil.create('div','mlogo');
+    d.innerHTML='<a href="http://mapy.com/" target="_blank"><img src="https://api.mapy.com/img/api/logo.svg" alt="Mapy.com"></a>';
+    L.DomEvent.disableClickPropagation(d);return d}});
+  new Logo().addTo(map);
+  map.fitBounds(Object.values(LOCS).map(l=>[l.lat,l.lon]),{padding:[20,60]});
+  map.on('zoomend resize',drawMap);
+  drawMap();
+}
+function drawMap(){
+  if(!map)return;
+  const narrow=map.getSize().x<520;
+  for(const [k,l] of Object.entries(LOCS)){
+    const m=measFor(k), t=m?m.t:TEMP[k], col=m?'#ff8a3d':(t==null?'#888':tcol(t));
+    const html=`<div class="lbl-t${m?' m':''}" style="border-color:${col}"><b>${fmt(t)}°</b>${narrow?'':' '+esc(l.s)}</div>`;
+    const icon=L.divIcon({html,className:'',iconSize:null,iconAnchor:[0,0]});
+    const pop=`<b>${esc(l.n)}</b><br>${l.e} m n. m.<br>model: ${fmt(TEMP[k])} °C`+(m?`<br><b>naměřeno: ${fmt(m.t)} °C</b> (${m.dt.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})})`:'');
+    if(mk[k]){mk[k].setIcon(icon);mk[k].setPopupContent(pop)} else mk[k]=L.marker([l.lat,l.lon],{icon}).bindPopup(pop).addTo(map);
+  }
+}
+function showTab(t){
+  $('#tbMap').classList.toggle('on',t==='map'); $('#tbHora').classList.toggle('on',t==='hora');
+  $('#map').style.display=t==='map'?'':'none'; $('#chart').style.display=t==='hora'?'':'none';
+  st.tab=t; save();
+  if(t==='map'){initMap(); setTimeout(()=>map&&map.invalidateSize(),50)} else drawChart();
+}
 const ro=new ResizeObserver(()=>drawChart()); ro.observe($('#chart'));
 const bust=u=>u+(u.includes('?')?'&':'?')+'_t='+Date.now();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -260,7 +308,7 @@ const media=(c,big)=>c.t==='live'
   ? `<video src="${esc(c.u)}" autoplay muted loop playsinline ${big?'controls':''}></video>`
   : `<img src="${esc(bust(c.u))}" alt="${esc(c.n)}" loading="lazy">`;
 
-let st={flt:'all',cols:'3',ivl:'60',mdl:'best_match'};
+let st={flt:'all',cols:'3',ivl:'60',mdl:'best_match',tab:'map'};
 try{Object.assign(st,JSON.parse(localStorage.getItem('kamery-rokytnice')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('kamery-rokytnice',JSON.stringify(st))}catch(e){}};
 
@@ -327,7 +375,8 @@ for(const k of ['flt','cols','ivl','mdl']){
   $('#'+k).onchange=e=>{st[k]=e.target.value;save();k==='ivl'?setTimer():k==='mdl'?loadTemps():render()};
 }
 $('#rf').onclick=()=>{render()};
-render();setTimer();
+$('#tbMap').onclick=()=>showTab('map'); $('#tbHora').onclick=()=>showTab('hora');
+render();setTimer();showTab(st.tab==='hora'?'hora':'map');
 loadTemps(); setInterval(loadTemps,10*60*1000);
 }
 </script>
