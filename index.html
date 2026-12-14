@@ -71,6 +71,9 @@ th{color:var(--mut);font-weight:500}
 .fc td:first-child,.fc th:first-child{text-align:left}
 .fc .w{font-size:12px;color:var(--mut);white-space:normal;text-align:left}
 .fc .hi{color:#ffb36b}.fc .lo{color:#9fd0ff}.fc .sn{color:#e8f1f8}
+.fcd{border-bottom:1px solid #26313a;padding:8px 2px}.fct{font-size:15px;margin-bottom:4px}.fct .w{color:var(--mut);font-size:13px}
+.fcr{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:2px 0}.fcr .hi{color:#ffb36b;font-weight:600}.fcr .lo{color:#9fd0ff;font-weight:600}
+.fcx{font-size:13px;color:var(--mut);margin-top:3px}.fcn{font-size:12px;color:var(--mut);margin-top:8px}
 .tt{font-size:12px;font-weight:700;padding:2px 6px;border-radius:4px;background:#22303b;white-space:nowrap}
 </style>
 </head>
@@ -100,7 +103,7 @@ th{color:var(--mut);font-weight:500}
       <div class="lg"><span>Oranžový rámeček = naměřeno (stanice ČHMÚ, kamery, weby), modrý/šedý = model Open-Meteo. Klikněte na štítek pro podrobnosti. ≈ = poloha nebo výška přibližná.</span></div>
     </div>
     <div>
-      <h3 class="fch">Předpověď počasí</h3>
+      <h3 class="fch">Předpověď počasí na 3 dny</h3>
       <div id="fc" class="note">načítám…</div>
       <div class="note">Model = vypočtená teplota přepočtená na výšku místa (Open-Meteo). Měřeno = stanice ČHMÚ (opendata.chmi.cz, zpoždění cca 40 min), kamery rokytnice.com a Hydronet (OCR), weby Nahoru Resortu a Sportovního areálu Harrachov; stahuje skript na GitHubu cca každých 10 min, starší než 90 min se nepoužije. Polohy a výšky: Mapy.com. Předpověď: Open-Meteo.</div>
     </div>
@@ -288,8 +291,6 @@ function drawMap(){
       +(m.snow!=null?`<br>sníh: ${m.snow} cm`:'')+`<br><span style="color:#888">${esc(m.src.replace(/ 0-.*/,''))}</span>`;
     if(mk2[m.id]){mk2[m.id].setIcon(icon);mk2[m.id].setPopupContent(pop)} else mk2[m.id]=L.marker([m.lat,m.lon],{icon}).bindPopup(pop).addTo(map);
   }
-  if(!fitted&&MEAS.some(m=>m.lat!=null)){fitted=true;
-    map.fitBounds([...Object.values(LOCS).map(l=>[l.lat,l.lon]),...MEAS.filter(m=>m.lat!=null).map(m=>[m.lat,m.lon])],{padding:[20,50]});}
 }
 function showTab(t){
   for(const [id,v] of [['tbMap','map'],['tbHora','hora'],['tbTab','tab']])$('#'+id).classList.toggle('on',t===v);
@@ -302,17 +303,20 @@ const WMO={0:'jasno',1:'skoro jasno',2:'polojasno',3:'zataženo',45:'mlha',48:'n
 const FCP=[{n:'Rokytnice',lat:50.72905,lon:15.45053,e:536},{n:'Lysá hora',lat:50.75314,lon:15.50714,e:1315}];
 async function loadForecast(){
   try{
-    const u='https://api.open-meteo.com/v1/forecast?timezone=Europe%2FPrague&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max'
+    const u='https://api.open-meteo.com/v1/forecast?timezone=Europe%2FPrague&forecast_days=3&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max'
       +'&latitude='+FCP.map(p=>p.lat).join(',')+'&longitude='+FCP.map(p=>p.lon).join(',')+'&elevation='+FCP.map(p=>p.e).join(',');
     const r=await fetch(u); if(!r.ok)throw new Error(r.status);
     let j=await r.json(); if(!Array.isArray(j))j=[j];
-    const [a,b]=j.map(x=>x.daily), dn=['ne','po','út','st','čt','pá','so'];
-    const rows=a.time.map((d,i)=>{const dt=new Date(d+'T12:00');
-      return `<tr><td><b>${i===0?'dnes':i===1?'zítra':dn[dt.getDay()]}</b> ${dt.getDate()}.${dt.getMonth()+1}.<div class="w">${esc(WMO[a.weather_code[i]]??'')}</div></td>
-      <td><span class="hi">${fmt(a.temperature_2m_max[i])}</span><br><span class="lo">${fmt(a.temperature_2m_min[i])}</span></td>
-      <td><span class="hi">${fmt(b.temperature_2m_max[i])}</span><br><span class="lo">${fmt(b.temperature_2m_min[i])}</span></td>
-      <td>${a.precipitation_sum[i].toFixed(1)}</td><td class="sn">${b.snowfall_sum[i].toFixed(0)}</td><td>${Math.round(b.wind_gusts_10m_max[i])}</td></tr>`}).join('');
-    $('#fc').className=''; $('#fc').innerHTML=`<table class="fc"><thead><tr><th>Den</th><th>Rokytnice<br>536 m °C</th><th>Lysá hora<br>1315 m °C</th><th>srážky<br>mm</th><th>nový sníh<br>nahoře cm</th><th>nárazy<br>nahoře km/h</th></tr></thead><tbody>${rows}</tbody></table>`;
+    const [a,b]=j.map(x=>x.daily);
+    const dn=['neděle','pondělí','úterý','středa','čtvrtek','pátek','sobota'];
+    const rng=(x,i)=>`<span class="lo">${fmt(x.temperature_2m_min[i])}</span> až <span class="hi">${fmt(x.temperature_2m_max[i])}</span> °C`;
+    $('#fc').className=''; $('#fc').innerHTML=a.time.map((d,i)=>{const dt=new Date(d+'T12:00');
+      const p=a.precipitation_sum[i], sn=b.snowfall_sum[i], g=Math.round(b.wind_gusts_10m_max[i]);
+      return `<div class="fcd"><div class="fct"><b>${i===0?'Dnes':i===1?'Zítra':dn[dt.getDay()]}</b> ${dt.getDate()}. ${dt.getMonth()+1}. <span class="w">– ${esc(WMO[a.weather_code[i]]??'')}</span></div>
+      <div class="fcr"><span>Dole – Rokytnice (536 m)</span><span>${rng(a,i)}</span></div>
+      <div class="fcr"><span>Nahoře – Lysá hora (1315 m)</span><span>${rng(b,i)}</span></div>
+      <div class="fcx">${p<0.1?'bez srážek':`srážky ${p.toFixed(1).replace('.',',')} mm`}${sn>=0.5?` · nahoře nasněží ${sn.toFixed(0)} cm`:''} · vítr nahoře v nárazech až ${g} km/h</div></div>`}).join('')
+      +'<div class="fcn">Teploty = nejnižší až nejvyšší za celý den (u dneška i hodiny, které už proběhly). Srážky v mm = litry vody na m² za den (1 mm ≈ 1 cm nového sněhu). Vítr = nejsilnější poryvy na hřebenech.</div>';
   }catch(e){$('#fc').textContent='Předpověď se nepodařilo načíst.'}
 }
 const ro=new ResizeObserver(()=>drawChart()); ro.observe($('#chart'));
