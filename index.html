@@ -92,7 +92,7 @@ th{color:var(--mut);font-weight:500}
     </div>
     <div>
       <table><thead><tr><th>Místo</th><th class="n">m n. m.</th><th class="n">model °C</th><th class="n">měřeno °C</th></tr></thead><tbody id="ttab"></tbody></table>
-      <div class="note">Model = vypočtená teplota přepočtená na výšku místa (Open-Meteo). Měřeno = teplota z kamer Dolní náměstí a Hydronet (OCR) a z webu Nahoru Resortu, aktualizace cca každých 10 min; starší než 90 min se nepoužije. Polohy a nadmořské výšky míst: Mapy.com. Měření ČHMÚ: poslední 10min hodnota, data ČHMÚ (opendata.chmi.cz). Obnova každých 10 min.</div>
+      <div class="note">Model = vypočtená teplota přepočtená na výšku místa (Open-Meteo). Měřeno = teplota z kamer Dolní náměstí a Hydronet (OCR), z webu Nahoru Resortu a ze stanic ČHMÚ, aktualizace cca každých 10 min; starší než 90 min se nepoužije. Polohy a nadmořské výšky míst: Mapy.com. Stanice ČHMÚ (vč. Dvoraček): poslední 10min hodnota z otevřených dat ČHMÚ (opendata.chmi.cz), stahuje skript na GitHubu. Obnova každých 10 min.</div>
     </div>
   </div>
 </details>
@@ -147,14 +147,6 @@ const CAMLOC={'Panorama Lysá hora & Kotel':'centrum','Dolní náměstí':'dolni
  'Chata Švadlenka':'svad','Chata Švadlenka – PTZ':'svad','Skiareál Pařez (Studenov)':'studD',
  'Skiareál Koupaliště (Studenov)':'studD','Udatný – dolní stanice lanovky':'studD',
  'Udatný – horní stanice lanovky':'studH','Udatný – U Rokytky':'hdD','Skiareál Karbo (Rokytno)':'rokytno'};
-// stanice ČHMÚ v okolí (WSI, výška dle metadat ČHMÚ)
-const STAT=[
- {id:'0-203-0-11606',n:'Harrachov',e:675},
- {id:'0-203-0-11605',n:'Desná, Souš',e:772},
- {id:'0-203-0-11644',n:'Benecko',e:780},
- {id:'0-203-0-11559',n:'Kořenov, Jizerka',e:858},
- {id:'0-203-0-11640',n:'Labská bouda',e:1320},
-];
 const TEMP={}; // loc id -> °C
 const fmt=v=>v==null||isNaN(v)?'–':(v>0?'+':'')+v.toFixed(1);
 
@@ -168,22 +160,10 @@ async function loadModel(){
   if(ks.every(k=>TEMP[k]==null))throw new Error('model bez dat');
   return j[0]?.current?.time;
 }
-const ymd=d=>d.toISOString().slice(0,10).replace(/-/g,''); // ČHMÚ soubory jsou podle data UTC
-async function loadStation(s){
-  for(const back of [0,1]){
-    const d=new Date(Date.now()-back*864e5);
-    const r=await fetch(`https://opendata.chmi.cz/meteorology/climate/now/data/10m-${s.id}-${ymd(d)}.json`);
-    if(!r.ok)continue;
-    const rows=(await r.json())?.data?.data?.values||[];
-    const t=rows.filter(v=>v[1]==='T'&&v[3]!=null);
-    if(t.length){const last=t[t.length-1]; s.t=+last[3]; s.dt=new Date(last[2]); return}
-  }
-  throw new Error('bez dat');
-}
 const ks0=()=>Object.keys(LOCS);
 // naměřené teploty (teploty.json, plní GitHub Actions); id měření -> místo na hoře
 const MEAS_URL='https://raw.githubusercontent.com/Dynomit51/rokytno-webkamery/main/teploty.json';
-const MEAS_LOC={dolni:'dolni',lysa:'lysa'};
+const MEAS_LOC={dolni:'dolni',lysa:'lysa','chmi-dvor':'dvor'};
 const FRESH=90*60*1000; // měření starší než 90 min se nepoužije
 let MEAS=[];
 async function loadMeas(){
@@ -198,11 +178,8 @@ async function loadTemps(){
   const msg=[];
   try{const tm=await loadModel(); msg.push($('#mdl').selectedOptions[0].text+' '+(tm?tm.slice(11,16):''))}
   catch(e){ks0().forEach(k=>TEMP[k]=null);msg.push('model nedostupný')}
-  try{await loadMeas();const n=MEAS.filter(m=>m.fresh).length;msg.push(`měření ${n}/${MEAS.length}`)}
+  try{await loadMeas();const n=MEAS.filter(m=>m.fresh).length;msg.push(`měření ${n}/${MEAS.length} (vč. ČHMÚ)`)}
   catch(e){MEAS=[];msg.push('měření nedostupné')}
-  const res=await Promise.allSettled(STAT.map(loadStation));
-  const ok=res.filter(r=>r.status==='fulfilled').length;
-  msg.push(ok?`ČHMÚ ${ok}/${STAT.length}`:'ČHMÚ nedostupné');
   $('#tstat').textContent='· '+msg.join(' · ');
   drawTable(); drawChart(); drawMap(); badges();
 }
@@ -211,8 +188,7 @@ function rowsAll(){
   const loc=Object.entries(LOCS).map(([k,l])=>{const m=measFor(k);
     return {n:l.n,e:l.e,est:l.est,mod:TEMP[k],meas:m?.t,mt:hm(m?.dt),t:m?m.t:TEMP[k],isM:!!m,m:1}});
   const extra=MEAS.filter(m=>!MEAS_LOC[m.id]).map(m=>({n:m.name,e:m.e,mod:null,meas:m.fresh?m.t:null,mt:m.fresh?hm(m.dt):'',m:2}));
-  const st=STAT.map(s=>({n:s.n+' (ČHMÚ)',e:s.e,mod:null,meas:s.t,mt:hm(s.dt),m:0}));
-  return [...loc,...st,...extra].sort((a,b)=>(b.e??-1)-(a.e??-1));
+  return [...loc,...extra].sort((a,b)=>(b.e??-1)-(a.e??-1));
 }
 function drawTable(){
   const ico=r=>r.m===1?`<span class="dot" style="background:${r.t==null?'#888':tcol(r.t)}"></span>`:'<span class="sq" style="background:#ff8a3d"></span>';
@@ -288,7 +264,8 @@ function drawMap(){
     const m=measFor(k), t=m?m.t:TEMP[k], col=m?'#ff8a3d':(t==null?'#888':tcol(t));
     const html=`<div class="lbl-t${m?' m':''}" style="border-color:${col}"><b>${fmt(t)}°</b>${narrow?'':' '+esc(l.s)}</div>`;
     const icon=L.divIcon({html,className:'',iconSize:null,iconAnchor:[0,0]});
-    const pop=`<b>${esc(l.n)}</b><br>${l.e} m n. m.<br>model: ${fmt(TEMP[k])} °C`+(m?`<br><b>naměřeno: ${fmt(m.t)} °C</b> (${m.dt.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})})`:'');
+    const pop=`<b>${esc(l.n)}</b><br>${l.e} m n. m.<br>model: ${fmt(TEMP[k])} °C`+(m?`<br><b>naměřeno: ${fmt(m.t)} °C</b> (${m.dt.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})}, ${esc(m.src.replace(/ 0-.*/,''))})`:'')
+      +(m&&m.snow!=null?`<br>sníh: ${m.snow} cm`:'');
     if(mk[k]){mk[k].setIcon(icon);mk[k].setPopupContent(pop)} else mk[k]=L.marker([l.lat,l.lon],{icon}).bindPopup(pop).addTo(map);
   }
 }
