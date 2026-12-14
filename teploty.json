@@ -1,0 +1,29 @@
+{
+ "updated": "2026-12-14T18:15:30+00:00",
+ "measured": [
+  {
+   "id": "dolni",
+   "name": "Rokytnice – Dolní náměstí",
+   "e": null,
+   "src": "kamera rokytnice.com",
+   "t": -1.3,
+   "time": "2026-12-14T18:15:30+00:00"
+  },
+  {
+   "id": "lysa",
+   "name": "Lysá hora (Hydronet)",
+   "e": 1290,
+   "src": "kamera hydronet.cz",
+   "t": -4.1,
+   "time": "2026-12-14T18:15:30+00:00"
+  },
+  {
+   "id": "nahoru",
+   "name": "Nahoru Resort",
+   "e": null,
+   "src": "web rokytnice.nhr.cz",
+   "t": -2.2,
+   "time": "2026-12-14T18:15:30+00:00"
+  }
+ ]
+}
