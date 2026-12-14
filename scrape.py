@@ -4,6 +4,7 @@ Zdroje:
   - kamera Dolní náměstí (rokytnice.com) - teplota vpálená do snímku, čte se přes OCR
   - kamery Hydronet na Lysé hoře - teplota vpálená do snímku, OCR
   - web Nahoru Resortu - teplota přímo v HTML
+  - stanice ČHMÚ (otevřená data opendata.chmi.cz, 10minutová data) - teplota, u Dvoraček i sníh
 
 Spouští ho GitHub Actions (viz .github/workflows/teploty.yml).
 """
@@ -11,7 +12,7 @@ import io
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import requests
 from PIL import Image, ImageOps
@@ -75,6 +76,38 @@ def src_nahoru():
     return num(m.group(1))
 
 
+CHMI_URL = "https://opendata.chmi.cz/meteorology/climate/now/data/10m-{wsi}-{d}.json"
+# id, WSI, název, výška (metadata ČHMÚ)
+CHMI = [
+    ("chmi-dvor", "0-203-0-10501021001", "Dvoračky (ČHMÚ)", 1115),
+    ("chmi-harr", "0-203-0-11606", "Harrachov (ČHMÚ)", 675),
+    ("chmi-vys", "0-203-0-10501078001", "Vysoké nad Jizerou (ČHMÚ)", 695),
+    ("chmi-desna", "0-203-0-11605", "Desná, Souš (ČHMÚ)", 772),
+    ("chmi-ben", "0-203-0-11644", "Benecko (ČHMÚ)", 780),
+    ("chmi-prich", "0-203-0-10501066001", "Příchovice (ČHMÚ)", 830),
+    ("chmi-jiz", "0-203-0-11559", "Kořenov, Jizerka (ČHMÚ)", 858),
+    ("chmi-labska", "0-203-0-11640", "Labská bouda (ČHMÚ)", 1320),
+]
+
+
+def chmi_station(wsi):
+    """Vrátí (teplota, čas ISO, sníh cm nebo None) z posledních 10min dat ČHMÚ."""
+    now = datetime.now(timezone.utc)
+    for back in (0, 1):  # soubory jsou podle data UTC; krátce po půlnoci zkusí i včerejší
+        d = (now - timedelta(days=back)).strftime("%Y%m%d")
+        r = requests.get(CHMI_URL.format(wsi=wsi, d=d), headers=UA, timeout=30)
+        if r.status_code != 200:
+            continue
+        rows = r.json().get("data", {}).get("data", {}).get("values", [])
+        t = [v for v in rows if v[1] == "T" and v[3] is not None]
+        if not t:
+            continue
+        snow = [v for v in rows if v[1] == "SCEa" and v[3] is not None]
+        last = t[-1]
+        return float(last[3]), last[2].replace("Z", "+00:00"), (float(snow[-1][3]) if snow else None)
+    raise ValueError("žádná data T")
+
+
 SOURCES = [
     # id, název, nadmořská výška (None = neznámá), zdroj, funkce
     ("dolni", "Rokytnice – Dolní náměstí", None, "kamera rokytnice.com", src_dolni),
@@ -103,6 +136,18 @@ def main():
             rec["t"] = prev.get("t")          # ponechá poslední dobrou hodnotu
             rec["time"] = prev.get("time")    # i s jejím časem, stránka pozná stáří
             rec["err"] = str(e)[:200]
+        out.append(rec)
+    for sid, wsi, name, elev in CHMI:
+        rec = {"id": sid, "name": name, "e": elev, "src": "ČHMÚ " + wsi}
+        try:
+            rec["t"], rec["time"], snow = chmi_station(wsi)
+            if snow is not None:
+                rec["snow"] = snow
+            print(f"OK   {sid}: {rec['t']} °C")
+        except Exception as e:
+            print(f"CHYBA {sid}: {e}", file=sys.stderr)
+            prev = old.get(sid, {})
+            rec["t"], rec["time"], rec["err"] = prev.get("t"), prev.get("time"), str(e)[:200]
         out.append(rec)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"updated": now, "measured": out}, f, ensure_ascii=False, indent=1)
