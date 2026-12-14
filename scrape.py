@@ -2,12 +2,14 @@
 
 Zdroje:
   - kamera Dolní náměstí (rokytnice.com) - teplota vpálená do snímku, čte se přes OCR
-  - kamery Hydronet na Lysé hoře - teplota vpálená do snímku, OCR
+  - kamery Hydronet (Lysá hora, Vrbatova bouda, Kamenec, Rejdice, Kořenov, Jizerka) - OCR
+  - web Sportovního areálu Harrachov (skiareal.com) - Harrachov a Čertova hora
   - web Nahoru Resortu - teplota přímo v HTML
   - stanice ČHMÚ (otevřená data opendata.chmi.cz, 10minutová data) - teplota, u Dvoraček i sníh
 
 Spouští ho GitHub Actions (viz .github/workflows/teploty.yml).
 """
+import html
 import io
 import json
 import re
@@ -56,15 +58,37 @@ def src_dolni():
     return ocr_temp(img, (0.85, 0.85, 0.995, 0.91), 2)
 
 
-def src_lysa():
-    err = None
-    for cam in ("lysa-jih", "lysa-zapad", "lysa-vychod", "lysa-sever"):
-        try:
-            img = get_image(f"https://www.hydronet.cz/{cam}/now.jpg")
-            return ocr_temp(img, (0.86, 0.0, 1.0, 0.10), 3)
-        except Exception as e:  # zkusí další kameru
-            err = e
-    raise err
+def hydronet(*cams):
+    """Teplota z kamery Hydronet (text vpravo nahoře); zkusí kamery v pořadí."""
+    def fn():
+        err = None
+        for cam in cams:
+            try:
+                img = get_image(f"https://www.hydronet.cz/{cam}/now.jpg")
+                return ocr_temp(img, (0.78, 0.0, 1.0, 0.12), 3)
+            except Exception as e:  # zkusí další kameru
+                err = e
+        raise err
+    return fn
+
+
+_harr = {}
+
+
+def harrachov(label):
+    """Teplota z webu Sportovního areálu Harrachov (stažen jednou za běh)."""
+    def fn():
+        if "t" not in _harr:
+            r = requests.get("https://skiareal.com/en/summer", headers=UA, timeout=30)
+            r.raise_for_status()
+            t = re.sub(r"<script[\s\S]*?</script>", " ", r.text)
+            t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+            _harr["t"] = re.sub(r"\s+", " ", t)
+        m = re.search(r"Temperature " + label + r"\s*([-−]?\d+(?:[.,]\d+)?)\s*°", _harr["t"])
+        if not m:
+            raise ValueError("teplota " + label + " na webu nenalezena")
+        return num(m.group(1))
+    return fn
 
 
 def src_nahoru():
@@ -77,14 +101,13 @@ def src_nahoru():
 
 
 CHMI_URL = "https://opendata.chmi.cz/meteorology/climate/now/data/10m-{wsi}-{d}.json"
-# id, WSI, název, výška (metadata ČHMÚ)
-CHMI = [
-    ("chmi-dvor", "0-203-0-10501021001", "Dvoračky (ČHMÚ)", 1115),
-    ("chmi-harr", "0-203-0-11606", "Harrachov (ČHMÚ)", 675),
-    ("chmi-desna", "0-203-0-11605", "Desná, Souš (ČHMÚ)", 772),
-    ("chmi-prich", "0-203-0-10501066001", "Příchovice (ČHMÚ)", 830),
-    ("chmi-jiz", "0-203-0-11559", "Kořenov, Jizerka (ČHMÚ)", 858),
-    ("chmi-labska", "0-203-0-11640", "Labská bouda (ČHMÚ)", 1320),
+CHMI = [  # id, WSI, název, výška, lat, lon (metadata ČHMÚ)
+    ("chmi-dvor", "0-203-0-10501021001", "Dvoračky (ČHMÚ)", 1115, 50.748172, 15.514525),
+    ("chmi-harr", "0-203-0-11606", "Harrachov (ČHMÚ)", 675, 50.781746, 15.420036),
+    ("chmi-desna", "0-203-0-11605", "Desná, Souš (ČHMÚ)", 772, 50.789354, 15.319286),
+    ("chmi-prich", "0-203-0-10501066001", "Příchovice (ČHMÚ)", 830, 50.74645, 15.35358),
+    ("chmi-jiz", "0-203-0-11559", "Kořenov, Jizerka (ČHMÚ)", 858, 50.819878, 15.344272),
+    ("chmi-labska", "0-203-0-11640", "Labská bouda (ČHMÚ)", 1320, 50.769883, 15.544927),
 ]
 
 
@@ -106,11 +129,19 @@ def chmi_station(wsi):
     raise ValueError("žádná data T")
 
 
+# id, název, výška, lat, lon, přibližná poloha?, zdroj, funkce
 SOURCES = [
-    # id, název, nadmořská výška (None = neznámá), zdroj, funkce
-    ("dolni", "Rokytnice – Dolní náměstí", None, "kamera rokytnice.com", src_dolni),
-    ("lysa", "Lysá hora (Hydronet)", 1290, "kamera hydronet.cz", src_lysa),
-    ("nahoru", "Nahoru Resort", None, "web rokytnice.nhr.cz", src_nahoru),
+    ("dolni", "Rokytnice – Dolní náměstí", 536, 50.72905, 15.45053, False, "kamera rokytnice.com", src_dolni),
+    ("lysa", "Lysá hora (Hydronet)", 1294, 50.7525, 15.5070, True, "kamera hydronet.cz",
+     hydronet("lysa-jih", "lysa-zapad", "lysa-vychod", "lysa-sever")),
+    ("nahoru", "Nahoru Resort (místo neuvedeno)", None, None, None, True, "web rokytnice.nhr.cz", src_nahoru),
+    ("harr-dole", "Harrachov – areál", 667, 50.7735, 15.4268, True, "web skiareal.com", harrachov("Harrachov")),
+    ("certova", "Čertova hora", 1020, 50.76173, 15.43048, False, "web skiareal.com", harrachov("Čertova hora")),
+    ("hyd-vrbata", "Vrbatova bouda", 1392, 50.75142, 15.54882, False, "kamera hydronet.cz", hydronet("vrbata")),
+    ("hyd-kamenec", "Kamenec (Jablonec n. J.)", 494, 50.69960, 15.42327, True, "kamera hydronet.cz", hydronet("kokrhac")),
+    ("hyd-rejdice", "Rejdice", 787, 50.73514, 15.36871, True, "kamera hydronet.cz", hydronet("rejdice")),
+    ("hyd-korenov", "Kořenov", 742, 50.75926, 15.36532, True, "kamera hydronet.cz", hydronet("korenov")),
+    ("hyd-jizerka", "Jizerka (osada)", 861, 50.81848, 15.34548, True, "kamera hydronet.cz", hydronet("bukovec")),
 ]
 
 
@@ -122,8 +153,8 @@ def main():
         old = {}
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     out = []
-    for sid, name, elev, src, fn in SOURCES:
-        rec = {"id": sid, "name": name, "e": elev, "src": src}
+    for sid, name, elev, lat, lon, approx, src, fn in SOURCES:
+        rec = {"id": sid, "name": name, "e": elev, "lat": lat, "lon": lon, "approx": approx, "src": src}
         try:
             rec["t"] = fn()
             rec["time"] = now
@@ -135,8 +166,8 @@ def main():
             rec["time"] = prev.get("time")    # i s jejím časem, stránka pozná stáří
             rec["err"] = str(e)[:200]
         out.append(rec)
-    for sid, wsi, name, elev in CHMI:
-        rec = {"id": sid, "name": name, "e": elev, "src": "ČHMÚ " + wsi}
+    for sid, wsi, name, elev, lat, lon in CHMI:
+        rec = {"id": sid, "name": name, "e": elev, "lat": lat, "lon": lon, "src": "ČHMÚ " + wsi}
         try:
             rec["t"], rec["time"], snow = chmi_station(wsi)
             if snow is not None:
