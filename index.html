@@ -308,7 +308,7 @@ function showTab(t){
 }
 // ---- Předpověď počasí (Yr / MET Norway, Locationforecast 2.0) ----
 // Jednoduchý GET z prohlížeče (podmínky api.met.no povolují u stránek s malým provozem; prohlížeč respektuje hlavičku Expires).
-const FCP=[{n:'Rokytnice',lat:50.7291,lon:15.4505,e:536},{n:'Lysá hora',lat:50.7531,lon:15.5071,e:1315}];
+const FCP=[{n:'Studená (Horní Rokytnice)',lat:50.7475,lon:15.4564,e:989},{n:'Rokytnice – město',lat:50.7291,lon:15.4505,e:536},{n:'Lysá hora',lat:50.7531,lon:15.5071,e:1315}];
 let fcSel=0; const fcData={};
 const ICO=c=>`https://cdn.jsdelivr.net/gh/metno/weathericons@main/weather/svg/${c}.svg`;
 const SYM={clearsky:'jasno',fair:'skoro jasno',partlycloudy:'polojasno',cloudy:'zataženo',fog:'mlha',rain:'déšť',lightrain:'slabý déšť',heavyrain:'silný déšť',rainshowers:'dešťové přeháňky',lightrainshowers:'slabé přeháňky',heavyrainshowers:'silné přeháňky',sleet:'déšť se sněhem',lightsleet:'slabý déšť se sněhem',heavysleet:'silný déšť se sněhem',sleetshowers:'přeháňky deště se sněhem',lightsleetshowers:'slabé přeháňky deště se sněhem',heavysleetshowers:'silné přeháňky deště se sněhem',snow:'sněžení',lightsnow:'slabé sněžení',heavysnow:'silné sněžení',snowshowers:'sněhové přeháňky',lightsnowshowers:'slabé sněhové přeháňky',heavysnowshowers:'silné sněhové přeháňky'};
