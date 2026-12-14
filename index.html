@@ -196,10 +196,11 @@ const ks0=()=>Object.keys(LOCS);
 const MEAS_URL='https://raw.githubusercontent.com/Dynomit51/rokytnice-webkamery/main/teploty.json';
 const MEAS_LOC={dolni:'dolni',lysa:'lysa','chmi-dvor':'dvor'};
 const FRESH=90*60*1000; // měření starší než 90 min se nepoužije
-let MEAS=[];
+let MEAS=[], MODEL_BAK=null;
 async function loadMeas(){
   const r=await fetch(MEAS_URL+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok)throw new Error(r.status);
-  MEAS=((await r.json()).measured||[]).map(m=>({...m,dt:m.time?new Date(m.time):null,
+  const jj=await r.json(); MODEL_BAK=jj.model||null;
+  MEAS=(jj.measured||[]).map(m=>({...m,dt:m.time?new Date(m.time):null,
     fresh:m.t!=null&&m.time&&Date.now()-new Date(m.time)<FRESH}));
 }
 const measFor=k=>MEAS.find(m=>MEAS_LOC[m.id]===k&&m.fresh);
@@ -207,10 +208,19 @@ const tShow=k=>{const m=measFor(k);return m?m.t:TEMP[k]};
 async function loadTemps(){
   $('#tstat').textContent='· načítám…';
   const msg=[];
-  try{const tm=await loadModel(); msg.push($('#mdl').selectedOptions[0].text+' '+(tm?tm.slice(11,16):''))}
-  catch(e){ks0().forEach(k=>TEMP[k]=null);msg.push('model nedostupný')}
-  try{await loadMeas();const n=MEAS.filter(m=>m.fresh).length;msg.push(`měření ${n}/${MEAS.length} (vč. ČHMÚ)`)}
-  catch(e){MEAS=[];msg.push('měření nedostupné')}
+  let mErr=null, mMsg='';
+  try{const tm=await loadModel(); mMsg=$('#mdl').selectedOptions[0].text+' '+(tm?tm.slice(11,16):'')}
+  catch(e){ try{await new Promise(r=>setTimeout(r,1500)); const tm=await loadModel(); mMsg=$('#mdl').selectedOptions[0].text+' '+(tm?tm.slice(11,16):'')}catch(e2){mErr=e2} }
+  let measMsg;
+  try{await loadMeas();const n=MEAS.filter(m=>m.fresh).length;measMsg=`měření ${n}/${MEAS.length} (vč. ČHMÚ)`}
+  catch(e){MEAS=[];measMsg='měření nedostupné'}
+  if(mErr){ // záloha: model stažený skriptem na GitHubu
+    const b=MODEL_BAK, bt=b&&new Date(b.time+'Z'), ok=b&&b.t&&Date.now()-bt<3*3600e3;
+    ks0().forEach(k=>TEMP[k]=ok?b.t[k]??null:null);
+    mMsg=ok?'Open-Meteo (záloha) '+bt.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'model nedostupný';
+    console.warn('Open-Meteo z prohlížeče selhalo:',mErr);
+  }
+  msg.push(mMsg,measMsg);
   $('#tstat').textContent='· '+msg.join(' · ');
   drawTable(); drawChart(); drawMap(); badges();
 }

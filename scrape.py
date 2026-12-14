@@ -147,6 +147,33 @@ SOURCES = [
 ]
 
 
+# Záloha modelu Open-Meteo pro body na stránce (když se prohlížeči nepodaří API načíst,
+# např. při limitu požadavků ze sdílené IP mobilního operátora).
+MODEL_LOCS = {  # id: (lat, lon, výška) – stejné jako LOCS v index.html
+    "dolni": (50.72905, 15.45053, 536), "centrum": (50.73047, 15.47248, 599),
+    "rokytno": (50.72843, 15.48077, 626), "hdD": (50.73687, 15.47719, 640),
+    "studD": (50.73786, 15.44185, 674), "svad": (50.74461, 15.49685, 896),
+    "hdM": (50.74595, 15.48937, 901), "studH": (50.7501, 15.4408, 933),
+    "dvor": (50.74742, 15.51200, 1126), "lysa": (50.75314, 15.50714, 1315),
+}
+
+
+def model_temps():
+    ks = list(MODEL_LOCS)
+    q = {
+        "current": "temperature_2m", "timezone": "GMT",
+        "latitude": ",".join(str(MODEL_LOCS[k][0]) for k in ks),
+        "longitude": ",".join(str(MODEL_LOCS[k][1]) for k in ks),
+        "elevation": ",".join(str(MODEL_LOCS[k][2]) for k in ks),
+    }
+    r = requests.get("https://api.open-meteo.com/v1/forecast", params=q, headers=UA, timeout=30)
+    r.raise_for_status()
+    j = r.json()
+    if not isinstance(j, list):
+        j = [j]
+    return {"time": j[0]["current"]["time"], "t": {k: j[i]["current"]["temperature_2m"] for i, k in enumerate(ks)}}
+
+
 def main():
     try:
         with open(OUT, encoding="utf-8") as f:
@@ -180,8 +207,14 @@ def main():
             prev = old.get(sid, {})
             rec["t"], rec["time"], rec["err"] = prev.get("t"), prev.get("time"), str(e)[:200]
         out.append(rec)
+    data = {"updated": now, "measured": out}
+    try:
+        data["model"] = model_temps()
+        print("OK   model Open-Meteo")
+    except Exception as e:
+        print(f"CHYBA model: {e}", file=sys.stderr)
     with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"updated": now, "measured": out}, f, ensure_ascii=False, indent=1)
+        json.dump(data, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
