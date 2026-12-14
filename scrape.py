@@ -81,9 +81,7 @@ CHMI_URL = "https://opendata.chmi.cz/meteorology/climate/now/data/10m-{wsi}-{d}.
 CHMI = [
     ("chmi-dvor", "0-203-0-10501021001", "Dvoračky (ČHMÚ)", 1115),
     ("chmi-harr", "0-203-0-11606", "Harrachov (ČHMÚ)", 675),
-    ("chmi-vys", "0-203-0-10501078001", "Vysoké nad Jizerou (ČHMÚ)", 695),
     ("chmi-desna", "0-203-0-11605", "Desná, Souš (ČHMÚ)", 772),
-    ("chmi-ben", "0-203-0-11644", "Benecko (ČHMÚ)", 780),
     ("chmi-prich", "0-203-0-10501066001", "Příchovice (ČHMÚ)", 830),
     ("chmi-jiz", "0-203-0-11559", "Kořenov, Jizerka (ČHMÚ)", 858),
     ("chmi-labska", "0-203-0-11640", "Labská bouda (ČHMÚ)", 1320),
@@ -99,10 +97,10 @@ def chmi_station(wsi):
         if r.status_code != 200:
             continue
         rows = r.json().get("data", {}).get("data", {}).get("values", [])
-        t = [v for v in rows if v[1] == "T" and v[3] is not None]
+        t = [v for v in rows if v[1] == "T" and v[3] not in (None, "")]
         if not t:
             continue
-        snow = [v for v in rows if v[1] == "SCEa" and v[3] is not None]
+        snow = [v for v in rows if v[1] == "SCEa" and v[3] not in (None, "")]
         last = t[-1]
         return float(last[3]), last[2].replace("Z", "+00:00"), (float(snow[-1][3]) if snow else None)
     raise ValueError("žádná data T")
