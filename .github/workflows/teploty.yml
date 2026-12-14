@@ -3,7 +3,7 @@ name: Teploty
 on:
   schedule:
     # každých 10 minut, mimo celé hodiny (v :00 bývá GitHub přetížený)
-    - cron: "7,17,27,37,47,57 * * * *"
+    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch: {}   # ruční spuštění tlačítkem "Run workflow"
 
 permissions:
