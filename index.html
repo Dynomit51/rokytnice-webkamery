@@ -63,6 +63,14 @@ th{color:var(--mut);font-weight:500}
 .lbl-t.m{border-color:#ff8a3d}
 .lbl-t small{color:#9fb3c2;display:block;font-size:10.5px}
 .mlogo img{width:90px;display:block}
+.fch{margin:10px 0 6px;font-size:15px}
+#tabwrap{max-height:460px;overflow:auto}
+#fc{overflow-x:auto}
+.fc{width:100%;border-collapse:collapse;font-size:13px}
+.fc td,.fc th{padding:5px 4px;border-bottom:1px solid #26313a;text-align:center;white-space:nowrap}
+.fc td:first-child,.fc th:first-child{text-align:left}
+.fc .w{font-size:12px;color:var(--mut);white-space:normal;text-align:left}
+.fc .hi{color:#ffb36b}.fc .lo{color:#9fd0ff}.fc .sn{color:#e8f1f8}
 .tt{font-size:12px;font-weight:700;padding:2px 6px;border-radius:4px;background:#22303b;white-space:nowrap}
 </style>
 </head>
@@ -85,14 +93,16 @@ th{color:var(--mut);font-weight:500}
   <summary>Teploty podle nadmořské výšky <span id="tstat" class="note"></span></summary>
   <div class="wrap">
     <div>
-      <div class="tabs"><button id="tbMap" class="on">Zimní mapa</button><button id="tbHora">Hora</button></div>
+      <div class="tabs"><button id="tbMap" class="on">Zimní mapa</button><button id="tbHora">Hora</button><button id="tbTab">Tabulka</button></div>
       <div id="map"></div>
       <svg id="chart" role="img" aria-label="Graf teploty podle nadmořské výšky"></svg>
-      <div class="lg"><span>Oranžový rámeček / čtvereček = naměřeno (kamera nebo web), ostatní = model. Na mapě klikněte na štítek pro podrobnosti. V pohledu „Hora“ jsou body ve správné nadmořské výšce, tvar hory je ilustrační. Barva = teplota (modrá zima, žlutá/oranžová nad nulou).</span></div>
+      <div id="tabwrap"><table><thead><tr><th>Místo</th><th class="n">m n. m.</th><th class="n">model °C</th><th class="n">měřeno °C</th></tr></thead><tbody id="ttab"></tbody></table></div>
+      <div class="lg"><span>Oranžový rámeček = naměřeno (stanice ČHMÚ, kamery, weby), modrý/šedý = model Open-Meteo. Klikněte na štítek pro podrobnosti. ≈ = poloha nebo výška přibližná.</span></div>
     </div>
     <div>
-      <table><thead><tr><th>Místo</th><th class="n">m n. m.</th><th class="n">model °C</th><th class="n">měřeno °C</th></tr></thead><tbody id="ttab"></tbody></table>
-      <div class="note">Model = vypočtená teplota přepočtená na výšku místa (Open-Meteo). Měřeno = teplota z kamer Dolní náměstí a Hydronet (OCR), z webu Nahoru Resortu a ze stanic ČHMÚ, aktualizace cca každých 10 min; starší než 90 min se nepoužije. Polohy a nadmořské výšky míst: Mapy.com. Stanice ČHMÚ (vč. Dvoraček): poslední 10min hodnota z otevřených dat ČHMÚ (opendata.chmi.cz), stahuje skript na GitHubu. Obnova každých 10 min.</div>
+      <h3 class="fch">Předpověď počasí</h3>
+      <div id="fc" class="note">načítám…</div>
+      <div class="note">Model = vypočtená teplota přepočtená na výšku místa (Open-Meteo). Měřeno = stanice ČHMÚ (opendata.chmi.cz, zpoždění cca 40 min), kamery rokytnice.com a Hydronet (OCR), weby Nahoru Resortu a Sportovního areálu Harrachov; stahuje skript na GitHubu cca každých 10 min, starší než 90 min se nepoužije. Polohy a výšky: Mapy.com. Předpověď: Open-Meteo.</div>
     </div>
   </div>
 </details>
@@ -187,7 +197,7 @@ function rowsAll(){
   const hm=d=>d?d.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'';
   const loc=Object.entries(LOCS).map(([k,l])=>{const m=measFor(k);
     return {n:l.n,e:l.e,est:l.est,mod:TEMP[k],meas:m?.t,mt:hm(m?.dt),t:m?m.t:TEMP[k],isM:!!m,m:1}});
-  const extra=MEAS.filter(m=>!MEAS_LOC[m.id]).map(m=>({n:m.name,e:m.e,mod:null,meas:m.fresh?m.t:null,mt:m.fresh?hm(m.dt):'',m:2}));
+  const extra=MEAS.filter(m=>!MEAS_LOC[m.id]).map(m=>({n:m.name,e:m.e,est:m.approx,mod:null,meas:m.fresh?m.t:null,mt:m.fresh?hm(m.dt):'',m:2}));
   return [...loc,...extra].sort((a,b)=>(b.e??-1)-(a.e??-1));
 }
 function drawTable(){
@@ -243,7 +253,7 @@ function badges(){
 const $=s=>document.querySelector(s), grid=$('#grid');
 // ---- Zimní mapa Mapy.com ----
 const MAPY_KEY='xn4H3xvLCuhLhQJhu_xNbsBZWeXpOMtMK-eUbOjGg_g';
-let map=null, mk={};
+let map=null, mk={}, mk2={}, fitted=false;
 function initMap(){
   if(map||!window.L)return;
   map=L.map('map',{scrollWheelZoom:false});
@@ -259,21 +269,51 @@ function initMap(){
 }
 function drawMap(){
   if(!map)return;
-  const narrow=map.getSize().x<520;
+  const narrow=map.getSize().x<520, far=narrow||map.getZoom()<13;
   for(const [k,l] of Object.entries(LOCS)){
     const m=measFor(k), t=m?m.t:TEMP[k], col=m?'#ff8a3d':(t==null?'#888':tcol(t));
-    const html=`<div class="lbl-t${m?' m':''}" style="border-color:${col}"><b>${fmt(t)}°</b>${narrow?'':' '+esc(l.s)}</div>`;
+    const html=`<div class="lbl-t${m?' m':''}" style="border-color:${col}"><b>${fmt(t)}°</b>${far?'':' '+esc(l.s)}</div>`;
     const icon=L.divIcon({html,className:'',iconSize:null,iconAnchor:[0,0]});
     const pop=`<b>${esc(l.n)}</b><br>${l.e} m n. m.<br>model: ${fmt(TEMP[k])} °C`+(m?`<br><b>naměřeno: ${fmt(m.t)} °C</b> (${m.dt.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})}, ${esc(m.src.replace(/ 0-.*/,''))})`:'')
       +(m&&m.snow!=null?`<br>sníh: ${m.snow} cm`:'');
     if(mk[k]){mk[k].setIcon(icon);mk[k].setPopupContent(pop)} else mk[k]=L.marker([l.lat,l.lon],{icon}).bindPopup(pop).addTo(map);
   }
+  // ostatní měřené body (stanice ČHMÚ, kamery Hydronet, Harrachov…)
+  for(const m of MEAS){
+    if(MEAS_LOC[m.id]||m.lat==null)continue;
+    const ok=m.fresh, nm=m.name.replace(' (ČHMÚ)','');
+    const html=`<div class="lbl-t m" style="border-color:${ok?'#ff8a3d':'#666'};${ok?'':'opacity:.6'}"><b>${ok?fmt(m.t)+'°':'–'}</b>${narrow?'':' '+esc(nm)}</div>`;
+    const icon=L.divIcon({html,className:'',iconSize:null,iconAnchor:[0,0]});
+    const pop=`<b>${esc(m.name)}</b><br>${m.approx?'≈':''}${m.e??'?'} m n. m.<br>`+(ok?`<b>naměřeno: ${fmt(m.t)} °C</b> (${m.dt.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})})`:'data nejsou aktuální')
+      +(m.snow!=null?`<br>sníh: ${m.snow} cm`:'')+`<br><span style="color:#888">${esc(m.src.replace(/ 0-.*/,''))}</span>`;
+    if(mk2[m.id]){mk2[m.id].setIcon(icon);mk2[m.id].setPopupContent(pop)} else mk2[m.id]=L.marker([m.lat,m.lon],{icon}).bindPopup(pop).addTo(map);
+  }
+  if(!fitted&&MEAS.some(m=>m.lat!=null)){fitted=true;
+    map.fitBounds([...Object.values(LOCS).map(l=>[l.lat,l.lon]),...MEAS.filter(m=>m.lat!=null).map(m=>[m.lat,m.lon])],{padding:[20,50]});}
 }
 function showTab(t){
-  $('#tbMap').classList.toggle('on',t==='map'); $('#tbHora').classList.toggle('on',t==='hora');
-  $('#map').style.display=t==='map'?'':'none'; $('#chart').style.display=t==='hora'?'':'none';
+  for(const [id,v] of [['tbMap','map'],['tbHora','hora'],['tbTab','tab']])$('#'+id).classList.toggle('on',t===v);
+  $('#map').style.display=t==='map'?'':'none'; $('#chart').style.display=t==='hora'?'':'none'; $('#tabwrap').style.display=t==='tab'?'':'none';
   st.tab=t; save();
-  if(t==='map'){initMap(); setTimeout(()=>map&&map.invalidateSize(),50)} else drawChart();
+  if(t==='map'){initMap(); setTimeout(()=>map&&map.invalidateSize(),50)} else if(t==='hora') drawChart();
+}
+// ---- Předpověď počasí (Open-Meteo, denní) ----
+const WMO={0:'jasno',1:'skoro jasno',2:'polojasno',3:'zataženo',45:'mlha',48:'námraza, mlha',51:'mrholení',53:'mrholení',55:'silné mrholení',56:'mrznoucí mrholení',57:'mrznoucí mrholení',61:'slabý déšť',63:'déšť',65:'silný déšť',66:'mrznoucí déšť',67:'mrznoucí déšť',71:'slabé sněžení',73:'sněžení',75:'silné sněžení',77:'sněhová zrna',80:'přeháňky',81:'přeháňky',82:'silné přeháňky',85:'sněhové přeháňky',86:'silné sněhové přeháňky',95:'bouřky',96:'bouřky s kroupami',99:'bouřky s kroupami'};
+const FCP=[{n:'Rokytnice',lat:50.72905,lon:15.45053,e:536},{n:'Lysá hora',lat:50.75314,lon:15.50714,e:1315}];
+async function loadForecast(){
+  try{
+    const u='https://api.open-meteo.com/v1/forecast?timezone=Europe%2FPrague&forecast_days=7&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_gusts_10m_max'
+      +'&latitude='+FCP.map(p=>p.lat).join(',')+'&longitude='+FCP.map(p=>p.lon).join(',')+'&elevation='+FCP.map(p=>p.e).join(',');
+    const r=await fetch(u); if(!r.ok)throw new Error(r.status);
+    let j=await r.json(); if(!Array.isArray(j))j=[j];
+    const [a,b]=j.map(x=>x.daily), dn=['ne','po','út','st','čt','pá','so'];
+    const rows=a.time.map((d,i)=>{const dt=new Date(d+'T12:00');
+      return `<tr><td><b>${i===0?'dnes':i===1?'zítra':dn[dt.getDay()]}</b> ${dt.getDate()}.${dt.getMonth()+1}.<div class="w">${esc(WMO[a.weather_code[i]]??'')}</div></td>
+      <td><span class="hi">${fmt(a.temperature_2m_max[i])}</span><br><span class="lo">${fmt(a.temperature_2m_min[i])}</span></td>
+      <td><span class="hi">${fmt(b.temperature_2m_max[i])}</span><br><span class="lo">${fmt(b.temperature_2m_min[i])}</span></td>
+      <td>${a.precipitation_sum[i].toFixed(1)}</td><td class="sn">${b.snowfall_sum[i].toFixed(0)}</td><td>${Math.round(b.wind_gusts_10m_max[i])}</td></tr>`}).join('');
+    $('#fc').className=''; $('#fc').innerHTML=`<table class="fc"><thead><tr><th>Den</th><th>Rokytnice<br>536 m °C</th><th>Lysá hora<br>1315 m °C</th><th>srážky<br>mm</th><th>nový sníh<br>nahoře cm</th><th>nárazy<br>nahoře km/h</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }catch(e){$('#fc').textContent='Předpověď se nepodařilo načíst.'}
 }
 const ro=new ResizeObserver(()=>drawChart()); ro.observe($('#chart'));
 const bust=u=>u+(u.includes('?')?'&':'?')+'_t='+Date.now();
@@ -352,8 +392,9 @@ for(const k of ['flt','cols','ivl','mdl']){
   $('#'+k).onchange=e=>{st[k]=e.target.value;save();k==='ivl'?setTimer():k==='mdl'?loadTemps():render()};
 }
 $('#rf').onclick=()=>{render()};
-$('#tbMap').onclick=()=>showTab('map'); $('#tbHora').onclick=()=>showTab('hora');
-render();setTimer();showTab(st.tab==='hora'?'hora':'map');
+$('#tbMap').onclick=()=>showTab('map'); $('#tbHora').onclick=()=>showTab('hora'); $('#tbTab').onclick=()=>showTab('tab');
+render();setTimer();showTab(['hora','tab'].includes(st.tab)?st.tab:'map');
+loadForecast(); setInterval(loadForecast,60*60*1000);
 loadTemps(); setInterval(loadTemps,10*60*1000);
 }
 </script>
