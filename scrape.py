@@ -108,6 +108,8 @@ CHMI = [  # id, WSI, název, výška, lat, lon (metadata ČHMÚ)
     ("chmi-prich", "0-203-0-10501066001", "Příchovice (ČHMÚ)", 830, 50.74645, 15.35358),
     ("chmi-jiz", "0-203-0-11559", "Kořenov, Jizerka (ČHMÚ)", 858, 50.819878, 15.344272),
     ("chmi-labska", "0-203-0-11640", "Labská bouda (ČHMÚ)", 1320, 50.769883, 15.544927),
+    ("chmi-lucni", "0-203-0-11633", "Luční bouda (ČHMÚ)", 1413, 50.735318, 15.697859),
+    ("chmi-richtr", "0-203-0-10102002001", "Richtrovy boudy (ČHMÚ)", 1222, 50.712041, 15.692463),
 ]
 
 
