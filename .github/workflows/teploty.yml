@@ -1,0 +1,39 @@
+name: Teploty
+
+on:
+  schedule:
+    # každých 10 minut, mimo celé hodiny (v :00 bývá GitHub přetížený)
+    - cron: "7,17,27,37,47,57 * * * *"
+  workflow_dispatch: {}   # ruční spuštění tlačítkem "Run workflow"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: teploty
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalace OCR
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr
+          pip install -q requests pillow pytesseract
+
+      - name: Stažení teplot
+        run: python scrape.py
+
+      - name: Uložení teploty.json
+        run: |
+          git config user.name "teploty-bot"
+          git config user.email "teploty-bot@users.noreply.github.com"
+          git add teploty.json
+          if git diff --cached --quiet; then echo "beze změny"; exit 0; fi
+          git commit -q -m "teploty $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
