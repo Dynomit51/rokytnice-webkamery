@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T05:57:59+00:00",
+ "updated": "2026-12-15T05:58:43+00:00",
  "measured": [
   {
    "id": "dolni",
@@ -10,7 +10,7 @@
    "approx": false,
    "src": "kamera rokytnice.com",
    "t": 0.3,
-   "time": "2026-12-15T05:57:59+00:00"
+   "time": "2026-12-15T05:58:43+00:00"
   },
   {
    "id": "lysa",
@@ -21,7 +21,7 @@
    "approx": true,
    "src": "kamera hydronet.cz",
    "t": -0.9,
-   "time": "2026-12-15T05:57:59+00:00"
+   "time": "2026-12-15T05:58:43+00:00"
   },
   {
    "id": "nahoru",
@@ -32,7 +32,7 @@
    "approx": true,
    "src": "web rokytnice.nhr.cz",
    "t": -2.2,
-   "time": "2026-12-15T05:57:59+00:00"
+   "time": "2026-12-15T05:58:43+00:00"
   },
   {
    "id": "harr-dole",
@@ -42,8 +42,8 @@
    "lon": 15.4268,
    "approx": true,
    "src": "web skiareal.com",
-   "t": -0.4,
-   "time": "2026-12-15T05:57:59+00:00"
+   "t": -0.3,
+   "time": "2026-12-15T05:58:43+00:00"
   },
   {
    "id": "certova",
@@ -53,8 +53,8 @@
    "lon": 15.43048,
    "approx": false,
    "src": "web skiareal.com",
-   "t": -0.2,
-   "time": "2026-12-15T05:57:59+00:00"
+   "t": -0.3,
+   "time": "2026-12-15T05:58:43+00:00"
   },
   {
    "id": "hyd-vrbata",
@@ -90,7 +90,7 @@
    "src": "kamera hydronet.cz",
    "t": -1.0,
    "time": "2026-12-14T19:59:16+00:00",
-   "err": "teplota nenalezena v OCR textu: 'e 15.12.2026 06:52\\nTeplota: .9 °C\\nVihkost: 83.2 %'"
+   "err": "teplota nenalezena v OCR textu: 'e 15.12.2026 06:56\\nTeplota: .9 °C\\nVihkost: 83.2 %'"
   },
   {
    "id": "hyd-korenov",
@@ -101,7 +101,7 @@
    "approx": true,
    "src": "kamera hydronet.cz",
    "t": -1.0,
-   "time": "2026-12-15T05:57:59+00:00"
+   "time": "2026-12-15T05:58:43+00:00"
   },
   {
    "id": "hyd-jizerka",
@@ -112,7 +112,7 @@
    "approx": true,
    "src": "kamera hydronet.cz",
    "t": -0.2,
-   "time": "2026-12-15T05:57:59+00:00"
+   "time": "2026-12-15T05:58:43+00:00"
   },
   {
    "id": "chmi-dvor",
