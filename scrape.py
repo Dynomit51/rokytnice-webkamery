@@ -152,8 +152,12 @@ def restaurace():
          'out center tags;'
          'way["aerialway"~"^(chair_lift|drag_lift|t-bar|j-bar|platter|rope_tow|magic_carpet|gondola|mixed_lift)$"](50.700,15.400,50.775,15.530);'
          'out geom tags;')
+    # overpass-api.de od 6/2026 odmítá (HTTP 406) obecné a "prohlížečové" User-Agenty –
+    # chce popisný název aplikace, Referer a obecné Accept.
     r = requests.post("https://overpass-api.de/api/interpreter", data={"data": q},
-                      headers={**UA, "User-Agent": UA["User-Agent"] + " (github.com/Dynomit51/rokytnice-webkamery)"}, timeout=90)
+                      headers={"User-Agent": "rokytnice-webkamery/1.0 (+https://github.com/Dynomit51/rokytnice-webkamery)",
+                               "Referer": "https://dynomit51.github.io/rokytnice-webkamery/",
+                               "Accept": "*/*"}, timeout=90)
     r.raise_for_status()
     items, lifts = [], []
     for el in r.json().get("elements", []):
@@ -305,6 +309,32 @@ def model_temps():
             "wind_lysa": {"v": c.get("wind_speed_10m"), "g": c.get("wind_gusts_10m"), "d": c.get("wind_direction_10m")}}
 
 
+OCR_MAX_DIFF = 5.0   # °C – víc už je spíš chyba OCR než skutečná odchylka (počítá i s inverzí)
+OCR_MAX_KM = 15      # porovnává se jen se stanicí ČHMÚ do této vzdálenosti
+LAPSE = 0.0065       # °C/m – přepočet na výšku
+
+
+def _km(a, b):
+    import math
+    dy = (a["lat"] - b["lat"]) * 111.2
+    dx = (a["lon"] - b["lon"]) * 111.2 * math.cos(math.radians(a["lat"]))
+    return math.hypot(dx, dy)
+
+
+def ocr_check(m, ref):
+    """Vrátí None, je-li hodnota z kamery věrohodná, jinak text chyby.
+    Porovná ji s nejbližší stanicí ČHMÚ přepočtenou na výšku místa."""
+    if m.get("t") is None or not ref:
+        return None
+    n = min(ref, key=lambda r: _km(m, r))
+    if _km(m, n) > OCR_MAX_KM:
+        return None
+    exp = n["t"] - LAPSE * (m["e"] - n["e"])
+    if abs(m["t"] - exp) > OCR_MAX_DIFF:
+        return f"nevěrohodná hodnota z OCR {m['t']} °C ({n['name']} přepočteno {exp:.1f} °C)"
+    return None
+
+
 def main():
     try:
         with open(OUT, encoding="utf-8") as f:
@@ -363,6 +393,19 @@ def main():
         f_rest = ex.submit(restaurace)
         f_skola = ex.submit(skola)
         out = list(ex.map(one_src, SOURCES)) + list(ex.map(one_chmi, CHMI))
+    # pojistka proti chybně přečteným číslům z kamer (OCR): porovnání s nejbližší stanicí ČHMÚ
+    ref = [m for m in out if m["src"].startswith("ČHMÚ") and "err" not in m and m.get("t") is not None]
+    for m in out:
+        if not m["src"].startswith("kamera") or "err" in m:
+            continue
+        bad = ocr_check(m, ref)
+        if bad:
+            print(f"CHYBA {m['id']}: {bad}", file=sys.stderr)
+            prev = old.get(m["id"], {})
+            ok_prev = prev.get("t") is not None and ocr_check({**m, "t": prev["t"]}, ref) is None
+            m["t"], m["time"] = (prev.get("t"), prev.get("time")) if ok_prev else (None, None)
+            m["err"] = bad[:200]
+            m["hist"] = [p for p in m["hist"] if p[0] != now[:16]]
     data = {"updated": now, "measured": out}
     try:
         data["model"] = f_model.result()

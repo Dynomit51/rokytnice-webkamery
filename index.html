@@ -47,11 +47,15 @@ button:hover,select:hover{border-color:var(--acc)}
 .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:radial-gradient(circle,#1e2c3a,#0d141b);color:#cfe3f5;text-align:center}
 .play span{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid #cfe3f5;display:flex;align-items:center;justify-content:center;font-size:26px;padding-left:5px}
 .play:hover span{background:rgba(255,255,255,.25)}.play small{font-size:12px;color:#8aa3b8}
+.play img.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.play img.pv~span,.play img.pv~small{position:relative;color:#fff;text-shadow:0 1px 3px #000}.play img.pv~span{background:rgba(0,0,0,.35)}
 .view iframe,.view img,.view video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;padding:10px}
 .cam.bad .err{display:flex}
 .bar{display:flex;gap:8px;align-items:center;padding:8px 10px}
 .bar .n{flex:1;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* na úzkém displeji: hvězdička + název na prvním řádku, tlačítka pod ním (jinak název u živých kamer zmizel) */
+@media (max-width:600px){.bar{flex-wrap:wrap;row-gap:6px}.bar .n{flex:1 1 calc(100% - 50px);min-width:0}}
 .tag{font-size:11px;padding:2px 6px;border-radius:4px;background:#2a3540;color:var(--mut)}
 .tag.live{background:var(--live);color:#fff}
 .bar a,.bar button{font-size:12px;padding:3px 8px;color:var(--mut);text-decoration:none;border:1px solid #2e3a44;border-radius:5px;background:none}
@@ -581,12 +585,15 @@ const media=(c,big)=>c.t==='live'
   ? `<video src="${esc(c.u)}" autoplay muted loop playsinline ${big?'controls':''}></video>`
   : `<img src="${esc(bust(c.u))}" alt="${esc(c.n)}" loading="lazy">`;
 // Živé kamery a video se nespouštějí samy (šetří data) – jen po klepnutí.
-const PLAY=`<div class="play" data-play><span>▶</span><small>Spustit živý přenos<br>(spotřebuje data)</small></div>`;
+// Náhled živé kamery: Flussonic (netair.net) má statický preview.jpg; stáhne se jednou za otevření stránky.
+const PVT=Date.now();
+const preview=c=>/netair\.net\/.+\/embed\.html$/.test(c.u)?c.u.replace(/embed\.html$/,'preview.jpg?_t='+PVT):'';
+const PLAY=c=>{const pv=c&&preview(c);return `<div class="play" data-play>${pv?`<img class="pv" src="${esc(pv)}" alt="" loading="lazy" onerror="this.remove()">`:''}<span>▶</span><small>Spustit živý přenos<br>(spotřebuje data)</small></div>`};
 const startCam=cam=>{if(cam.dataset.on)return;const c=CAMS[cam.dataset.i];cam.dataset.on=1;
   cam.querySelector('.play')?.replaceWith(document.createRange().createContextualFragment(media(c,cam===big)));
   const b=cam.querySelector('[data-pl]');if(b)b.textContent='■ Stop'};
 const stopCam=cam=>{if(!cam.dataset.on)return;delete cam.dataset.on;
-  cam.querySelector('iframe,video')?.replaceWith(document.createRange().createContextualFragment(PLAY));
+  cam.querySelector('iframe,video')?.replaceWith(document.createRange().createContextualFragment(PLAY(CAMS[cam.dataset.i])));
   const b=cam.querySelector('[data-pl]');if(b)b.textContent='▶ Spustit'};
 
 let st={flt:'all',cols:'3',ivl:'60',mdl:'best_match',tab:'map',fav:[]};
@@ -602,7 +609,7 @@ function render(){
     if(st.flt==='live'&&c.t==='img')return'';
     if(st.flt==='img'&&c.t!=='img')return'';
     return `<div class="cam${fav.includes(c.n)?' pin':''}" data-i="${i}">
-      <div class="view">${c.t==='img'?media(c):PLAY}<div class="err">Snímek se nepodařilo načíst</div></div>
+      <div class="view">${c.t==='img'?media(c):PLAY(c)}<div class="err">Snímek se nepodařilo načíst</div></div>
       <div class="bar"><button class="fav" data-fav title="${fav.includes(c.n)?'Odepnout':'Připnout nahoru'}">${fav.includes(c.n)?'★':'☆'}</button><span class="n" title="${esc(c.n)}">${esc(c.n)}</span>
         ${CAMLOC[c.n]?`<span class="tt" data-l="${CAMLOC[c.n]}" title="${esc(LOCS[CAMLOC[c.n]].n)} – model"></span>`:''}
         <span class="tag ${c.t==='live'?'live':''}">${LBL[c.t]}</span>
@@ -610,7 +617,7 @@ function render(){
         <a href="${esc(c.p||c.u)}" target="_blank" rel="noopener">Zdroj</a></div>
       ${c.t==='img'?'<div class="ts">načteno —</div>':''}</div>`;
   }).join('');
-  grid.querySelectorAll('.cam img').forEach(hookImg);
+  grid.querySelectorAll('.cam img:not(.pv)').forEach(hookImg);
   grid.querySelectorAll('.cam').forEach(el=>vis.observe(el));
   badges();
 }
@@ -645,7 +652,7 @@ function zoom(cam){
     if(f.tagName==='VIDEO'){f.pause();return}
     f.dataset.src=f.src; f.src='about:blank';
   });
-  const img=cam.querySelector('img'); if(img)img.src=bust(CAMS[cam.dataset.i].u);
+  const img=cam.querySelector('img:not(.pv)'); if(img&&CAMS[cam.dataset.i].t==='img')img.src=bust(CAMS[cam.dataset.i].u);
   if(CAMS[cam.dataset.i].t!=='img'){cam.dataset.zs=cam.dataset.on?'':'1';startCam(cam)}
 }
 function close(){
