@@ -22,7 +22,7 @@ from PIL import Image, ImageOps
 import pytesseract
 
 UA = {"User-Agent": "Mozilla/5.0 (rokytno-webkamery; github actions)"}
-TEMP_RE = re.compile(r"Teplota\s*[:;.,]?\s*([-−–]?\s*\d{1,2}\s*[.,]\s*\d)")
+TEMP_RE = re.compile(r"Teplota\s*[:;.,]?\s*([-−–]?\s*\d{0,2}\s*[.,]\s*\d)")  # Hydronet píše 0.3 jako ".3"
 OUT = "teploty.json"
 
 
