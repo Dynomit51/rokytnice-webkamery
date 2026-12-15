@@ -706,10 +706,12 @@ function getFood(){ // načte restaurace.json (podniky + lanovky z OSM) jen jedn
       let r=await fetch(FOOD_API,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}}).catch(()=>null);
       if(!r||!r.ok) r=await fetch('restaurace.json?t='+Date.now(),{cache:'no-store'});
       if(!r.ok)throw new Error(r.status);
-      const j=await r.json(); FOOD=j.items||[]; LIFTS=j.lifts||[];
+      const j=await r.json(); LIFTS=j.lifts||[];
+      // jen podniky v okolí Nahoru Resortu (Horní Domky – Lysá hora – Dvoračky); stejný výřez stahuje scrape.py
+      FOOD=(j.items||[]).filter(x=>x.lat>=50.733&&x.lat<=50.757&&x.lon>=15.468&&x.lon<=15.522);
     }catch(e){FOOD=[]; FOOD.err=true}
     // ruční údaje doplní/přepíšou záznam z OSM (fotka, telefon, popis); chybí-li v OSM, přidají se celé
-    FOOD_EXTRA.forEach(x=>{const i=FOOD.findIndex(f=>x.key.test(f.n)); if(i<0)FOOD.push(x); else FOOD[i]={...FOOD[i],...x}}); FOOD.sort((a,b)=>a.n.localeCompare(b.n,'cs'));
+    FOOD_EXTRA.forEach(x=>{const i=FOOD.findIndex(f=>x.key.test(f.n)); if(i<0){FOOD.push(x);return} FOOD[i]={...FOOD[i],...x}; FOOD=FOOD.filter((f,j)=>j===i||!x.key.test(f.n))}); FOOD.sort((a,b)=>a.n.localeCompare(b.n,'cs'));
   })();
   return foodP;
 }

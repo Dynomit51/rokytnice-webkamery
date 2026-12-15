@@ -146,9 +146,11 @@ def restaurace():
             return "aktuální"
     except Exception:
         pass
+    # podniky jen v okolí skiareálu Nahoru Resort (Horní Domky – Lysá hora – Dvoračky), ne celé Krkonoše
+    FB = "50.733,15.468,50.757,15.522"
     q = ('[out:json][timeout:60];'
-         '(nwr["amenity"~"^(restaurant|pub|bar|cafe|fast_food|biergarten)$"]["name"](50.700,15.400,50.775,15.530);'
-         'nwr["tourism"="alpine_hut"]["name"](50.700,15.400,50.775,15.530););'
+         f'(nwr["amenity"~"^(restaurant|pub|bar|cafe|fast_food|biergarten)$"]["name"]({FB});'
+         f'nwr["tourism"="alpine_hut"]["name"]({FB}););'
          'out center tags;'
          'way["aerialway"~"^(chair_lift|drag_lift|t-bar|j-bar|platter|rope_tow|magic_carpet|gondola|mixed_lift)$"](50.700,15.400,50.775,15.530);'
          'out geom tags;')
