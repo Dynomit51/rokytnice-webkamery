@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T05:58:43+00:00",
+ "updated": "2026-12-15T06:01:00+00:00",
  "measured": [
   {
    "id": "dolni",
@@ -10,7 +10,7 @@
    "approx": false,
    "src": "kamera rokytnice.com",
    "t": 0.3,
-   "time": "2026-12-15T05:58:43+00:00"
+   "time": "2026-12-15T06:01:00+00:00"
   },
   {
    "id": "lysa",
@@ -21,7 +21,7 @@
    "approx": true,
    "src": "kamera hydronet.cz",
    "t": -0.9,
-   "time": "2026-12-15T05:58:43+00:00"
+   "time": "2026-12-15T06:01:00+00:00"
   },
   {
    "id": "nahoru",
@@ -32,7 +32,7 @@
    "approx": true,
    "src": "web rokytnice.nhr.cz",
    "t": -2.2,
-   "time": "2026-12-15T05:58:43+00:00"
+   "time": "2026-12-15T06:01:00+00:00"
   },
   {
    "id": "harr-dole",
@@ -43,7 +43,7 @@
    "approx": true,
    "src": "web skiareal.com",
    "t": -0.3,
-   "time": "2026-12-15T05:58:43+00:00"
+   "time": "2026-12-15T06:01:00+00:00"
   },
   {
    "id": "certova",
@@ -54,7 +54,7 @@
    "approx": false,
    "src": "web skiareal.com",
    "t": -0.3,
-   "time": "2026-12-15T05:58:43+00:00"
+   "time": "2026-12-15T06:01:00+00:00"
   },
   {
    "id": "hyd-vrbata",
@@ -66,7 +66,7 @@
    "src": "kamera hydronet.cz",
    "t": null,
    "time": null,
-   "err": "teplota nenalezena v OCR textu: '15.12.2026 06:52\\nTeplota: °C\\nVihkost: %'"
+   "err": "teplota nenalezena v OCR textu: '15.12.2026 06:56\\nTeplota: °C\\nVihkost: %'"
   },
   {
    "id": "hyd-kamenec",
@@ -101,7 +101,7 @@
    "approx": true,
    "src": "kamera hydronet.cz",
    "t": -1.0,
-   "time": "2026-12-15T05:58:43+00:00"
+   "time": "2026-12-15T06:01:00+00:00"
   },
   {
    "id": "hyd-jizerka",
@@ -112,7 +112,7 @@
    "approx": true,
    "src": "kamera hydronet.cz",
    "t": -0.2,
-   "time": "2026-12-15T05:58:43+00:00"
+   "time": "2026-12-15T06:01:00+00:00"
   },
   {
    "id": "chmi-dvor",
@@ -202,18 +202,18 @@
   }
  ],
  "model": {
-  "time": "2026-12-15T05:45",
+  "time": "2026-12-15T06:00",
   "t": {
    "dolni": 0.9,
    "centrum": 0.5,
    "rokytno": 0.6,
-   "hdD": 0.5,
+   "hdD": 0.6,
    "studD": -0.0,
-   "svad": -0.3,
-   "hdM": -0.4,
+   "svad": -0.2,
+   "hdM": -0.3,
    "studH": -0.8,
-   "dvor": -0.7,
-   "lysa": -1.5
+   "dvor": -0.6,
+   "lysa": -1.4
   }
  }
 }
