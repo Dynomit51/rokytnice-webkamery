@@ -692,7 +692,7 @@ const OHD={Mo:'po',Tu:'út',We:'st',Th:'čt',Fr:'pá',Sa:'so',Su:'ne',PH:'svátk
 const KUCH={czech:'česká',regional:'regionální',italian:'italská',pizza:'pizza',burger:'burgery',coffee_shop:'káva',cake:'dorty',ice_cream:'zmrzlina',international:'mezinárodní',steak_house:'steaky',chinese:'čínská',vietnamese:'vietnamská',asian:'asijská',kebab:'kebab',sandwich:'sendviče',chicken:'kuřecí',fish:'ryby',german:'německá',crepe:'palačinky',breakfast:'snídaně',grill:'gril',local:'místní'};
 // ruční doplnění podniků, které v OpenStreetMap chybí (přidají se, jen když je tam nenajdeme)
 // podniky z OSM, které na web nepatří (např. penzion bez veřejného občerstvení)
-const FOOD_SKIP=/skácelk|světlank/i;
+const FOOD_SKIP=/skácelk|světlank|sněhulák/i;
 const FOOD_EXTRA=[{n:'Big Food Garage Restaurant and Bar',typ:'restaurant',lat:50.74461,lon:15.49685,adr:'Horní Rokytnice 108 – mezi černou a červenou sjezdovkou, hned vedle chaty Švadlenka (Horní Domky)',pozn:'designová restaurace a bar · snídaně, obědy, večer gril · v zimě 2026/27 otevírají v sobotu 19. 12. od 10:00 · otevírací dobu raději ověřte telefonicky',tel:'+420 736 736 444',web:'https://www.facebook.com/people/Big-Food-Garage-Restaurant-and-Bar/100059199110793/',foto:'foto/garage.jpg?v=2',key:/garage|garáž/i},
   {n:'Horská bouda Dvoračky a restaurace Štumpovka',typ:'bouda',lat:50.74742,lon:15.51200,adr:'Rokytno 2 a 87 – Dvoračky, 1140 m, pod Lysou horou',pozn:'jídlo podává restaurace v sousedním horském hotelu Štumpovka',foto:'foto/dvoracky.jpg',key:/dvoračk|štumpovk/i},
   {n:'Bistro Dog in Dock',typ:'restaurant',q:'Dog in Dock Rokytnice nad Jizerou',adr:'u dolní stanice lanovky na Lysou horu (Horní Domky)',pozn:'nové bistro skiareálu Nahoru Resort',web:'https://rokytnice.nhr.cz/',key:/dog in dock/i},
