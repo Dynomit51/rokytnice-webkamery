@@ -1,0 +1,1878 @@
+{
+ "updated": "2026-12-15T15:10:11+00:00",
+ "items": [
+  {
+   "n": "7",
+   "typ": "restaurant",
+   "lat": 50.77499,
+   "lon": 15.42604,
+   "oh": null,
+   "tel": null,
+   "web": "https://www.pension7.cz",
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Akuma",
+   "typ": "restaurant",
+   "lat": 50.73764,
+   "lon": 15.47984,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": "regional",
+   "adr": null
+  },
+  {
+   "n": "Big Food Garage",
+   "typ": "fast_food",
+   "lat": 50.74468,
+   "lon": 15.49765,
+   "oh": "Mo-Su 10:00-22:00",
+   "tel": "+420 775 446 295",
+   "web": null,
+   "kuch": "burger;fish_and_chips;chicken;hot_dog;salad",
+   "adr": null
+  },
+  {
+   "n": "Bistro Studenov",
+   "typ": "fast_food",
+   "lat": 50.74847,
+   "lon": 15.44682,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Bufet",
+   "typ": "fast_food",
+   "lat": 50.70292,
+   "lon": 15.42924,
+   "oh": null,
+   "tel": null,
+   "web": "https://www.jablonec-krkonose.cz/bufet-na-namesti/",
+   "kuch": null,
+   "adr": "Jablonec nad Jizerou 402"
+  },
+  {
+   "n": "Bufet u Buřtochlamsta",
+   "typ": "fast_food",
+   "lat": 50.76998,
+   "lon": 15.43571,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Chaloupka",
+   "typ": "restaurant",
+   "lat": 50.77142,
+   "lon": 15.43118,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Chata Dvoračky",
+   "typ": "bouda",
+   "lat": 50.74742,
+   "lon": 15.51217,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Chata Studenov",
+   "typ": "bouda",
+   "lat": 50.74836,
+   "lon": 15.44745,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Cukrárna Červinka",
+   "typ": "cafe",
+   "lat": 50.70395,
+   "lon": 15.4293,
+   "oh": null,
+   "tel": null,
+   "web": "https://www.jablonec-krkonose.cz/cukrarna-cervinka/",
+   "kuch": "pizza",
+   "adr": "Jablonec nad Jizerou 214"
+  },
+  {
+   "n": "Družba",
+   "typ": "restaurant",
+   "lat": 50.72183,
+   "lon": 15.48833,
+   "oh": null,
+   "tel": "+420 603 857 798",
+   "web": "https://www.druzba-rokytnice.cz/",
+   "kuch": null,
+   "adr": "Horní Rokytnice 400"
+  },
+  {
+   "n": "Fibich",
+   "typ": "restaurant",
+   "lat": 50.72327,
+   "lon": 15.48771,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Genziana Café",
+   "typ": "cafe",
+   "lat": 50.7286,
+   "lon": 15.46879,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": "Horní Rokytnice 476"
+  },
+  {
+   "n": "Hospůdka u Vocta",
+   "typ": "restaurant",
+   "lat": 50.72598,
+   "lon": 15.46582,
+   "oh": "Mo-Su 11:00-23:00",
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Hostinec u Zemánků",
+   "typ": "restaurant",
+   "lat": 50.7014,
+   "lon": 15.42613,
+   "oh": null,
+   "tel": null,
+   "web": "http://www.penzionuzemanku.cz",
+   "kuch": "regional",
+   "adr": "Jablonec nad Jizerou 571"
+  },
+  {
+   "n": "hotel Centrum",
+   "typ": "restaurant",
+   "lat": 50.77087,
+   "lon": 15.4332,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Hotel Helena",
+   "typ": "restaurant",
+   "lat": 50.72873,
+   "lon": 15.47231,
+   "oh": "Mo-Su 12:00-20:00",
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Hotel Prajsko",
+   "typ": "restaurant",
+   "lat": 50.70244,
+   "lon": 15.43081,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Hotel Štumpovka",
+   "typ": "restaurant",
+   "lat": 50.74744,
+   "lon": 15.51166,
+   "oh": "09:00-22:00",
+   "tel": "+420 481 522 364",
+   "web": "https://www.dvoracky.cz/cs/restaurace",
+   "kuch": "regional",
+   "adr": null
+  },
+  {
+   "n": "Istanbul kebab",
+   "typ": "fast_food",
+   "lat": 50.77275,
+   "lon": 15.42916,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Kamínek",
+   "typ": "restaurant",
+   "lat": 50.73698,
+   "lon": 15.47832,
+   "oh": null,
+   "tel": "+420 737 470 049",
+   "web": "http://www.rokytnice.com/kaminek",
+   "kuch": "american",
+   "adr": null
+  },
+  {
+   "n": "Kiosek Ručičky",
+   "typ": "fast_food",
+   "lat": 50.74975,
+   "lon": 15.4835,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Krakonos",
+   "typ": "restaurant",
+   "lat": 50.77415,
+   "lon": 15.4253,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Lesní Zátiší",
+   "typ": "restaurant",
+   "lat": 50.75549,
+   "lon": 15.45135,
+   "oh": "Mo-Sa 10:00-22:00; Su 10:00-20:00",
+   "tel": null,
+   "web": null,
+   "kuch": "regional",
+   "adr": null
+  },
+  {
+   "n": "Locale Friuli",
+   "typ": "restaurant",
+   "lat": 50.77403,
+   "lon": 15.42744,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Lovčenka",
+   "typ": "restaurant",
+   "lat": 50.74596,
+   "lon": 15.48947,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Matula",
+   "typ": "restaurant",
+   "lat": 50.72699,
+   "lon": 15.46718,
+   "oh": "Mo-Su 17:00-22:00",
+   "tel": "+420 481 522397",
+   "web": "http://www.rokytnice.com/matula",
+   "kuch": "regional",
+   "adr": "Horní Rokytnice 625"
+  },
+  {
+   "n": "Mumlava bistro",
+   "typ": "fast_food",
+   "lat": 50.77048,
+   "lon": 15.44035,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Mumlavská Bouda",
+   "typ": "fast_food",
+   "lat": 50.77101,
+   "lon": 15.45246,
+   "oh": "Mo-Su 10:00-17:00",
+   "tel": "+420 739 028 060",
+   "web": null,
+   "kuch": "regional",
+   "adr": null
+  },
+  {
+   "n": "Na potoce",
+   "typ": "restaurant",
+   "lat": 50.72989,
+   "lon": 15.47189,
+   "oh": null,
+   "tel": "+420 776 698683",
+   "web": null,
+   "kuch": "regional",
+   "adr": "Horní Rokytnice 301"
+  },
+  {
+   "n": "Penzion Roxana",
+   "typ": "bouda",
+   "lat": 50.73527,
+   "lon": 15.44471,
+   "oh": null,
+   "tel": null,
+   "web": "http://www.rokytnice.com/roxana",
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Penzion Tesla",
+   "typ": "restaurant",
+   "lat": 50.77197,
+   "lon": 15.42684,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Pizzerie U Kouzelníka",
+   "typ": "restaurant",
+   "lat": 50.70571,
+   "lon": 15.4279,
+   "oh": "Mo-Fr 12:00-22:00;Sa-Su 15:00-22:00",
+   "tel": "+420 732 113 749",
+   "web": null,
+   "kuch": "italian_pizza",
+   "adr": "Jablonec nad Jizerou 430"
+  },
+  {
+   "n": "Pod Čerťákem",
+   "typ": "restaurant",
+   "lat": 50.76852,
+   "lon": 15.43493,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": "regional",
+   "adr": null
+  },
+  {
+   "n": "Provozní doba",
+   "typ": "fast_food",
+   "lat": 50.73065,
+   "lon": 15.47261,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Rejžák",
+   "typ": "bar",
+   "lat": 50.76457,
+   "lon": 15.44386,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": "Ryžoviště 682"
+  },
+  {
+   "n": "Restaurace autokemp Zátiší",
+   "typ": "restaurant",
+   "lat": 50.70915,
+   "lon": 15.42439,
+   "oh": null,
+   "tel": "+420 739 066 157",
+   "web": "https://www.autocampjablonec.com/",
+   "kuch": "regional",
+   "adr": "Jablonec nad Jizerou 643"
+  },
+  {
+   "n": "Restaurace Horský hotel Stráž",
+   "typ": "restaurant",
+   "lat": 50.71608,
+   "lon": 15.45178,
+   "oh": null,
+   "tel": null,
+   "web": "https://www.hotelstraz.cz/",
+   "kuch": null,
+   "adr": "Končiny 54"
+  },
+  {
+   "n": "Restaurace Kamenec",
+   "typ": "restaurant",
+   "lat": 50.70121,
+   "lon": 15.42321,
+   "oh": null,
+   "tel": null,
+   "web": "http://www.facebook.com/restaurace.kamenec",
+   "kuch": "pizza",
+   "adr": "Jablonec nad Jizerou 238"
+  },
+  {
+   "n": "Restaurace Krakonoš",
+   "typ": "restaurant",
+   "lat": 50.70451,
+   "lon": 15.42824,
+   "oh": null,
+   "tel": null,
+   "web": "https://www.breuer.cz/",
+   "kuch": "regional",
+   "adr": "Jablonec nad Jizerou 425"
+  },
+  {
+   "n": "Restaurace Pod Jasanem",
+   "typ": "restaurant",
+   "lat": 50.77229,
+   "lon": 15.43023,
+   "oh": "May-Sep Mo-Su 11:00-21:00; Oct-Apr Mo-Su 11:00-22:00",
+   "tel": "+420777279161",
+   "web": "https://www.podjasanem.cz/",
+   "kuch": "regional;local",
+   "adr": "Harrachov 641"
+  },
+  {
+   "n": "Restaurace Slunce",
+   "typ": "restaurant",
+   "lat": 50.77468,
+   "lon": 15.42662,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Restaurace u Konířů",
+   "typ": "restaurant",
+   "lat": 50.73403,
+   "lon": 15.47271,
+   "oh": "Mo-Su 15:00-21:30",
+   "tel": "+420 605 758 789",
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Restaurant Rezek-Jerusalem",
+   "typ": "restaurant",
+   "lat": 50.70629,
+   "lon": 15.51454,
+   "oh": "Fr,Sa 11:00-21:00, Su 11:00-17:00",
+   "tel": "+420 481582814",
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Roky",
+   "typ": "restaurant",
+   "lat": 50.72871,
+   "lon": 15.44964,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Roubenka",
+   "typ": "restaurant",
+   "lat": 50.77026,
+   "lon": 15.43366,
+   "oh": "Tu-We 16:00-22:00; Th-Su 12:00-22:00",
+   "tel": "+420 601 542 701",
+   "web": "https://roubenka-harrachov.cz/",
+   "kuch": "regional",
+   "adr": null
+  },
+  {
+   "n": "Sachrovka",
+   "typ": "fast_food",
+   "lat": 50.7277,
+   "lon": 15.47284,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Ski Bar",
+   "typ": "cafe",
+   "lat": 50.72935,
+   "lon": 15.47513,
+   "oh": "Mo-We 09:00-17:00; Th-Su 09:00-22:00",
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Skácelka",
+   "typ": "restaurant",
+   "lat": 50.74543,
+   "lon": 15.49448,
+   "oh": "Mo-Su 11:00-23:00; Fr,Sa 11:00-24:00",
+   "tel": null,
+   "web": "https://skacelka.cz",
+   "kuch": null,
+   "adr": "Horní Rokytnice 340"
+  },
+  {
+   "n": "Snekolend",
+   "typ": "restaurant",
+   "lat": 50.7275,
+   "lon": 15.45681,
+   "oh": "Fr,Sa 21:00-04:00",
+   "tel": "+420 736 610 252–1",
+   "web": "http://www.snekolend.cz",
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Sport Bar",
+   "typ": "pub",
+   "lat": 50.70308,
+   "lon": 15.42934,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": "Jablonec nad Jizerou 402"
+  },
+  {
+   "n": "Sportrelax 007",
+   "typ": "restaurant",
+   "lat": 50.76892,
+   "lon": 15.44351,
+   "oh": null,
+   "tel": null,
+   "web": "http://www.sportrelax-007.cz/",
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Srub U Lišáka",
+   "typ": "fast_food",
+   "lat": 50.77137,
+   "lon": 15.45158,
+   "oh": "Mo-Su 10:00-17:00",
+   "tel": null,
+   "web": null,
+   "kuch": "regional",
+   "adr": null
+  },
+  {
+   "n": "Stone",
+   "typ": "restaurant",
+   "lat": 50.77247,
+   "lon": 15.42675,
+   "oh": "Mo-Th 10:00-18:00; Fr-Sa 10:00-20:00; Su 10:00-18:00",
+   "tel": "+420 603 487 951",
+   "web": "https://www.restaurant-stone.cz/de/",
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Světlanka",
+   "typ": "restaurant",
+   "lat": 50.74083,
+   "lon": 15.49516,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": "Horní domky 51"
+  },
+  {
+   "n": "Tady je Krakonošovo",
+   "typ": "fast_food",
+   "lat": 50.76567,
+   "lon": 15.50674,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": "international",
+   "adr": null
+  },
+  {
+   "n": "U Hajného Bedřicha",
+   "typ": "restaurant",
+   "lat": 50.77029,
+   "lon": 15.43451,
+   "oh": "Mo-Su 11:00-22:00",
+   "tel": null,
+   "web": null,
+   "kuch": "regional",
+   "adr": null
+  },
+  {
+   "n": "u Hásků",
+   "typ": "restaurant",
+   "lat": 50.71279,
+   "lon": 15.47595,
+   "oh": null,
+   "tel": null,
+   "web": "https://www.hasan.cz/",
+   "kuch": null,
+   "adr": "Františkov 42"
+  },
+  {
+   "n": "U Kroupů",
+   "typ": "pub",
+   "lat": 50.71864,
+   "lon": 15.4227,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "U Mojmira",
+   "typ": "restaurant",
+   "lat": 50.72639,
+   "lon": 15.46691,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "U Sněhuláka",
+   "typ": "fast_food",
+   "lat": 50.73727,
+   "lon": 15.4761,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "U Studny",
+   "typ": "restaurant",
+   "lat": 50.77419,
+   "lon": 15.42756,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "U Udatných",
+   "typ": "restaurant",
+   "lat": 50.73733,
+   "lon": 15.47597,
+   "oh": "Tu-Su 11:00-22:00",
+   "tel": "+420731459447",
+   "web": "https://www.udatny.info/",
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "U Zastávky",
+   "typ": "restaurant",
+   "lat": 50.72717,
+   "lon": 15.45766,
+   "oh": "Mo-Su 11:00-22:00",
+   "tel": null,
+   "web": "https://www.korej.cz/",
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "V zelený",
+   "typ": "restaurant",
+   "lat": 50.72806,
+   "lon": 15.46883,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": "regional",
+   "adr": "Horní Rokytnice 375"
+  },
+  {
+   "n": "Varšavjanka",
+   "typ": "restaurant",
+   "lat": 50.77157,
+   "lon": 15.43049,
+   "oh": null,
+   "tel": null,
+   "web": "http://www.penzionvarsavjanka.cz/",
+   "kuch": null,
+   "adr": null
+  },
+  {
+   "n": "Čerťák",
+   "typ": "fast_food",
+   "lat": 50.76166,
+   "lon": 15.4299,
+   "oh": null,
+   "tel": null,
+   "web": null,
+   "kuch": null,
+   "adr": null
+  }
+ ],
+ "lifts": [
+  {
+   "n": "Čertova hora",
+   "typ": "chair_lift",
+   "pts": [
+    [
+     50.7726,
+     15.42568
+    ],
+    [
+     50.7721,
+     15.42586
+    ],
+    [
+     50.77122,
+     15.42617
+    ],
+    [
+     50.77065,
+     15.42637
+    ],
+    [
+     50.76971,
+     15.4267
+    ],
+    [
+     50.76872,
+     15.42704
+    ],
+    [
+     50.76754,
+     15.42746
+    ],
+    [
+     50.76675,
+     15.42773
+    ],
+    [
+     50.76583,
+     15.42806
+    ],
+    [
+     50.76347,
+     15.42888
+    ],
+    [
+     50.76254,
+     15.42921
+    ],
+    [
+     50.76197,
+     15.42941
+    ],
+    [
+     50.76169,
+     15.4295
+    ]
+   ]
+  },
+  {
+   "n": "Ryžoviště",
+   "typ": "chair_lift",
+   "pts": [
+    [
+     50.76452,
+     15.44263
+    ],
+    [
+     50.76429,
+     15.44185
+    ],
+    [
+     50.76399,
+     15.44083
+    ],
+    [
+     50.76347,
+     15.43903
+    ],
+    [
+     50.76308,
+     15.43769
+    ],
+    [
+     50.76244,
+     15.43547
+    ],
+    [
+     50.762,
+     15.43395
+    ],
+    [
+     50.76164,
+     15.43266
+    ],
+    [
+     50.76146,
+     15.43204
+    ],
+    [
+     50.7614,
+     15.43184
+    ]
+   ]
+  },
+  {
+   "n": "Horní domky",
+   "typ": "chair_lift",
+   "pts": [
+    [
+     50.7372,
+     15.4789
+    ],
+    [
+     50.73747,
+     15.4792
+    ],
+    [
+     50.73796,
+     15.47973
+    ],
+    [
+     50.7387,
+     15.48052
+    ],
+    [
+     50.73906,
+     15.48091
+    ],
+    [
+     50.73979,
+     15.48169
+    ],
+    [
+     50.74057,
+     15.48252
+    ],
+    [
+     50.74103,
+     15.48302
+    ],
+    [
+     50.74196,
+     15.48402
+    ],
+    [
+     50.7428,
+     15.48492
+    ],
+    [
+     50.74369,
+     15.48588
+    ],
+    [
+     50.74433,
+     15.48656
+    ],
+    [
+     50.74511,
+     15.4874
+    ],
+    [
+     50.74606,
+     15.48842
+    ],
+    [
+     50.74626,
+     15.48863
+    ]
+   ]
+  },
+  {
+   "n": "Lysá Hora (A5)",
+   "typ": "chair_lift",
+   "pts": [
+    [
+     50.73921,
+     15.48728
+    ],
+    [
+     50.73935,
+     15.48746
+    ],
+    [
+     50.73938,
+     15.4875
+    ],
+    [
+     50.7395,
+     15.48765
+    ],
+    [
+     50.73981,
+     15.48805
+    ],
+    [
+     50.74075,
+     15.48928
+    ],
+    [
+     50.74128,
+     15.48997
+    ],
+    [
+     50.74253,
+     15.49161
+    ],
+    [
+     50.74339,
+     15.49274
+    ],
+    [
+     50.74396,
+     15.49348
+    ],
+    [
+     50.74428,
+     15.4939
+    ],
+    [
+     50.7455,
+     15.49549
+    ],
+    [
+     50.74619,
+     15.4964
+    ],
+    [
+     50.74651,
+     15.49682
+    ],
+    [
+     50.74786,
+     15.49857
+    ],
+    [
+     50.74886,
+     15.4999
+    ],
+    [
+     50.75028,
+     15.50174
+    ],
+    [
+     50.75128,
+     15.50304
+    ],
+    [
+     50.75232,
+     15.5044
+    ],
+    [
+     50.75331,
+     15.5057
+    ],
+    [
+     50.75367,
+     15.50617
+    ],
+    [
+     50.75388,
+     15.50645
+    ]
+   ]
+  },
+  {
+   "n": "Zalomený (A3)",
+   "typ": "platter",
+   "pts": [
+    [
+     50.74364,
+     15.49254
+    ],
+    [
+     50.74378,
+     15.49255
+    ],
+    [
+     50.74433,
+     15.49255
+    ],
+    [
+     50.74544,
+     15.49253
+    ],
+    [
+     50.74599,
+     15.49252
+    ],
+    [
+     50.74679,
+     15.49251
+    ],
+    [
+     50.74748,
+     15.49289
+    ],
+    [
+     50.74878,
+     15.49364
+    ],
+    [
+     50.74916,
+     15.49385
+    ],
+    [
+     50.74999,
+     15.49433
+    ],
+    [
+     50.75046,
+     15.49461
+    ],
+    [
+     50.75093,
+     15.49489
+    ]
+   ]
+  },
+  {
+   "n": "Kaprun I",
+   "typ": "platter",
+   "pts": [
+    [
+     50.74207,
+     15.4842
+    ],
+    [
+     50.74392,
+     15.48801
+    ]
+   ]
+  },
+  {
+   "n": "Kaprun II",
+   "typ": "platter",
+   "pts": [
+    [
+     50.742,
+     15.48428
+    ],
+    [
+     50.74339,
+     15.48706
+    ],
+    [
+     50.74384,
+     15.48807
+    ]
+   ]
+  },
+  {
+   "n": "Křížek",
+   "typ": "platter",
+   "pts": [
+    [
+     50.74004,
+     15.48735
+    ],
+    [
+     50.7433,
+     15.48851
+    ]
+   ]
+  },
+  {
+   "n": "Montaz (A4)",
+   "typ": "platter",
+   "pts": [
+    [
+     50.74349,
+     15.49269
+    ],
+    [
+     50.74387,
+     15.49318
+    ],
+    [
+     50.74445,
+     15.49395
+    ],
+    [
+     50.74519,
+     15.49492
+    ],
+    [
+     50.74593,
+     15.49589
+    ],
+    [
+     50.74679,
+     15.49701
+    ],
+    [
+     50.74754,
+     15.498
+    ],
+    [
+     50.74835,
+     15.49907
+    ],
+    [
+     50.74908,
+     15.50004
+    ],
+    [
+     50.74912,
+     15.50009
+    ],
+    [
+     50.74917,
+     15.50016
+    ]
+   ]
+  },
+  {
+   "n": "Studenov - H210",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73543,
+     15.44217
+    ],
+    [
+     50.74662,
+     15.43988
+    ]
+   ]
+  },
+  {
+   "n": "Studenov - VL500",
+   "typ": "t-bar",
+   "pts": [
+    [
+     50.74132,
+     15.44339
+    ],
+    [
+     50.74252,
+     15.44281
+    ],
+    [
+     50.74314,
+     15.44251
+    ],
+    [
+     50.74387,
+     15.44216
+    ],
+    [
+     50.7445,
+     15.44185
+    ],
+    [
+     50.7454,
+     15.44141
+    ],
+    [
+     50.74601,
+     15.44111
+    ],
+    [
+     50.7464,
+     15.44093
+    ],
+    [
+     50.74675,
+     15.44076
+    ]
+   ]
+  },
+  {
+   "n": "Studenov - VL1000",
+   "typ": "t-bar",
+   "pts": [
+    [
+     50.73554,
+     15.44224
+    ],
+    [
+     50.74666,
+     15.43997
+    ]
+   ]
+  },
+  {
+   "n": "",
+   "typ": "drag_lift",
+   "pts": [
+    [
+     50.74508,
+     15.50992
+    ],
+    [
+     50.74746,
+     15.51108
+    ]
+   ]
+  },
+  {
+   "n": "Snowpark (A8)",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73929,
+     15.48777
+    ],
+    [
+     50.73887,
+     15.48989
+    ]
+   ]
+  },
+  {
+   "n": "Hoření domky",
+   "typ": "platter",
+   "pts": [
+    [
+     50.74322,
+     15.48221
+    ],
+    [
+     50.74683,
+     15.48628
+    ]
+   ]
+  },
+  {
+   "n": "Tatrapoma H - Sachrovka",
+   "typ": "platter",
+   "pts": [
+    [
+     50.72765,
+     15.47269
+    ],
+    [
+     50.72326,
+     15.47914
+    ]
+   ]
+  },
+  {
+   "n": "Modrá hvězda",
+   "typ": "platter",
+   "pts": [
+    [
+     50.72925,
+     15.4754
+    ],
+    [
+     50.72354,
+     15.48261
+    ]
+   ]
+  },
+  {
+   "n": "Rokytka",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73713,
+     15.47593
+    ],
+    [
+     50.73895,
+     15.4751
+    ]
+   ]
+  },
+  {
+   "n": "Pařez 2",
+   "typ": "platter",
+   "pts": [
+    [
+     50.7347,
+     15.44187
+    ],
+    [
+     50.73718,
+     15.43868
+    ]
+   ]
+  },
+  {
+   "n": "Hranice 1 (C2)",
+   "typ": "chair_lift",
+   "pts": [
+    [
+     50.73261,
+     15.44228
+    ],
+    [
+     50.73293,
+     15.44183
+    ],
+    [
+     50.73337,
+     15.44121
+    ],
+    [
+     50.73407,
+     15.44021
+    ],
+    [
+     50.73459,
+     15.43949
+    ],
+    [
+     50.73504,
+     15.43885
+    ]
+   ]
+  },
+  {
+   "n": "Centrum 1 (C4)",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73376,
+     15.44489
+    ],
+    [
+     50.73569,
+     15.44305
+    ]
+   ]
+  },
+  {
+   "n": "Koupaliště 1",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73193,
+     15.44705
+    ],
+    [
+     50.73372,
+     15.44628
+    ]
+   ]
+  },
+  {
+   "n": "Zlatá podkova",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73176,
+     15.44024
+    ],
+    [
+     50.73455,
+     15.4361
+    ]
+   ]
+  },
+  {
+   "n": "Koupaliště 2",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73157,
+     15.44667
+    ],
+    [
+     50.73368,
+     15.44568
+    ]
+   ]
+  },
+  {
+   "n": "Studenov - Tatrapoma P200",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73549,
+     15.44176
+    ],
+    [
+     50.73723,
+     15.4396
+    ]
+   ]
+  },
+  {
+   "n": "",
+   "typ": "drag_lift",
+   "pts": [
+    [
+     50.7151,
+     15.45372
+    ],
+    [
+     50.71794,
+     15.45098
+    ]
+   ]
+  },
+  {
+   "n": "Amálka",
+   "typ": "platter",
+   "pts": [
+    [
+     50.76049,
+     15.44518
+    ],
+    [
+     50.7603,
+     15.44458
+    ],
+    [
+     50.76005,
+     15.44377
+    ],
+    [
+     50.7599,
+     15.44331
+    ],
+    [
+     50.75974,
+     15.44279
+    ],
+    [
+     50.75958,
+     15.44228
+    ],
+    [
+     50.7592,
+     15.44106
+    ],
+    [
+     50.75915,
+     15.44092
+    ]
+   ]
+  },
+  {
+   "n": "Šaldoland",
+   "typ": "platter",
+   "pts": [
+    [
+     50.75793,
+     15.44747
+    ],
+    [
+     50.75706,
+     15.44517
+    ]
+   ]
+  },
+  {
+   "n": "Kamenec",
+   "typ": "t-bar",
+   "pts": [
+    [
+     50.70123,
+     15.42304
+    ],
+    [
+     50.69855,
+     15.42096
+    ],
+    [
+     50.69788,
+     15.42044
+    ],
+    [
+     50.69695,
+     15.41972
+    ],
+    [
+     50.69616,
+     15.41912
+    ],
+    [
+     50.69603,
+     15.41904
+    ],
+    [
+     50.69535,
+     15.41852
+    ],
+    [
+     50.69461,
+     15.41795
+    ],
+    [
+     50.69402,
+     15.4175
+    ],
+    [
+     50.69396,
+     15.41745
+    ],
+    [
+     50.69356,
+     15.41714
+    ]
+   ]
+  },
+  {
+   "n": "Bosíno",
+   "typ": "platter",
+   "pts": [
+    [
+     50.72539,
+     15.46917
+    ],
+    [
+     50.72385,
+     15.47182
+    ]
+   ]
+  },
+  {
+   "n": "Doplík",
+   "typ": "platter",
+   "pts": [
+    [
+     50.77009,
+     15.42598
+    ],
+    [
+     50.76699,
+     15.42352
+    ]
+   ]
+  },
+  {
+   "n": "Můstky",
+   "typ": "chair_lift",
+   "pts": [
+    [
+     50.76926,
+     15.42699
+    ],
+    [
+     50.76916,
+     15.42703
+    ],
+    [
+     50.76871,
+     15.42718
+    ],
+    [
+     50.7677,
+     15.42752
+    ],
+    [
+     50.76675,
+     15.42785
+    ],
+    [
+     50.76593,
+     15.42813
+    ],
+    [
+     50.76548,
+     15.42828
+    ],
+    [
+     50.76521,
+     15.42837
+    ],
+    [
+     50.76511,
+     15.42841
+    ]
+   ]
+  },
+  {
+   "n": "Ptačinec",
+   "typ": "t-bar",
+   "pts": [
+    [
+     50.761,
+     15.44646
+    ],
+    [
+     50.76078,
+     15.45233
+    ]
+   ]
+  },
+  {
+   "n": "",
+   "typ": "rope_tow",
+   "pts": [
+    [
+     50.76151,
+     15.44488
+    ],
+    [
+     50.76134,
+     15.44379
+    ]
+   ]
+  },
+  {
+   "n": "",
+   "typ": "rope_tow",
+   "pts": [
+    [
+     50.70685,
+     15.51733
+    ],
+    [
+     50.70762,
+     15.51623
+    ]
+   ]
+  },
+  {
+   "n": "Bahýnka 2",
+   "typ": "drag_lift",
+   "pts": [
+    [
+     50.72775,
+     15.48067
+    ],
+    [
+     50.72487,
+     15.48174
+    ]
+   ]
+  },
+  {
+   "n": "dětský pás",
+   "typ": "magic_carpet",
+   "pts": [
+    [
+     50.77013,
+     15.43126
+    ],
+    [
+     50.77002,
+     15.43152
+    ]
+   ]
+  },
+  {
+   "n": "Karbo",
+   "typ": "platter",
+   "pts": [
+    [
+     50.72268,
+     15.4877
+    ],
+    [
+     50.72294,
+     15.49437
+    ]
+   ]
+  },
+  {
+   "n": "Pařez 1",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73444,
+     15.44066
+    ],
+    [
+     50.73665,
+     15.43779
+    ]
+   ]
+  },
+  {
+   "n": "Hranice 2",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73398,
+     15.44103
+    ],
+    [
+     50.73526,
+     15.43937
+    ]
+   ]
+  },
+  {
+   "n": "Tatrapoma PFP",
+   "typ": "drag_lift",
+   "pts": [
+    [
+     50.72841,
+     15.47504
+    ],
+    [
+     50.72611,
+     15.4774
+    ]
+   ]
+  },
+  {
+   "n": "Karbo",
+   "typ": "rope_tow",
+   "pts": [
+    [
+     50.72212,
+     15.49085
+    ],
+    [
+     50.72233,
+     15.49385
+    ]
+   ]
+  },
+  {
+   "n": "Zákoutí",
+   "typ": "platter",
+   "pts": [
+    [
+     50.77427,
+     15.43497
+    ],
+    [
+     50.77528,
+     15.43633
+    ]
+   ]
+  },
+  {
+   "n": "K70",
+   "typ": "platter",
+   "pts": [
+    [
+     50.76923,
+     15.43249
+    ],
+    [
+     50.7672,
+     15.4317
+    ]
+   ]
+  },
+  {
+   "n": "Snowtubing",
+   "typ": "rope_tow",
+   "pts": [
+    [
+     50.72452,
+     15.46828
+    ],
+    [
+     50.72364,
+     15.46952
+    ]
+   ]
+  },
+  {
+   "n": "Bahýnka 1",
+   "typ": "platter",
+   "pts": [
+    [
+     50.7277,
+     15.4806
+    ],
+    [
+     50.72504,
+     15.48159
+    ]
+   ]
+  },
+  {
+   "n": "",
+   "typ": "rope_tow",
+   "pts": [
+    [
+     50.76552,
+     15.44172
+    ],
+    [
+     50.76495,
+     15.44208
+    ]
+   ]
+  },
+  {
+   "n": "",
+   "typ": "rope_tow",
+   "pts": [
+    [
+     50.77481,
+     15.42479
+    ],
+    [
+     50.77506,
+     15.42536
+    ]
+   ]
+  },
+  {
+   "n": "Hranice 3",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73293,
+     15.44259
+    ],
+    [
+     50.73363,
+     15.44142
+    ]
+   ]
+  },
+  {
+   "n": "",
+   "typ": "platter",
+   "pts": [
+    [
+     50.73757,
+     15.48128
+    ],
+    [
+     50.73711,
+     15.48342
+    ]
+   ]
+  },
+  {
+   "n": "",
+   "typ": "platter",
+   "pts": [
+    [
+     50.75664,
+     15.44862
+    ],
+    [
+     50.75598,
+     15.44648
+    ]
+   ]
+  }
+ ]
+}
