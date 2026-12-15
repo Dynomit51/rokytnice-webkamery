@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T10:21:21+00:00",
+ "updated": "2026-12-15T10:35:27+00:00",
  "measured": [
   {
    "id": "dolni",
@@ -9,12 +9,16 @@
    "lon": 15.45053,
    "approx": false,
    "src": "kamera rokytnice.com",
-   "t": 2.9,
-   "time": "2026-12-15T10:21:21+00:00",
+   "t": 3.0,
+   "time": "2026-12-15T10:35:27+00:00",
    "hist": [
     [
      "2026-12-15T10:21",
      2.9
+    ],
+    [
+     "2026-12-15T10:35",
+     3.0
     ]
    ]
   },
@@ -28,7 +32,7 @@
    "src": "kamera hydronet.cz",
    "t": -0.9,
    "time": "2026-12-15T06:03:17+00:00",
-   "err": "teplota nenalezena v OCR textu: ''",
+   "err": "teplota nenalezena v OCR textu: 'Me SCION Do LA? ro te\\na 1 Shee eee ovo'",
    "hist": []
   },
   {
@@ -39,12 +43,16 @@
    "lon": 15.4268,
    "approx": true,
    "src": "web skiareal.com",
-   "t": 1.3,
-   "time": "2026-12-15T10:21:21+00:00",
+   "t": 1.5,
+   "time": "2026-12-15T10:35:27+00:00",
    "hist": [
     [
      "2026-12-15T10:21",
      1.3
+    ],
+    [
+     "2026-12-15T10:35",
+     1.5
     ]
    ]
   },
@@ -56,12 +64,16 @@
    "lon": 15.43048,
    "approx": false,
    "src": "web skiareal.com",
-   "t": 0.5,
-   "time": "2026-12-15T10:21:21+00:00",
+   "t": 0.3,
+   "time": "2026-12-15T10:35:27+00:00",
    "hist": [
     [
      "2026-12-15T10:21",
      0.5
+    ],
+    [
+     "2026-12-15T10:35",
+     0.3
     ]
    ]
   },
@@ -75,7 +87,7 @@
    "src": "kamera hydronet.cz",
    "t": null,
    "time": null,
-   "err": "teplota nenalezena v OCR textu: '. Ae ‘s Res Lh'",
+   "err": "teplota nenalezena v OCR textu: '[=\\na =aA . aos “'",
    "hist": []
   },
   {
@@ -86,12 +98,16 @@
    "lon": 15.42327,
    "approx": true,
    "src": "kamera hydronet.cz",
-   "t": 3.3,
-   "time": "2026-12-15T10:21:21+00:00",
+   "t": 3.1,
+   "time": "2026-12-15T10:35:27+00:00",
    "hist": [
     [
      "2026-12-15T10:21",
      3.3
+    ],
+    [
+     "2026-12-15T10:35",
+     3.1
     ]
    ]
   },
@@ -105,6 +121,7 @@
    "src": "kamera hydronet.cz",
    "t": 2.8,
    "time": "2026-12-15T10:21:21+00:00",
+   "err": "teplota nenalezena v OCR textu: \"! | 15.12.2026 1132\\n' | : / - Téplota: 3.0 °C\\ni fo! Vihkost: 78.5 %\\nep be!\"",
    "hist": [
     [
      "2026-12-15T10:21",
@@ -120,12 +137,16 @@
    "lon": 15.36532,
    "approx": true,
    "src": "kamera hydronet.cz",
-   "t": 0.4,
-   "time": "2026-12-15T10:21:21+00:00",
+   "t": 0.6,
+   "time": "2026-12-15T10:35:27+00:00",
    "hist": [
     [
      "2026-12-15T10:21",
      0.4
+    ],
+    [
+     "2026-12-15T10:35",
+     0.6
     ]
    ]
   },
@@ -137,14 +158,15 @@
    "lon": 15.34548,
    "approx": true,
    "src": "kamera hydronet.cz",
-   "t": 7.7,
-   "time": "2026-12-15T10:21:21+00:00",
+   "t": null,
+   "time": null,
    "hist": [
     [
      "2026-12-15T10:21",
      7.7
     ]
-   ]
+   ],
+   "err": "nevěrohodná hodnota z OCR 7.0 °C (Kořenov, Jizerka (ČHMÚ) přepočteno 0.5 °C)"
   },
   {
    "id": "chmi-dvor",
@@ -157,10 +179,6 @@
    "time": "2026-12-15T09:40:00+00:00",
    "snow": 76.0,
    "hist": [
-    [
-     "2026-12-14T10:30",
-     -2.1
-    ],
     [
      "2026-12-14T11:00",
      -3.3
@@ -363,10 +381,6 @@
     "d": 240.0
    },
    "hist": [
-    [
-     "2026-12-14T10:30",
-     -2.1
-    ],
     [
      "2026-12-14T11:00",
      -2.1
@@ -611,10 +625,6 @@
    },
    "hist": [
     [
-     "2026-12-14T10:30",
-     -7.1
-    ],
-    [
      "2026-12-14T11:00",
      -7.1
     ],
@@ -829,23 +839,23 @@
   }
  ],
  "model": {
-  "time": "2026-12-15T10:15",
+  "time": "2026-12-15T10:30",
   "t": {
    "dolni": 1.4,
    "centrum": 1.0,
-   "rokytno": 0.9,
-   "hdD": 0.9,
+   "rokytno": 1.0,
+   "hdD": 1.0,
    "studD": 0.5,
-   "svad": 1.4,
+   "svad": 1.5,
    "hdM": 1.4,
    "studH": 0.5,
    "dvor": 1.0,
-   "lysa": -0.0
+   "lysa": 0.0
   },
   "wind_lysa": {
-   "v": 5.42,
+   "v": 5.35,
    "g": 18.7,
-   "d": 293
+   "d": 287
   }
  },
  "skiareal": {
@@ -955,7 +965,7 @@
   ],
   "url": "https://rokytnice.nhr.cz/slopeschairlifts",
   "snih_cm": 110,
-  "time": "2026-12-15T10:21:21+00:00"
+  "time": "2026-12-15T10:35:27+00:00"
  },
  "skola": {
   "head": [
@@ -1013,6 +1023,6 @@
    ]
   ],
   "url": "https://rokytnice.nhr.cz/skola",
-  "time": "2026-12-15T10:21:21+00:00"
+  "time": "2026-12-15T10:35:27+00:00"
  }
 }
