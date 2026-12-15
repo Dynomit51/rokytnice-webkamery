@@ -34,6 +34,8 @@ jobs:
           git config user.name "teploty-bot"
           git config user.email "teploty-bot@users.noreply.github.com"
           git add teploty.json
+          git add historie 2>/dev/null || true
+          git add restaurace.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "beze změny"; exit 0; fi
           git commit -q -m "teploty $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
