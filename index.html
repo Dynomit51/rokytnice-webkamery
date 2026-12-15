@@ -108,6 +108,9 @@ th{color:var(--mut);font-weight:500}
 .fch{margin:10px 0 6px;font-size:15px}
 #tabwrap{max-height:460px;overflow:auto}
 #food .fi,#school .fi{border-bottom:1px solid #26313a;padding:9px 0}#food .fn,#school .fn{font-size:15px;font-weight:600}#food .ft{font-size:12px;color:var(--mut);margin-left:6px;font-weight:400}
+#food .pv{float:right;width:160px;aspect-ratio:16/9;margin:2px 0 6px 10px;border-radius:6px;background:#1c262f center/cover no-repeat;display:block}
+@media(max-width:600px){#food .pv{width:120px}}
+#food .fi::after{content:'';display:block;clear:both}
 #food .fd,#school .fd{font-size:13px;color:#b8c7d3;margin-top:2px}#food .fl,#school .fl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:13px}#food .fl a,#school .fl a{color:#8cc4ff}
 .ftabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.ftabs button{background:#1b2530;color:var(--ink);border:1px solid #2f3d4a;border-radius:14px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}.ftabs button.on{background:#2b5a8a;border-color:#3d7ab8}
 #school table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}#school td,#school th{border-bottom:1px solid #26313a;padding:5px 4px;text-align:right;white-space:nowrap}#school td:first-child,#school th:first-child{text-align:left;white-space:normal}#school th{color:var(--mut);font-weight:600;font-size:12px}#school .cw{overflow-x:auto}
@@ -688,12 +691,12 @@ const FTYP={bufet:'horský bufet',bouda:'horská bouda',restaurant:'restaurace',
 const OHD={Mo:'po',Tu:'út',We:'st',Th:'čt',Fr:'pá',Sa:'so',Su:'ne',PH:'svátky',off:'zavřeno'};
 const KUCH={czech:'česká',regional:'regionální',italian:'italská',pizza:'pizza',burger:'burgery',coffee_shop:'káva',cake:'dorty',ice_cream:'zmrzlina',international:'mezinárodní',steak_house:'steaky',chinese:'čínská',vietnamese:'vietnamská',asian:'asijská',kebab:'kebab',sandwich:'sendviče',chicken:'kuřecí',fish:'ryby',german:'německá',crepe:'palačinky',breakfast:'snídaně',grill:'gril',local:'místní'};
 // ruční doplnění podniků, které v OpenStreetMap chybí (přidají se, jen když je tam nenajdeme)
-const FOOD_EXTRA=[{n:'Big Food Garage Restaurant and Bar',typ:'restaurant',lat:50.74461,lon:15.49685,adr:'Horní Rokytnice 108 – mezi černou a červenou sjezdovkou, hned vedle chaty Švadlenka (Horní Domky)',pozn:'designová restaurace a bar · snídaně, obědy, večer gril · otevírací dobu raději ověřte telefonicky',tel:'+420 736 736 444',web:'https://www.facebook.com/people/Big-Food-Garage-Restaurant-and-Bar/100059199110793/',key:/garage|garáž/i},
-  {n:'Horská bouda Dvoračky a restaurace Štumpovka',typ:'bouda',lat:50.74742,lon:15.51200,adr:'Rokytno 2 a 87 – Dvoračky, 1140 m, pod Lysou horou',pozn:'jídlo podává restaurace v sousedním horském hotelu Štumpovka',key:/dvoračk|štumpovk/i},
+const FOOD_EXTRA=[{n:'Big Food Garage Restaurant and Bar',typ:'restaurant',lat:50.74461,lon:15.49685,adr:'Horní Rokytnice 108 – mezi černou a červenou sjezdovkou, hned vedle chaty Švadlenka (Horní Domky)',pozn:'designová restaurace a bar · snídaně, obědy, večer gril · otevírací dobu raději ověřte telefonicky',tel:'+420 736 736 444',web:'https://www.facebook.com/people/Big-Food-Garage-Restaurant-and-Bar/100059199110793/',foto:'foto/garage.jpg',key:/garage|garáž/i},
+  {n:'Horská bouda Dvoračky a restaurace Štumpovka',typ:'bouda',lat:50.74742,lon:15.51200,adr:'Rokytno 2 a 87 – Dvoračky, 1140 m, pod Lysou horou',pozn:'jídlo podává restaurace v sousedním horském hotelu Štumpovka',foto:'foto/dvoracky.jpg',key:/dvoračk|štumpovk/i},
   {n:'Bistro Dog in Dock',typ:'restaurant',q:'Dog in Dock Rokytnice nad Jizerou',adr:'u dolní stanice lanovky na Lysou horu (Horní Domky)',pozn:'nové bistro skiareálu Nahoru Resort',web:'https://rokytnice.nhr.cz/',key:/dog in dock/i},
   {n:'Bufet U Zalomenýho',typ:'bufet',lat:50.74357,lon:15.49224,adr:'u vleku Zalomený, u Horské služby a nástupu na Tatrapomu (Horní Domky)',pozn:'pizza · typický horský bufet s příjemnou atmosférou a krásným výhledem – lahvové pivo, gulášovka, čaj, panák',key:/zalomen/i},
   {n:'Restaurace u Udatných',typ:'restaurant',lat:50.73725,lon:15.47638,adr:'Horní Rokytnice 640 – na začátku skiareálu Horní Domky u dětského vleku a konečné skibusu',pozn:'35 míst, terasa s výhledem na děti na vleku, dětský koutek · zimní provoz 26. 12. – 19. 3.',tel:'+420 731 459 447',web:'https://www.udatny.info/',key:/udatn/i},
-  {n:'Restaurace Kamínek',typ:'restaurant',lat:50.73687,lon:15.47719,adr:'Rokytno 154 – u dolní stanice lanovky Horní Domky (prodej skipasů), naproti přes potok',pozn:'tradiční i moderní česká kuchyně, plzeňské pivo, u restaurace rodinný penzion · jídelní lístek na webu',tel:'+420 737 402 931',web:'https://www.restauracekaminek.cz/jidelni-listek/',key:/kamínek|kaminek/i}];
+  {n:'Restaurace Kamínek',typ:'restaurant',lat:50.73687,lon:15.47719,adr:'Rokytno 154 – u dolní stanice lanovky Horní Domky (prodej skipasů), naproti přes potok',pozn:'tradiční i moderní česká kuchyně, plzeňské pivo, u restaurace rodinný penzion · jídelní lístek na webu',tel:'+420 737 402 931',web:'https://www.restauracekaminek.cz/jidelni-listek/',foto:'foto/kaminek.jpg',key:/kamínek|kaminek/i}];
 let FOOD=null, foodF='all';
 let LIFTS=[], foodP=null;
 function getFood(){ // načte restaurace.json (podniky + lanovky z OSM) jen jednou
@@ -704,7 +707,8 @@ function getFood(){ // načte restaurace.json (podniky + lanovky z OSM) jen jedn
       if(!r.ok)throw new Error(r.status);
       const j=await r.json(); FOOD=j.items||[]; LIFTS=j.lifts||[];
     }catch(e){FOOD=[]; FOOD.err=true}
-    FOOD_EXTRA.forEach(x=>{if(!FOOD.some(f=>x.key.test(f.n)))FOOD.push(x)}); FOOD.sort((a,b)=>a.n.localeCompare(b.n,'cs'));
+    // ruční údaje doplní/přepíšou záznam z OSM (fotka, telefon, popis); chybí-li v OSM, přidají se celé
+    FOOD_EXTRA.forEach(x=>{const i=FOOD.findIndex(f=>x.key.test(f.n)); if(i<0)FOOD.push(x); else FOOD[i]={...FOOD[i],...x}}); FOOD.sort((a,b)=>a.n.localeCompare(b.n,'cs'));
   })();
   return foodP;
 }
@@ -716,14 +720,23 @@ function drawFood(){
   const f=FOOD.filter(x=>foodF==='all'||x.typ===foodF||(foodF==='pub'&&['pub','bar','biergarten'].includes(x.typ))||(foodF==='restaurant'&&['bouda','bufet'].includes(x.typ)));
   if(!f.length){$('#food').textContent='Nic nenalezeno.';return}
   const oh=t=>esc(t.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|off)\b/g,m=>OHD[m]).replace(/;\s*/g,' · '));
-  $('#food').className=''; $('#food').innerHTML=f.map(x=>`<div class="fi"><div class="fn">${esc(x.n)}<span class="ft">${esc(FTYP[x.typ]||x.typ||'')}</span></div>`
+  $('#food').className=''; $('#food').innerHTML=f.map(x=>`<div class="fi">${x.foto?`<a class="pv" style="background-image:url(${esc(x.foto)})" href="${esc(x.foto)}" target="_blank" rel="noopener" title="Foto: Facebook podniku (se svolením)"></a>`:x.lat!=null?`<a class="pv" data-pv="${x.lat},${x.lon}" href="https://mapy.com/fnc/v1/showmap?mapset=outdoor&center=${x.lon},${x.lat}&zoom=17&marker=true" target="_blank" rel="noopener" title="Panorama Mapy.com"></a>`:''}<div class="fn">${esc(x.n)}<span class="ft">${esc(FTYP[x.typ]||x.typ||'')}</span></div>`
     +((x.adr||x.kuch||x.pozn)?`<div class="fd">${[x.adr,x.pozn,x.kuch&&('kuchyně: '+x.kuch.split(';').map(k=>KUCH[k.trim()]||k.trim().replace(/_/g,' ')).join(', '))].filter(Boolean).map(esc).join(' · ')}</div>`:'')
     +(x.oh?`<div class="fd">🕒 ${oh(x.oh)}</div>`:'')
     +`<div class="fl"><a href="${x.lat!=null?`https://mapy.com/fnc/v1/showmap?mapset=outdoor&center=${x.lon},${x.lat}&zoom=17&marker=true`:'https://mapy.com/fnc/v1/search?query='+encodeURIComponent(x.q||x.n)}" target="_blank" rel="noopener">📍 Mapa</a>`
     +(x.tel?`<a href="tel:${esc(x.tel.replace(/\s/g,''))}">📞 ${esc(x.tel)}</a>`:'')
     +(x.web&&/^https?:\/\//.test(x.web)?`<a href="${esc(x.web)}" target="_blank" rel="noopener">🌐 Web</a>`:'')
     +`</div></div>`).join('');
+  $('#food').querySelectorAll('[data-pv]').forEach(el=>pvObs.observe(el));
 }
+// Fotka podniku = statická Panorama Mapy.com (pohled od nejbližšího snímku k podniku).
+// Když panorama do 60 m není, API vrací chybový obrázek (HTTP 422) – proto fetch a kontrola stavu.
+const pvCache=new Map();
+function pvLoad(el){const [la,lo]=el.dataset.pv.split(',');
+  const u=`https://api.mapy.com/v1/static/pano?width=320&height=180&lon=${lo}&lat=${la}&yaw=point&radius=60&lang=cs&apikey=${MAPY_KEY}`;
+  if(!pvCache.has(u))pvCache.set(u,fetch(u).then(r=>r.ok?r.blob():null).then(b=>b&&URL.createObjectURL(b)).catch(()=>null));
+  pvCache.get(u).then(src=>{if(src)el.style.backgroundImage=`url(${src})`;else el.remove()})}
+const pvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pvObs.unobserve(e.target);pvLoad(e.target)}}),{rootMargin:'300px'});
 document.querySelectorAll('.ftabs button').forEach(b=>b.onclick=()=>{foodF=b.dataset.f;document.querySelectorAll('.ftabs button').forEach(x=>x.classList.toggle('on',x===b));if(FOOD)drawFood()});
 // ---- Lyžařské školy (ruční seznam; zdroje: firmy.cz, CheckYeti, ČTK) ----
 const SCHOOLS=[ // jen školy u Nahoru Resortu (Horní Domky)
