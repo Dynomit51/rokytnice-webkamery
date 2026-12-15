@@ -3,13 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kamery Rokytnice nad Jizerou</title>
-<meta name="description" content="Živé webkamery z Rokytnice nad Jizerou, naměřené teploty podle nadmořské výšky na zimní mapě a předpověď počasí.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1418">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rokytnice">
+<title>Rokytnice nad Jizerou – horský průvodce</title>
+<meta name="description" content="Rokytnice nad Jizerou na jednom místě: živé kamery, teploty podle výšky, vítr a předpověď, stav sjezdovek, restaurace a lyžařská škola.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dynomit51.github.io/rokytnice-webkamery/">
-<meta property="og:title" content="Kamery Rokytnice nad Jizerou">
-<meta property="og:description" content="Živé webkamery, teploty podle výšky a předpověď počasí na 3 dny.">
-<meta property="og:image" content="https://dynomit51.github.io/rokytnice-webkamery/og.png">
+<meta property="og:title" content="Rokytnice nad Jizerou – horský průvodce">
+<meta property="og:description" content="Kamery, teploty, počasí, sjezdovky, jídlo a ski škola na jednom místě.">
+<meta property="og:image" content="https://dynomit51.github.io/rokytnice-webkamery/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="cs_CZ">
@@ -28,10 +35,18 @@ select,button{background:var(--card);color:var(--ink);border:1px solid #2e3a44;b
 button:hover,select:hover{border-color:var(--acc)}
 #grid{display:grid;gap:12px;padding:14px 18px;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
 @media(max-width:700px){header{position:static}}
+#camhead{padding:10px 18px 0}.chd{display:flex;align-items:center;gap:12px}.chd h2{margin:0;font-size:18px}
+#setb{background:#1b2530;color:inherit;border:1px solid #2f3d4a;border-radius:6px;padding:5px 12px;cursor:pointer;font:inherit;font-size:14px}
+#setb[aria-expanded=true]{background:#2b5a8a;border-color:#3d7ab8}
+#setp{margin-top:10px;padding:10px 12px;background:var(--card);border-radius:8px}#setp[hidden]{display:none}
+@media(max-width:700px){#setp{display:grid;grid-template-columns:auto 1fr;gap:8px 10px}#setp[hidden]{display:none}#setp button#rf{grid-column:1/-1}}
 @media(max-width:900px){#grid{--cols:2!important}}
 @media(max-width:560px){#grid{--cols:1!important}}
 .cam{background:var(--card);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
 .view{position:relative;aspect-ratio:16/9;background:#000}
+.play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:radial-gradient(circle,#1e2c3a,#0d141b);color:#cfe3f5;text-align:center}
+.play span{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid #cfe3f5;display:flex;align-items:center;justify-content:center;font-size:26px;padding-left:5px}
+.play:hover span{background:rgba(255,255,255,.25)}.play small{font-size:12px;color:#8aa3b8}
 .view iframe,.view img,.view video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
 .err{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--mut);font-size:13px;text-align:center;padding:10px}
 .cam.bad .err{display:flex}
@@ -46,10 +61,21 @@ button:hover,select:hover{border-color:var(--acc)}
 .cam.big .view{flex:1;aspect-ratio:auto}
 .cam.big .bar{order:-1;background:var(--card)}
 footer{color:var(--mut);font-size:12px;padding:10px 18px 24px}
-#temps{margin:14px 18px 0;background:var(--card);border-radius:8px;padding:12px 14px}
-#temps summary{cursor:pointer;font-weight:600;font-size:16px}
-#temps .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin-top:10px}
-@media(max-width:800px){#temps .wrap{grid-template-columns:minmax(0,1fr)}}
+#nav{display:flex;gap:4px;padding:8px 18px 0;position:sticky;top:0;z-index:6;background:var(--bg)}
+#nav button{flex:1;max-width:180px;background:#1b2530;color:var(--ink);border:1px solid #2f3d4a;border-radius:8px;padding:8px 6px;font:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+#nav button span{font-size:17px}#nav button.on{background:#2b5a8a;border-color:#3d7ab8}
+.vw{display:none;margin:12px 18px 0;background:var(--card);border-radius:8px;padding:12px 14px}.vw.on{display:block}
+#v-cams{background:none;padding:0;margin:0}
+.vh{margin:0 0 10px;font-size:17px}
+#ski{background:none;padding:0}
+@media(max-width:700px){
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ header{padding:10px 14px}header h1{font-size:18px}
+ #nav{position:fixed;bottom:0;left:0;right:0;top:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #26313a;gap:2px}
+ #nav button{flex-direction:column;gap:2px;font-size:11px;padding:5px 2px;border:0;background:none;color:var(--mut);max-width:none}
+ #nav button span{font-size:21px}#nav button.on{background:none;color:#8cc4ff}
+ .vw{margin:8px 8px 0;padding:10px}#v-cams{margin:0}
+}
 #chart{width:100%;height:380px;display:block}
 #chart text{fill:var(--mut);font-size:11px}
 #chart .lbl{fill:var(--ink);font-size:11px}
@@ -65,7 +91,9 @@ th{color:var(--mut);font-weight:500}
 .tabs{display:flex;gap:6px;margin:10px 0 6px}
 .tabs button.on{border-color:var(--acc);color:#fff;background:#1f3a52}
 #map{height:460px;border-radius:6px;background:#dfe8ee}
-@media(max-width:600px){#map{height:380px}}
+@media(max-width:600px){#map{height:300px}#chart{height:300px}#hist{height:300px}#tabwrap{max-height:320px}}
+@media(max-width:560px){label[for=cols],#cols{display:none!important}}
+.fav{background:none;border:0;color:#8aa3b8;font-size:18px;cursor:pointer;padding:0 4px;line-height:1}.cam.pin .fav{color:#ffc94d}.cam.pin{outline:1px solid #6b5a2a}
 .lbl-t{position:relative;cursor:pointer;background:rgba(15,20,24,.88);color:#e8eef2;border:2px solid #3fa9f5;border-radius:6px;padding:1px 6px;font:12px/1.4 system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .lbl-t b{font-size:13px}
 .lbl-t{transform:translate(-8px,-50%)}
@@ -75,6 +103,21 @@ th{color:var(--mut);font-weight:500}
 .mlogo img{width:90px;display:block}
 .fch{margin:10px 0 6px;font-size:15px}
 #tabwrap{max-height:460px;overflow:auto}
+#food .fi,#school .fi{border-bottom:1px solid #26313a;padding:9px 0}#food .fn,#school .fn{font-size:15px;font-weight:600}#food .ft{font-size:12px;color:var(--mut);margin-left:6px;font-weight:400}
+#food .fd,#school .fd{font-size:13px;color:#b8c7d3;margin-top:2px}#food .fl,#school .fl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:4px;font-size:13px}#food .fl a,#school .fl a{color:#8cc4ff}
+.ftabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.ftabs button{background:#1b2530;color:var(--ink);border:1px solid #2f3d4a;border-radius:14px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}.ftabs button.on{background:#2b5a8a;border-color:#3d7ab8}
+#school table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}#school td,#school th{border-bottom:1px solid #26313a;padding:5px 4px;text-align:right;white-space:nowrap}#school td:first-child,#school th:first-child{text-align:left;white-space:normal}#school th{color:var(--mut);font-weight:600;font-size:12px}#school .cw{overflow-x:auto}
+.lbl-w{background:#0f1820e6;color:#cfe3f5;border:2px solid #6fb3ff;border-radius:12px;padding:2px 8px;font-size:13px;font-weight:700;white-space:nowrap}.lbl-w small{color:#9fb3c4;font-weight:400}
+.lbl-i{font-size:20px;line-height:1;filter:drop-shadow(0 1px 2px #000a);cursor:pointer;white-space:nowrap}.lbl-i small{font-size:11px;background:#2b5a8a;color:#fff;border-radius:8px;padding:0 4px;margin-left:1px;vertical-align:top}
+.leaflet-control-layers{font-size:13px}
+#ski .skh{font-size:15px}#ski .skh b{font-size:18px}
+#ski .sl{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:15px;margin-top:8px}#ski .sl h4{grid-column:1/-1;margin:6px 0 2px;font-size:12px;color:var(--mut);font-weight:600}
+#ski .o::before{content:'●';color:#5fd068;margin-right:6px}#ski .z{color:var(--mut)}#ski .z::before{content:'●';color:#e05a6a;margin-right:6px}
+@media(max-width:560px){#ski .sl{grid-template-columns:1fr}}
+#wind{background:#17212b;border-radius:8px;padding:10px 12px;margin-bottom:10px;display:flex;align-items:center;gap:12px}#wind:empty{display:none}
+#wind .ar{font-size:30px;line-height:1;color:#cfe3f5;width:34px;text-align:center}#wind .wv{font-size:20px;font-weight:700}#wind .ws{font-size:13px;color:var(--mut)}
+#wind.w2{background:#3a2a12}#wind.w3{background:#4a1a1a}#wind .wa{font-size:13px;font-weight:600;color:#ffb36b}#wind.w3 .wa{color:#ff8a80}
+#hist{width:100%;height:420px;display:block}#h24 .lgd{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:4px}#h24 .lgd i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
 #fc{overflow-x:auto}
 .fc{width:100%;border-collapse:collapse;font-size:13px}
 .fc td,.fc th{padding:5px 4px;border-bottom:1px solid #26313a;text-align:center;white-space:nowrap}
@@ -97,38 +140,71 @@ th{color:var(--mut);font-weight:500}
 </head>
 <body>
 <header>
-  <h1>Kamery Rokytnice nad Jizerou</h1>
-  <div class="ctl">
-    <label for="flt">Zobrazit</label>
-    <select id="flt"><option value="all">Vše</option><option value="live">Jen živé (video)</option><option value="img">Jen snímky</option></select>
-    <label for="cols">Sloupce</label>
-    <select id="cols"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
-    <label for="ivl">Obnova snímků</label>
-    <select id="ivl"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="120">2 min</option><option value="300">5 min</option><option value="0">vypnuto</option></select>
-    <label for="mdl">Model teplot</label>
-    <select id="mdl"><option value="best_match">Open-Meteo automaticky</option><option value="chmi_aladin_seamless">ČHMÚ ALADIN (1 km)</option><option value="dwd_icon_d2">DWD ICON-D2 (2 km)</option></select>
-    <button id="rf">Obnovit vše</button>
-  </div>
+  <h1>Rokytnice nad Jizerou</h1>
 </header>
-<details id="temps" open>
-  <summary>Teploty podle nadmořské výšky <span id="tstat" class="note"></span></summary>
-  <div class="wrap">
-    <div>
-      <div class="tabs"><button id="tbMap" class="on">Zimní mapa</button><button id="tbHora">Hora</button><button id="tbTab">Tabulka</button></div>
-      <div id="map"></div>
-      <svg id="chart" role="img" aria-label="Graf teploty podle nadmořské výšky"></svg>
-      <div id="tabwrap"><table><thead><tr><th>Místo</th><th class="n">m n. m.</th><th class="n">model °C</th><th class="n">měřeno °C</th></tr></thead><tbody id="ttab"></tbody></table></div>
-      <div class="lg"><span>Oranžový rámeček = naměřeno (stanice ČHMÚ, kamery, weby), modrý/šedý = model Open-Meteo. Klikněte na štítek pro podrobnosti. ≈ = poloha nebo výška přibližná.</span></div>
-    </div>
-    <div>
-      <h3 class="fch">Předpověď počasí na 3 dny</h3>
-      <div id="fc" class="note">načítám…</div>
-      <div class="note">Model = vypočtená teplota přepočtená na výšku místa (Open-Meteo). Měřeno = stanice ČHMÚ (opendata.chmi.cz, zpoždění cca 40 min), kamery rokytnice.com a Hydronet (OCR), weby Nahoru Resortu a Sportovního areálu Harrachov; stahuje skript na GitHubu cca každých 10 min, starší než 90 min se nepoužije. Polohy a výšky: Mapy.com.</div>
-    </div>
+<nav id="nav">
+  <button data-v="temp"><span>🌡</span>Teploty</button><button data-v="wx"><span>⛅</span>Počasí</button><button data-v="ski"><span>⛷</span>Sjezdovky</button><button data-v="cams"><span>📷</span>Kamery</button><button data-v="food"><span>🍺</span>Jídlo</button><button data-v="school"><span>🎿</span>Škola</button><button data-v="card"><span>🎫</span>Karta</button>
+</nav>
+<section class="vw" id="v-temp">
+  <h2 class="vh">Teploty podle nadmořské výšky <span id="tstat" class="note"></span></h2>
+  <div class="tabs"><button id="tbMap" class="on">Zimní mapa</button><button id="tbHora">Hora</button><button id="tbTab">Tabulka</button><button id="tb24">24 h</button></div>
+  <div id="map"></div>
+  <svg id="chart" role="img" aria-label="Graf teploty podle nadmořské výšky"></svg>
+  <div id="h24"><svg id="hist" role="img" aria-label="Vývoj teploty za posledních 24 hodin"></svg><div id="h24n" class="note"></div></div>
+  <div id="tabwrap"><table><thead><tr><th>Místo</th><th class="n">m n. m.</th><th class="n">model °C</th><th class="n">měřeno °C</th></tr></thead><tbody id="ttab"></tbody></table></div>
+  <div class="lg"><span>Oranžový rámeček = naměřeno (stanice ČHMÚ, kamery, weby), modrý/šedý = model Open-Meteo. Klikněte na štítek pro podrobnosti. ≈ = poloha nebo výška přibližná.</span></div>
+  <div class="note">Model = vypočtená teplota přepočtená na výšku místa (Open-Meteo). Měřeno = stanice ČHMÚ (opendata.chmi.cz, zpoždění cca 40 min), kamery rokytnice.com a Hydronet (OCR), web Sportovního areálu Harrachov; stahuje skript na GitHubu cca každých 10 min, starší než 90 min se nepoužije. Polohy a výšky: Mapy.com.</div>
+</section>
+<section class="vw" id="v-wx">
+  <h2 class="vh">Počasí</h2>
+  <div id="wind"></div>
+  <h3 class="fch">Předpověď počasí na 3 dny</h3>
+  <div id="fc" class="note">načítám…</div>
+</section>
+<section class="vw" id="v-ski">
+  <h2 class="vh">Sjezdovky a lanovky</h2>
+  <div id="ski"><div class="note">Stav zatím není k dispozici.</div></div>
+</section>
+<section class="vw" id="v-food">
+  <h2 class="vh">Restaurace a hospody</h2>
+  <div class="ftabs"><button data-f="all" class="on">Vše</button><button data-f="restaurant">Restaurace, boudy a bufety</button><button data-f="pub">Hospody a bary</button><button data-f="cafe">Kavárny</button><button data-f="fast_food">Rychlé občerstvení</button></div>
+  <div id="food" class="note">načítám…</div>
+  <div class="note" style="margin-top:8px">Data: © přispěvatelé <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:#8cc4ff">OpenStreetMap</a> (ODbL), aktualizace jednou denně. Otevírací doba nemusí být aktuální – před cestou ji raději ověřte.</div>
+</section>
+<section class="vw" id="v-school">
+  <h2 class="vh">Lyžařské školy u Nahoru Resortu</h2>
+  <div id="school"></div>
+  <div class="note" style="margin-top:8px">Ceník se stahuje automaticky z webu školy spolu s teplotami. Termíny a dostupnost instruktorů ověřte při rezervaci.</div>
+</section>
+<section class="vw" id="v-card">
+  <h2 class="vh">Karta hosta Rokytnice PLUS</h2>
+  <div class="fd" style="font-size:14px;line-height:1.5">Kartu dostane zdarma na dobu pobytu každý host, který bydlí u ubytovatele zapojeného do Spolku pro rozvoj cestovního ruchu v Rokytnici nad Jizerou. Platí od dne příjezdu do dne odjezdu a dává slevy u zapojených partnerů.</div>
+  <div id="cardlist" class="note" style="margin-top:10px">Seznam slev se doplní.</div>
+  <div class="fl" style="display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:14px">
+    <a href="https://app.rokytniceplus.cz/acceptants.aspx" target="_blank" rel="noopener" style="color:#8cc4ff">🏷 Všichni partneři a slevy</a>
+    <a href="https://app.rokytniceplus.cz/emitters.aspx" target="_blank" rel="noopener" style="color:#8cc4ff">🏠 Zapojená ubytování</a>
+    <a href="https://www.rokytniceplus.cz/cs/jak-funguje" target="_blank" rel="noopener" style="color:#8cc4ff">ℹ Jak karta funguje</a>
   </div>
-</details>
+  <div class="note" style="margin-top:8px">Zdroj: rokytniceplus.cz. Aktuální podmínky slev platí podle webu karty a partnerů.</div>
+</section>
+<section class="vw" id="v-cams">
+<section id="camhead">
+  <div class="chd"><h2>Kamery</h2><button id="setb" aria-expanded="false" aria-controls="setp">⚙ Nastavení</button></div>
+  <div class="ctl" id="setp" hidden>
+      <label for="flt">Zobrazit</label>
+      <select id="flt"><option value="all">Vše</option><option value="live">Jen živé (video)</option><option value="img">Jen snímky</option></select>
+      <label for="cols">Sloupce</label>
+      <select id="cols"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+      <label for="ivl">Obnova snímků</label>
+      <select id="ivl"><option value="30">30 s</option><option value="60" selected>1 min</option><option value="120">2 min</option><option value="300">5 min</option><option value="0">vypnuto</option></select>
+      <label for="mdl">Model teplot</label>
+      <select id="mdl"><option value="best_match">Open-Meteo automaticky</option><option value="chmi_aladin_seamless">ČHMÚ ALADIN (1 km)</option><option value="dwd_icon_d2">DWD ICON-D2 (2 km)</option></select>
+      <button id="rf">Obnovit vše</button>
+    </div>
+</section>
 <main id="grid"></main>
 <footer>Zdroj seznamu: rokytnice.com/cs/online-kamery. Obrazy patří provozovatelům kamer. Esc zavře zvětšení.</footer>
+</section>
 <script>
 {
 // t: live = iframe s přehrávačem, img = obnovovaný snímek, video = mp4 smyčka
@@ -179,15 +255,17 @@ const CAMLOC={'Panorama Lysá hora & Kotel':'centrum','Dolní náměstí':'dolni
  'Skiareál Koupaliště (Studenov)':'studD','Udatný – dolní stanice lanovky':'studD',
  'Udatný – horní stanice lanovky':'studH','Udatný – U Rokytky':'hdD','Skiareál Karbo (Rokytno)':'rokytno'};
 const TEMP={}; // loc id -> °C
+let WIND=null; // vítr na Lysé hoře (model)
 const fmt=v=>v==null||isNaN(v)?'–':(v>0?'+':'')+v.toFixed(1);
 
 async function loadModel(){
   const ks=Object.keys(LOCS), L=ks.map(k=>LOCS[k]);
-  const u='https://api.open-meteo.com/v1/forecast?current=temperature_2m&timezone=Europe%2FPrague&models='+encodeURIComponent(st.mdl||'best_match')
+  const u='https://api.open-meteo.com/v1/forecast?current=temperature_2m,wind_speed_10m,wind_gusts_10m,wind_direction_10m&wind_speed_unit=ms&timezone=Europe%2FPrague&models='+encodeURIComponent(st.mdl||'best_match')
    +'&latitude='+L.map(l=>l.lat).join(',')+'&longitude='+L.map(l=>l.lon).join(',')+'&elevation='+L.map(l=>l.e).join(',');
   const r=await fetch(u); if(!r.ok)throw new Error('Open-Meteo HTTP '+r.status);
   let j=await r.json(); if(!Array.isArray(j))j=[j];
   ks.forEach((k,i)=>TEMP[k]=j[i]?.current?.temperature_2m);
+  const cl=j[ks.indexOf('lysa')]?.current; WIND=cl?{v:cl.wind_speed_10m,g:cl.wind_gusts_10m,d:cl.wind_direction_10m,src:'model'}:null;
   if(ks.every(k=>TEMP[k]==null))throw new Error('model bez dat');
   return j[0]?.current?.time;
 }
@@ -197,13 +275,13 @@ const MEAS_URL='https://raw.githubusercontent.com/Dynomit51/rokytnice-webkamery/
 const MEAS_API='https://api.github.com/repos/Dynomit51/rokytnice-webkamery/contents/teploty.json?ref=main';
 const MEAS_LOC={dolni:'dolni',lysa:'lysa','chmi-dvor':'dvor'};
 const FRESH=90*60*1000; // měření starší než 90 min se nepoužije
-let MEAS=[], MODEL_BAK=null;
+let MEAS=[], MODEL_BAK=null, SKI=null, SKOLA=null;
 async function loadMeas(){
   // nejdřív GitHub API (vždy čerstvé), při limitu požadavků záloha na raw (cache až 5 min)
   let r=await fetch(MEAS_API,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}}).catch(()=>null);
   if(!r||!r.ok) r=await fetch(MEAS_URL+'?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error(r.status);
-  const jj=await r.json(); MODEL_BAK=jj.model||null;
+  const jj=await r.json(); MODEL_BAK=jj.model||null; SKI=jj.skiareal||null; SKOLA=jj.skola||null;
   MEAS=(jj.measured||[]).map(m=>({...m,dt:m.time?new Date(m.time):null,
     fresh:m.t!=null&&m.time&&Date.now()-new Date(m.time)<FRESH}));
 }
@@ -221,12 +299,14 @@ async function loadTemps(){
   if(mErr){ // záloha: model stažený skriptem na GitHubu
     const b=MODEL_BAK, bt=b&&new Date(b.time+'Z'), ok=b&&b.t&&Date.now()-bt<3*3600e3;
     ks0().forEach(k=>TEMP[k]=ok?b.t[k]??null:null);
+    WIND=ok&&b.wind_lysa?{...b.wind_lysa,src:'model'}:null;
     mMsg=ok?'Open-Meteo (záloha) '+bt.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'model nedostupný';
     console.warn('Open-Meteo z prohlížeče selhalo:',mErr);
   }
   msg.push(mMsg,measMsg);
   $('#tstat').textContent='· '+msg.join(' · ');
-  drawTable(); drawChart(); drawMap(); badges();
+  drawTable(); drawChart(); drawMap(); badges(); drawWind(); drawSki(); drawOverlays(); if(st.view==='school')drawSchool();
+  H24=null; if(st.tab==='h24')loadHist();
 }
 function rowsAll(){
   const hm=d=>d?d.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'';
@@ -298,9 +378,57 @@ function initMap(){
     d.innerHTML='<a href="http://mapy.com/" target="_blank"><img src="https://api.mapy.com/img/api/logo.svg" alt="Mapy.com"></a>';
     L.DomEvent.disableClickPropagation(d);return d}});
   new Logo().addTo(map);
+  // vrstvy mapy – zapínají/vypínají se v ovladači vpravo nahoře, volba se pamatuje
+  LG={temp:L.layerGroup(),lifts:L.layerGroup(),food:L.layerGroup(),cams:L.layerGroup(),wind:L.layerGroup()};
+  const NAMES={temp:'🌡 Teploty',lifts:'🚡 Lanovky a vleky',food:'🍺 Jídlo a pití',cams:'📷 Kamery',wind:'💨 Vítr'};
+  const on=Array.isArray(st.layers)?st.layers:['temp','lifts','wind'];
+  const ov={}; for(const k in LG){ov[NAMES[k]]=LG[k]; if(on.includes(k))LG[k].addTo(map)}
+  L.control.layers(null,ov,{collapsed:true,position:'topright'}).addTo(map);
+  const saveL=()=>{st.layers=Object.keys(LG).filter(k=>map.hasLayer(LG[k]));save()};
+  map.on('overlayadd overlayremove',saveL);
   map.fitBounds(Object.values(LOCS).map(l=>[l.lat,l.lon]),{padding:[20,60]});
   map.on('zoomend resize',drawMap);
-  drawMap();
+  drawMap(); drawOverlays();
+}
+let LG=null;
+const nrm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/lanova draha|vlek|lanovka|[.\-–]/g,' ').replace(/\s+/g,' ').trim();
+function liftState(n){ // stav lanovky/vleku podle webu skiareálu (shoda podle názvu)
+  const a=nrm(n); if(!a||!SKI||!SKI.lanovky)return null;
+  const f=SKI.lanovky.find(x=>{const b=nrm(x.n);return b&&(a===b||a.includes(b)||b.includes(a))});
+  return f?f.open:null;
+}
+async function drawOverlays(){
+  if(!map||!LG)return;
+  // vítr – šipka u stanice, kde se měří (Labská bouda), jinak model na Lysé hoře
+  LG.wind.clearLayers();
+  const wm=MEAS.find(m=>m.id==='chmi-labska'&&m.fresh&&m.wind&&m.wind.v!=null), w=wm?wm.wind:WIND;
+  if(w&&w.v!=null){
+    const pos=[50.7582,15.5000]; // nad Lysou horou, aby byla šipka vidět i v detailu Rokytnice
+    const html=`<div class="lbl-w">${w.d!=null?`<span style="display:inline-block;transform:rotate(${w.d+180}deg)">↑</span> `:''}${w.v.toFixed(0)} m/s${w.g!=null?` <small>nárazy ${w.g.toFixed(0)}</small>`:''}</div>`;
+    L.marker(pos,{icon:L.divIcon({html,className:'',iconSize:null,iconAnchor:[0,0]})})
+      .bindPopup(`<b>Vítr – ${wm?'naměřeno Labská bouda (ČHMÚ)':'model, Lysá hora'}</b><br>${w.v.toFixed(1)} m/s, nárazy ${w.g!=null?w.g.toFixed(1):'–'} m/s${w.d!=null?'<br>fouká od '+DIRS[Math.round(w.d/45)%8]:''}`).addTo(LG.wind);
+  }
+  // kamery – u místa, ke kterému kamera patří (poloha přibližná)
+  LG.cams.clearLayers();
+  const byLoc={}; CAMS.forEach((c,i)=>{const k=CAMLOC[c.n]; if(k&&LOCS[k])(byLoc[k]=byLoc[k]||[]).push(i)});
+  for(const [k,ids] of Object.entries(byLoc)){
+    const l=LOCS[k];
+    const pop=`<b>Kamery – ${esc(l.n)}</b>`+ids.map(i=>{const c=CAMS[i];
+      return `<div style="margin-top:6px">${esc(c.n)}${c.t==='img'?`<br><img src="${esc(bust(c.u))}" style="width:220px;max-width:100%;border-radius:4px" loading="lazy">`:''}<br><a href="#" data-cam="${i}" style="color:#3d7ab8">${c.t==='img'?'Zvětšit v záložce Kamery':'▶ Pustit živě v záložce Kamery'}</a></div>`}).join('');
+    L.marker([l.lat+0.0011,l.lon+0.0002],{icon:L.divIcon({html:`<div class="lbl-i">📷${ids.length>1?'<small>'+ids.length+'</small>':''}</div>`,className:'',iconSize:null,iconAnchor:[12,12]})})
+      .bindPopup(pop,{maxWidth:260}).addTo(LG.cams);
+  }
+  await getFood();
+  // jídlo a pití
+  LG.food.clearLayers();
+  const FI={restaurant:'🍽',pub:'🍺',bar:'🍸',biergarten:'🍺',cafe:'☕',fast_food:'🍔',bouda:'🏠',bufet:'🍲'};
+  FOOD.filter(x=>x.lat!=null).forEach(x=>L.marker([x.lat,x.lon],{icon:L.divIcon({html:`<div class="lbl-i">${FI[x.typ]||'🍴'}</div>`,className:'',iconSize:null,iconAnchor:[12,12]})})
+    .bindPopup(`<b>${esc(x.n)}</b><br>${esc(FTYP[x.typ]||'')}${x.adr?'<br>'+esc(x.adr):''}${x.pozn?'<br>'+esc(x.pozn):''}${x.tel?`<br><a href="tel:${esc(x.tel.replace(/\s/g,''))}">${esc(x.tel)}</a>`:''}`).addTo(LG.food));
+  // lanovky a vleky – zelená jezdí, červená stojí, šedá stav neznámý
+  LG.lifts.clearLayers();
+  LIFTS.forEach(x=>{const o=liftState(x.n), col=o===true?'#3fbf5f':o===false?'#e05a6a':'#8a99a6';
+    L.polyline(x.pts,{color:col,weight:x.typ==='chair_lift'||x.typ==='gondola'?5:3,opacity:.9,dashArray:x.typ==='chair_lift'||x.typ==='gondola'?null:'6 5'})
+      .bindPopup(`<b>${esc(x.n||'vlek')}</b><br>${x.typ==='chair_lift'?'sedačková lanovka':x.typ==='gondola'?'kabinková lanovka':'vlek'}<br>${o===true?'✅ v provozu':o===false?'⛔ mimo provoz':'stav neznámý'}`).addTo(LG.lifts)});
 }
 function drawMap(){
   if(!map)return;
@@ -311,7 +439,7 @@ function drawMap(){
     const icon=L.divIcon({html,className:'',iconSize:null,iconAnchor:[0,0]});
     const pop=`<b>${esc(l.n)}</b><br>${l.e} m n. m.<br>model: ${fmt(TEMP[k])} °C`+(m?`<br><b>naměřeno: ${fmt(m.t)} °C</b> (${m.dt.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})}, ${esc(m.src.replace(/ 0-.*/,''))})`:'')
       +(m&&m.snow!=null?`<br>sníh: ${m.snow} cm`:'');
-    if(mk[k]){mk[k].setIcon(icon);mk[k].setPopupContent(pop)} else mk[k]=L.marker([l.lat,l.lon],{icon}).bindPopup(pop).addTo(map);
+    if(mk[k]){mk[k].setIcon(icon);mk[k].setPopupContent(pop)} else mk[k]=L.marker([l.lat,l.lon],{icon}).bindPopup(pop).addTo(LG.temp);
   }
   // ostatní měřené body (stanice ČHMÚ, kamery Hydronet, Harrachov…)
   for(const m of MEAS){
@@ -321,14 +449,80 @@ function drawMap(){
     const icon=L.divIcon({html,className:'',iconSize:null,iconAnchor:[0,0]});
     const pop=`<b>${esc(m.name)}</b><br>${m.approx?'≈':''}${m.e??'?'} m n. m.<br>`+(ok?`<b>naměřeno: ${fmt(m.t)} °C</b> (${m.dt.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'})})`:'data nejsou aktuální')
       +(m.snow!=null?`<br>sníh: ${m.snow} cm`:'')+`<br><span style="color:#888">${esc(m.src.replace(/ 0-.*/,''))}</span>`;
-    if(mk2[m.id]){mk2[m.id].setIcon(icon);mk2[m.id].setPopupContent(pop)} else mk2[m.id]=L.marker([m.lat,m.lon],{icon}).bindPopup(pop).addTo(map);
+    if(mk2[m.id]){mk2[m.id].setIcon(icon);mk2[m.id].setPopupContent(pop)} else mk2[m.id]=L.marker([m.lat,m.lon],{icon}).bindPopup(pop).addTo(LG.temp);
   }
 }
 function showTab(t){
-  for(const [id,v] of [['tbMap','map'],['tbHora','hora'],['tbTab','tab']])$('#'+id).classList.toggle('on',t===v);
-  $('#map').style.display=t==='map'?'':'none'; $('#chart').style.display=t==='hora'?'':'none'; $('#tabwrap').style.display=t==='tab'?'':'none';
+  for(const [id,v] of [['tbMap','map'],['tbHora','hora'],['tbTab','tab'],['tb24','h24']])$('#'+id).classList.toggle('on',t===v);
+  $('#map').style.display=t==='map'?'':'none'; $('#chart').style.display=t==='hora'?'':'none'; $('#tabwrap').style.display=t==='tab'?'':'none'; $('#h24').style.display=t==='h24'?'':'none';
   st.tab=t; save();
-  if(t==='map'){initMap(); setTimeout(()=>map&&map.invalidateSize(),50)} else if(t==='hora') drawChart();
+  if(t==='map'){initMap(); setTimeout(()=>map&&map.invalidateSize(),50)} else if(t==='hora') drawChart(); else if(t==='h24') loadHist();
+}
+// ---- Vývoj teploty za 24 h: model Open-Meteo (Rokytnice dole, Lysá hora) + měření ČHMÚ ze skriptu ----
+const H24M=[{n:'Rokytnice 536 m (model)',lat:50.72905,lon:15.45053,e:536,c:'#ff9f5a',d:''},{n:'Lysá hora 1315 m (model)',lat:50.75314,lon:15.50714,e:1315,c:'#6fb3ff',d:''}];
+const H24S=[{id:'dolni',n:'Dolní nám. 536 m (kamera)',c:'#ff6b6b'},{id:'lysa',n:'Lysá hora 1294 m (kamera)',c:'#5ee0e0'},{id:'chmi-harr',n:'Harrachov 675 m (ČHMÚ)',c:'#ffd166'},{id:'chmi-dvor',n:'Dvoračky 1115 m (ČHMÚ)',c:'#9be38a'},{id:'chmi-labska',n:'Labská bouda 1320 m (ČHMÚ)',c:'#c9a7ff'}];
+let H24=null, H24t=0;
+async function loadHist(){
+  if(H24&&Date.now()-H24t<15*60e3){drawHist();return}
+  const ser=[];
+  try{
+    const u='https://api.open-meteo.com/v1/forecast?hourly=temperature_2m&past_hours=24&forecast_hours=1&timezone=GMT'
+      +'&latitude='+H24M.map(p=>p.lat).join(',')+'&longitude='+H24M.map(p=>p.lon).join(',')+'&elevation='+H24M.map(p=>p.e).join(',');
+    const r=await fetch(u); if(!r.ok)throw new Error(r.status); let j=await r.json(); if(!Array.isArray(j))j=[j];
+    j.forEach((x,i)=>ser.push({...H24M[i],dash:'6 4',pts:x.hourly.time.map((t,k)=>[new Date(t+'Z'),x.hourly.temperature_2m[k]]).filter(p=>p[1]!=null)}));
+  }catch(e){console.warn('24h model:',e)}
+  H24S.forEach(s=>{const m=MEAS.find(m=>m.id===s.id); if(m&&m.hist&&m.hist.length)ser.push({...s,pts:m.hist.map(p=>[new Date(p[0]+'Z'),p[1]])})});
+  H24=ser; H24t=Date.now(); drawHist();
+}
+function drawHist(){
+  const sv=$('#hist'), W=sv.clientWidth||600, H=sv.clientHeight||400; if(!H24)return;
+  const now=Date.now(), t0=now-24*3600e3, all=H24.flatMap(s=>s.pts.filter(p=>p[0]>=t0).map(p=>p[1]));
+  if(!all.length){sv.innerHTML='';$('#h24n').textContent='Data za posledních 24 h nejsou k dispozici.';return}
+  let lo=Math.floor(Math.min(...all,0)-1), hi=Math.ceil(Math.max(...all,0)+1);
+  const L=38,R=10,T=10,B=26, x=t=>L+(t-t0)/(now-t0)*(W-L-R), y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  let g='';
+  const st=(hi-lo)>12?4:2;
+  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#7fa8c9':'#26313a'}" stroke-width="${v===0?1.5:1}"/><text x="${L-6}" y="${y(v)+4}" fill="#8a99a6" font-size="11" text-anchor="end">${v}°</text>`;
+  const d0=new Date(t0); d0.setMinutes(0,0,0);
+  for(let t=d0.getTime()+3600e3;t<now;t+=3600e3){const h=new Date(t).getHours(); if(h%(W<500?6:3))continue;
+    g+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-B}" stroke="#1f2932"/><text x="${x(t)}" y="${H-8}" fill="#8a99a6" font-size="11" text-anchor="middle">${h}:00</text>`}
+  H24.forEach(s=>{const p=s.pts.filter(p=>p[0]>=t0); if(p.length<2)return;
+    g+=`<polyline fill="none" stroke="${s.c}" stroke-width="2.2" ${s.dash?`stroke-dasharray="${s.dash}"`:''} points="${p.map(q=>x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(' ')}"/>`;
+    const l=p[p.length-1]; g+=`<circle cx="${x(l[0])}" cy="${y(l[1])}" r="3.5" fill="${s.c}"/>`});
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`); sv.innerHTML=g;
+  $('#h24n').innerHTML='<div class="lgd">'+H24.map(s=>{const l=s.pts[s.pts.length-1];return `<span><i style="background:${s.c}${s.dash?';opacity:.75':''}"></i>${esc(s.n)}: <b>${fmt(l?.[1])} °C</b></span>`}).join('')+'</div>'
+    +'<div style="margin-top:4px">Čárkovaně = model Open-Meteo (přepočet na výšku), plnou čarou = měření (stanice ČHMÚ po 30 min se zpožděním cca 40 min; kamery podle toho, jak často běží stahovací skript). Zvýrazněná čára = 0 °C.</div>';
+}
+new ResizeObserver(()=>{if($('#h24').style.display!=='none')drawHist()}).observe($('#hist'));
+// ---- Vítr na Lysé hoře ----
+const DIRS=['severu','severovýchodu','východu','jihovýchodu','jihu','jihozápadu','západu','severozápadu'];
+function drawWind(){
+  const el=$('#wind'), w=WIND;
+  // naměřeno: profesionální stanice ČHMÚ Labská bouda (1320 m, cca 3 km od Lysé hory) – F průměr, Fmax náraz, D směr
+  const m=MEAS.find(m=>m.id==='chmi-labska'&&m.fresh&&m.wind&&m.wind.v!=null);
+  if(!w&&!m){el.innerHTML='';return}
+  const kmh=x=>x==null?'–':Math.round(x*3.6), ms=x=>x==null?'–':x.toFixed(0);
+  const main=m?{...m.wind}:w, v=main.v, g=main.g, d=main.d;
+  const lvl=(g>=20||v>=15)?3:(g>=14||v>=10)?2:1; // podle naměřeného, když je k dispozici
+  el.className=lvl>1?'w'+lvl:'';
+  const hm=m?.dt?m.dt.toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'';
+  el.innerHTML=(d!=null?`<div class="ar" style="transform:rotate(${d+180}deg)" title="vítr fouká ze směru ${Math.round(d)}°">↑</div>`:'')
+    +`<div><div class="ws">${m?`Vítr na hřebeni – naměřeno Labská bouda 1320 m (ČHMÚ, ${hm})`:'Vítr na Lysé hoře 1315 m – model'}</div>`
+    +`<div class="wv">${ms(v)} m/s <span class="ws">(${kmh(v)} km/h)</span>, nárazy ${ms(g)} m/s <span class="ws">(${kmh(g)} km/h)</span></div>`
+    +(d!=null?`<div class="ws">fouká od ${DIRS[Math.round(d/45)%8]}</div>`:'')
+    +(m&&w?`<div class="ws">Lysá hora – model Open-Meteo: ${ms(w.v)} m/s, nárazy ${ms(w.g)} m/s</div>`:'')
+    +(lvl===3?'<div class="wa">Velmi silný vítr – lanovky na hřebenu nejspíš stojí.</div>':lvl===2?'<div class="wa">Silný vítr – provoz lanovek může být omezen.</div>':'')
+    +'</div>';
+}
+// ---- Stav sjezdovek a lanovek (web Nahoru Resortu, stahuje skript) ----
+function drawSki(){
+  const el=$('#ski'); const k=SKI;
+  if(!k||!(k.sjezdovky||[]).length&&!(k.lanovky||[]).length){el.innerHTML='<div class="note">Stav zatím není k dispozici.</div>';return}
+  const op=a=>a.filter(x=>x.open).length, it=x=>`<span class="${x.open?'o':'z'}">${esc(x.n)}</span>`;
+  const age=k.time?Math.round((Date.now()-new Date(k.time))/60000):null;
+  el.innerHTML=`<div class="skh">Otevřeno: sjezdovky <b>${op(k.sjezdovky)}/${k.sjezdovky.length}</b> · lanovky a vleky <b>${op(k.lanovky)}/${k.lanovky.length}</b>${k.snih_cm?` · sníh ${k.snih_cm} cm`:''}</div>
+    <div class="sl"><h4>Sjezdovky</h4>${k.sjezdovky.map(it).join('')}<h4>Lanovky a vleky</h4>${k.lanovky.map(it).join('')}</div>
+    <div class="note" style="margin-top:6px">Podle webu <a href="${esc(k.url)}" target="_blank" rel="noopener" style="color:#8cc4ff">Nahoru Resortu</a>${age!=null?`, staženo před ${age<60?age+' min':Math.round(age/60)+' h'}`:''}. Provozovatel nemusí stav aktualizovat průběžně.</div>`;
 }
 // ---- Předpověď počasí (Yr / MET Norway, Locationforecast 2.0) ----
 // Jednoduchý GET z prohlížeče (podmínky api.met.no povolují u stránek s malým provozem; prohlížeč respektuje hlavičku Expires).
@@ -382,31 +576,42 @@ const bust=u=>u+(u.includes('?')?'&':'?')+'_t='+Date.now();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LBL={live:'LIVE',img:'snímek',video:'video'};
 const media=(c,big)=>c.t==='live'
-  ? `<iframe src="${esc(c.u)}" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`
+  ? `<iframe src="${esc(c.u)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
   : c.t==='video'
   ? `<video src="${esc(c.u)}" autoplay muted loop playsinline ${big?'controls':''}></video>`
   : `<img src="${esc(bust(c.u))}" alt="${esc(c.n)}" loading="lazy">`;
+// Živé kamery a video se nespouštějí samy (šetří data) – jen po klepnutí.
+const PLAY=`<div class="play" data-play><span>▶</span><small>Spustit živý přenos<br>(spotřebuje data)</small></div>`;
+const startCam=cam=>{if(cam.dataset.on)return;const c=CAMS[cam.dataset.i];cam.dataset.on=1;
+  cam.querySelector('.play')?.replaceWith(document.createRange().createContextualFragment(media(c,cam===big)));
+  const b=cam.querySelector('[data-pl]');if(b)b.textContent='■ Stop'};
+const stopCam=cam=>{if(!cam.dataset.on)return;delete cam.dataset.on;
+  cam.querySelector('iframe,video')?.replaceWith(document.createRange().createContextualFragment(PLAY));
+  const b=cam.querySelector('[data-pl]');if(b)b.textContent='▶ Spustit'};
 
-let st={flt:'all',cols:'3',ivl:'60',mdl:'best_match',tab:'map'};
+let st={flt:'all',cols:'3',ivl:'60',mdl:'best_match',tab:'map',fav:[]};
 try{Object.assign(st,JSON.parse(localStorage.getItem('kamery-rokytnice')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('kamery-rokytnice',JSON.stringify(st))}catch(e){}};
 
 function render(){
   big=null;document.body.style.overflow='';
   grid.style.setProperty('--cols',st.cols);
-  grid.innerHTML=CAMS.map((c,i)=>{
+  const fav=Array.isArray(st.fav)?st.fav:[];
+  const order=CAMS.map((c,i)=>i).sort((a,b)=>(fav.includes(CAMS[b].n)-fav.includes(CAMS[a].n))||a-b);
+  grid.innerHTML=order.map(i=>{const c=CAMS[i];
     if(st.flt==='live'&&c.t==='img')return'';
     if(st.flt==='img'&&c.t!=='img')return'';
-    return `<div class="cam" data-i="${i}">
-      <div class="view">${media(c)}<div class="err">Snímek se nepodařilo načíst</div></div>
-      <div class="bar"><span class="n" title="${esc(c.n)}">${esc(c.n)}</span>
+    return `<div class="cam${fav.includes(c.n)?' pin':''}" data-i="${i}">
+      <div class="view">${c.t==='img'?media(c):PLAY}<div class="err">Snímek se nepodařilo načíst</div></div>
+      <div class="bar"><button class="fav" data-fav title="${fav.includes(c.n)?'Odepnout':'Připnout nahoru'}">${fav.includes(c.n)?'★':'☆'}</button><span class="n" title="${esc(c.n)}">${esc(c.n)}</span>
         ${CAMLOC[c.n]?`<span class="tt" data-l="${CAMLOC[c.n]}" title="${esc(LOCS[CAMLOC[c.n]].n)} – model"></span>`:''}
         <span class="tag ${c.t==='live'?'live':''}">${LBL[c.t]}</span>
-        <button data-z="${i}">Zvětšit</button>
+        ${c.t!=='img'?'<button data-pl>▶ Spustit</button>':''}<button data-z="${i}">Zvětšit</button>
         <a href="${esc(c.p||c.u)}" target="_blank" rel="noopener">Zdroj</a></div>
       ${c.t==='img'?'<div class="ts">načteno —</div>':''}</div>`;
   }).join('');
   grid.querySelectorAll('.cam img').forEach(hookImg);
+  grid.querySelectorAll('.cam').forEach(el=>vis.observe(el));
   badges();
 }
 function hookImg(img){
@@ -414,8 +619,14 @@ function hookImg(img){
   img.onload=()=>{cam.classList.remove('bad');const t=cam.querySelector('.ts');if(t)t.textContent='načteno '+new Date().toLocaleTimeString('cs-CZ')};
   img.onerror=()=>cam.classList.add('bad');
 }
+// obnovují se jen snímky, které jsou na obrazovce, a jen když je stránka vidět
+const vis=new IntersectionObserver(es=>es.forEach(e=>{e.target.dataset.vis=e.isIntersecting?1:'';
+  if(e.isIntersecting&&e.target.dataset.stale){delete e.target.dataset.stale;refreshOne(e.target)}}),{rootMargin:'200px'});
+function refreshOne(el){const c=CAMS[el.dataset.i], img=el.querySelector('img'); if(img&&c.t==='img')img.src=bust(c.u)}
 function refreshImgs(){
+  if(document.hidden)return;
   grid.querySelectorAll('.cam').forEach(el=>{
+    if(!el.dataset.vis&&!el.classList.contains('big')){el.dataset.stale=1;return}
     const c=CAMS[el.dataset.i], img=el.querySelector('img');
     if(img&&c.t==='img')img.src=bust(c.u);
   });
@@ -435,27 +646,111 @@ function zoom(cam){
     f.dataset.src=f.src; f.src='about:blank';
   });
   const img=cam.querySelector('img'); if(img)img.src=bust(CAMS[cam.dataset.i].u);
+  if(CAMS[cam.dataset.i].t!=='img'){cam.dataset.zs=cam.dataset.on?'':'1';startCam(cam)}
 }
 function close(){
   if(!big)return;
   big.classList.remove('big'); document.body.style.overflow='';
-  big.querySelector('[data-z]').textContent='Zvětšit'; big=null;
+  big.querySelector('[data-z]').textContent='Zvětšit'; if(big.dataset.zs){delete big.dataset.zs;stopCam(big)} big=null;
   grid.querySelectorAll('.cam iframe[data-src]').forEach(f=>{f.src=f.dataset.src;delete f.dataset.src});
   grid.querySelectorAll('.cam video').forEach(v=>v.play().catch(()=>{}));
 }
 grid.addEventListener('click',e=>{
+  const pl=e.target.closest('[data-play],[data-pl]');
+  const fv=e.target.closest('[data-fav]');
+  if(fv){const n=CAMS[fv.closest('.cam').dataset.i].n;st.fav=Array.isArray(st.fav)?st.fav:[];
+    st.fav=st.fav.includes(n)?st.fav.filter(x=>x!==n):[...st.fav,n];save();close();render();return}
+  if(pl){const cam=pl.closest('.cam');if(cam.dataset.on&&pl.matches('[data-pl]'))stopCam(cam);else{startCam(cam);delete cam.dataset.zs}return}
   const b=e.target.closest('[data-z]');if(!b)return;
   const cam=b.closest('.cam'); big===cam?close():(close(),zoom(cam));
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#setb').onclick=()=>{const p=$('#setp'),o=p.hidden;p.hidden=!o;$('#setb').setAttribute('aria-expanded',o)};
+// při přepnutí do jiné aplikace/záložky se živé přenosy zastaví
+document.addEventListener('visibilitychange',()=>{if(document.hidden){close();grid.querySelectorAll('.cam[data-on]').forEach(stopCam)}
+  else{refreshImgs();loadTemps()}});
 
 for(const k of ['flt','cols','ivl','mdl']){
   $('#'+k).value=st[k];
   $('#'+k).onchange=e=>{st[k]=e.target.value;save();k==='ivl'?setTimer():k==='mdl'?loadTemps():render()};
 }
 $('#rf').onclick=()=>{render()};
-$('#tbMap').onclick=()=>showTab('map'); $('#tbHora').onclick=()=>showTab('hora'); $('#tbTab').onclick=()=>showTab('tab');
-render();setTimer();showTab(['hora','tab'].includes(st.tab)?st.tab:'map');
+$('#tbMap').onclick=()=>showTab('map'); $('#tbHora').onclick=()=>showTab('hora'); $('#tbTab').onclick=()=>showTab('tab'); $('#tb24').onclick=()=>showTab('h24');
+// ---- Restaurace a hospody (restaurace.json z OpenStreetMap, stahuje skript jednou denně) ----
+const FOOD_API='https://api.github.com/repos/Dynomit51/rokytnice-webkamery/contents/restaurace.json?ref=main';
+const FTYP={bufet:'horský bufet',bouda:'horská bouda',restaurant:'restaurace',pub:'hospoda',bar:'bar',cafe:'kavárna',fast_food:'rychlé občerstvení',biergarten:'pivní zahrádka'};
+const OHD={Mo:'po',Tu:'út',We:'st',Th:'čt',Fr:'pá',Sa:'so',Su:'ne',PH:'svátky',off:'zavřeno'};
+const KUCH={czech:'česká',regional:'regionální',italian:'italská',pizza:'pizza',burger:'burgery',coffee_shop:'káva',cake:'dorty',ice_cream:'zmrzlina',international:'mezinárodní',steak_house:'steaky',chinese:'čínská',vietnamese:'vietnamská',asian:'asijská',kebab:'kebab',sandwich:'sendviče',chicken:'kuřecí',fish:'ryby',german:'německá',crepe:'palačinky',breakfast:'snídaně',grill:'gril',local:'místní'};
+// ruční doplnění podniků, které v OpenStreetMap chybí (přidají se, jen když je tam nenajdeme)
+const FOOD_EXTRA=[{n:'Big Foot Garage',typ:'restaurant',lat:50.74461,lon:15.49685,adr:'hned za penzionem Švadlenka (Horní Domky)',pozn:'snídaně, obědy, večer gril a bar',key:/garage|garáž/i},
+  {n:'Horská bouda Dvoračky a restaurace Štumpovka',typ:'bouda',lat:50.74742,lon:15.51200,adr:'Rokytno 2 a 87 – Dvoračky, 1140 m, pod Lysou horou',pozn:'jídlo podává restaurace v sousedním horském hotelu Štumpovka',key:/dvoračk|štumpovk/i},
+  {n:'Bistro Dog in Dock',typ:'restaurant',q:'Dog in Dock Rokytnice nad Jizerou',adr:'u dolní stanice lanovky na Lysou horu (Horní Domky)',pozn:'nové bistro skiareálu Nahoru Resort',web:'https://rokytnice.nhr.cz/',key:/dog in dock/i},
+  {n:'Bufet U Zalomenýho',typ:'bufet',q:'U Zalomenýho Rokytnice nad Jizerou',adr:'u vleku Zalomený (Horní Domky)',pozn:'typický horský bufet s příjemnou atmosférou a krásným výhledem – lahvové pivo, gulášovka, čaj, panák',key:/zalomen/i},
+  {n:'Restaurace Kamínek',typ:'restaurant',lat:50.73687,lon:15.47719,adr:'Rokytno 154 – u dolní stanice lanovky Horní Domky (prodej skipasů), naproti přes potok',tel:'+420 720 983 033',web:'https://dvoracky.cz',key:/kamínek|kaminek/i}];
+let FOOD=null, foodF='all';
+let LIFTS=[], foodP=null;
+function getFood(){ // načte restaurace.json (podniky + lanovky z OSM) jen jednou
+  if(!foodP)foodP=(async()=>{
+    try{
+      let r=await fetch(FOOD_API,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}}).catch(()=>null);
+      if(!r||!r.ok) r=await fetch('restaurace.json?t='+Date.now(),{cache:'no-store'});
+      if(!r.ok)throw new Error(r.status);
+      const j=await r.json(); FOOD=j.items||[]; LIFTS=j.lifts||[];
+    }catch(e){FOOD=[]; FOOD.err=true}
+    FOOD_EXTRA.forEach(x=>{if(!FOOD.some(f=>x.key.test(f.n)))FOOD.push(x)}); FOOD.sort((a,b)=>a.n.localeCompare(b.n,'cs'));
+  })();
+  return foodP;
+}
+async function loadFood(){
+  await getFood(); drawFood();
+  if(FOOD.err)$('#food').insertAdjacentHTML('afterbegin','<div class="note">Seznam z OpenStreetMap se zatím nepodařilo načíst.</div>');
+}
+function drawFood(){
+  const f=FOOD.filter(x=>foodF==='all'||x.typ===foodF||(foodF==='pub'&&['pub','bar','biergarten'].includes(x.typ))||(foodF==='restaurant'&&['bouda','bufet'].includes(x.typ)));
+  if(!f.length){$('#food').textContent='Nic nenalezeno.';return}
+  const oh=t=>esc(t.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH|off)\b/g,m=>OHD[m]).replace(/;\s*/g,' · '));
+  $('#food').className=''; $('#food').innerHTML=f.map(x=>`<div class="fi"><div class="fn">${esc(x.n)}<span class="ft">${esc(FTYP[x.typ]||x.typ||'')}</span></div>`
+    +((x.adr||x.kuch||x.pozn)?`<div class="fd">${[x.adr,x.pozn,x.kuch&&('kuchyně: '+x.kuch.split(';').map(k=>KUCH[k.trim()]||k.trim().replace(/_/g,' ')).join(', '))].filter(Boolean).map(esc).join(' · ')}</div>`:'')
+    +(x.oh?`<div class="fd">🕒 ${oh(x.oh)}</div>`:'')
+    +`<div class="fl"><a href="${x.lat!=null?`https://mapy.com/fnc/v1/showmap?mapset=outdoor&center=${x.lon},${x.lat}&zoom=17&marker=true`:'https://mapy.com/fnc/v1/search?query='+encodeURIComponent(x.q||x.n)}" target="_blank" rel="noopener">📍 Mapa</a>`
+    +(x.tel?`<a href="tel:${esc(x.tel.replace(/\s/g,''))}">📞 ${esc(x.tel)}</a>`:'')
+    +(x.web&&/^https?:\/\//.test(x.web)?`<a href="${esc(x.web)}" target="_blank" rel="noopener">🌐 Web</a>`:'')
+    +`</div></div>`).join('');
+}
+document.querySelectorAll('.ftabs button').forEach(b=>b.onclick=()=>{foodF=b.dataset.f;document.querySelectorAll('.ftabs button').forEach(x=>x.classList.toggle('on',x===b));if(FOOD)drawFood()});
+// ---- Lyžařské školy (ruční seznam; zdroje: firmy.cz, CheckYeti, ČTK) ----
+const SCHOOLS=[ // jen školy u Nahoru Resortu (Horní Domky)
+ {n:'Lyžařská škola a Kids Club Horní Domky',adr:'Horní Rokytnice 702 – lobby u dolní stanice lanovky Horní Domky',pozn:'škola skiareálu (Nahoru Resort), půjčovna, dětský klub, kavárna',tel:'+420 739 066 161',web:'https://rokytnice.nhr.cz/skola',cenik:true},
+];
+function skolaCenik(){
+  const k=SKOLA; if(!k||!k.rows)return '<div class="note" style="margin-top:6px">Ceník se zatím nepodařilo stáhnout – <a href="https://rokytnice.nhr.cz/skola" target="_blank" rel="noopener" style="color:#8cc4ff">ceník na webu školy</a>.</div>';
+  const age=k.time?Math.round((Date.now()-new Date(k.time))/3600e3):null;
+  return `<div class="cw"><table><thead><tr>${k.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${k.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+    +`<div class="note" style="margin-top:4px">Ceník výuky podle webu školy${age!=null?`, staženo před ${age<1?'méně než hodinou':age+' h'}`:''}. Skipas v ceně uveden není – ověřte při rezervaci.</div>`;
+}
+function drawSchool(){
+  $('#school').innerHTML=SCHOOLS.map(x=>`<div class="fi"><div class="fn">${esc(x.n)}</div>`
+    +`<div class="fd">${esc(x.adr)}</div>`+(x.pozn?`<div class="fd">${esc(x.pozn)}</div>`:'')
+    +`<div class="fl"><a href="https://mapy.com/fnc/v1/search?query=${encodeURIComponent(x.n.replace(/ –.*/,'')+' Rokytnice nad Jizerou')}" target="_blank" rel="noopener">📍 Mapa</a>`
+    +(x.tel?`<a href="tel:${esc(x.tel.replace(/\s/g,''))}">📞 ${esc(x.tel)}</a>`:'')
+    +(x.web?`<a href="${esc(x.web)}" target="_blank" rel="noopener">🌐 Web</a>`:'')+`</div>`+(x.cenik?skolaCenik():'')+`</div>`).join('');
+}
+// ---- Záložky stránky (Teploty / Počasí / Sjezdovky / Kamery) ----
+function showView(v){
+  if(!['temp','wx','ski','cams','food','school','card'].includes(v))v='temp';
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  document.querySelectorAll('.vw').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
+  if(v!=='cams'){close();grid.querySelectorAll('.cam[data-on]').forEach(stopCam)} // živé přenosy mimo záložku Kamery neběží
+  st.view=v; save(); window.scrollTo(0,0);
+  if(v==='temp')showTab(['hora','tab','h24'].includes(st.tab)?st.tab:'map');
+  if(v==='cams')refreshImgs();
+  if(v==='food')loadFood();
+  if(v==='school')drawSchool();
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cam]');if(!a)return;e.preventDefault();
+  showView('cams');const cam=grid.querySelector(`.cam[data-i="${a.dataset.cam}"]`);if(cam){close();zoom(cam)}});
+render();setTimer();showView(st.view||'temp');
 loadForecast(); setInterval(loadForecast,60*60*1000);
 loadTemps(); setInterval(loadTemps,10*60*1000);
 }
