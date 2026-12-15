@@ -14,6 +14,7 @@ import io
 import json
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -181,8 +182,9 @@ def main():
     except Exception:
         old = {}
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    out = []
-    for sid, name, elev, lat, lon, approx, src, fn in SOURCES:
+
+    def one_src(item):
+        sid, name, elev, lat, lon, approx, src, fn = item
         rec = {"id": sid, "name": name, "e": elev, "lat": lat, "lon": lon, "approx": approx, "src": src}
         try:
             rec["t"] = fn()
@@ -194,8 +196,10 @@ def main():
             rec["t"] = prev.get("t")          # ponechá poslední dobrou hodnotu
             rec["time"] = prev.get("time")    # i s jejím časem, stránka pozná stáří
             rec["err"] = str(e)[:200]
-        out.append(rec)
-    for sid, wsi, name, elev, lat, lon in CHMI:
+        return rec
+
+    def one_chmi(item):
+        sid, wsi, name, elev, lat, lon = item
         rec = {"id": sid, "name": name, "e": elev, "lat": lat, "lon": lon, "src": "ČHMÚ " + wsi}
         try:
             rec["t"], rec["time"], snow = chmi_station(wsi)
@@ -206,10 +210,15 @@ def main():
             print(f"CHYBA {sid}: {e}", file=sys.stderr)
             prev = old.get(sid, {})
             rec["t"], rec["time"], rec["err"] = prev.get("t"), prev.get("time"), str(e)[:200]
-        out.append(rec)
+        return rec
+
+    # zdroje se stahují souběžně (pořadí ve výsledku zůstává)
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        f_model = ex.submit(model_temps)
+        out = list(ex.map(one_src, SOURCES)) + list(ex.map(one_chmi, CHMI))
     data = {"updated": now, "measured": out}
     try:
-        data["model"] = model_temps()
+        data["model"] = f_model.result()
         print("OK   model Open-Meteo")
     except Exception as e:
         print(f"CHYBA model: {e}", file=sys.stderr)

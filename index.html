@@ -194,11 +194,15 @@ async function loadModel(){
 const ks0=()=>Object.keys(LOCS);
 // naměřené teploty (teploty.json, plní GitHub Actions); id měření -> místo na hoře
 const MEAS_URL='https://raw.githubusercontent.com/Dynomit51/rokytnice-webkamery/main/teploty.json';
+const MEAS_API='https://api.github.com/repos/Dynomit51/rokytnice-webkamery/contents/teploty.json?ref=main';
 const MEAS_LOC={dolni:'dolni',lysa:'lysa','chmi-dvor':'dvor'};
 const FRESH=90*60*1000; // měření starší než 90 min se nepoužije
 let MEAS=[], MODEL_BAK=null;
 async function loadMeas(){
-  const r=await fetch(MEAS_URL+'?t='+Date.now(),{cache:'no-store'}); if(!r.ok)throw new Error(r.status);
+  // nejdřív GitHub API (vždy čerstvé), při limitu požadavků záloha na raw (cache až 5 min)
+  let r=await fetch(MEAS_API,{cache:'no-store',headers:{Accept:'application/vnd.github.raw+json'}}).catch(()=>null);
+  if(!r||!r.ok) r=await fetch(MEAS_URL+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status);
   const jj=await r.json(); MODEL_BAK=jj.model||null;
   MEAS=(jj.measured||[]).map(m=>({...m,dt:m.time?new Date(m.time):null,
     fresh:m.t!=null&&m.time&&Date.now()-new Date(m.time)<FRESH}));
