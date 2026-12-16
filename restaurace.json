@@ -1,17 +1,6 @@
 {
- "updated": "2026-12-15T15:10:11+00:00",
+ "updated": "2026-12-16T23:59:46+00:00",
  "items": [
-  {
-   "n": "7",
-   "typ": "restaurant",
-   "lat": 50.77499,
-   "lon": 15.42604,
-   "oh": null,
-   "tel": null,
-   "web": "https://www.pension7.cz",
-   "kuch": null,
-   "adr": null
-  },
   {
    "n": "Akuma",
    "typ": "restaurant",
@@ -35,164 +24,10 @@
    "adr": null
   },
   {
-   "n": "Bistro Studenov",
-   "typ": "fast_food",
-   "lat": 50.74847,
-   "lon": 15.44682,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Bufet",
-   "typ": "fast_food",
-   "lat": 50.70292,
-   "lon": 15.42924,
-   "oh": null,
-   "tel": null,
-   "web": "https://www.jablonec-krkonose.cz/bufet-na-namesti/",
-   "kuch": null,
-   "adr": "Jablonec nad Jizerou 402"
-  },
-  {
-   "n": "Bufet u Buřtochlamsta",
-   "typ": "fast_food",
-   "lat": 50.76998,
-   "lon": 15.43571,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Chaloupka",
-   "typ": "restaurant",
-   "lat": 50.77142,
-   "lon": 15.43118,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
    "n": "Chata Dvoračky",
    "typ": "bouda",
    "lat": 50.74742,
    "lon": 15.51217,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Chata Studenov",
-   "typ": "bouda",
-   "lat": 50.74836,
-   "lon": 15.44745,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Cukrárna Červinka",
-   "typ": "cafe",
-   "lat": 50.70395,
-   "lon": 15.4293,
-   "oh": null,
-   "tel": null,
-   "web": "https://www.jablonec-krkonose.cz/cukrarna-cervinka/",
-   "kuch": "pizza",
-   "adr": "Jablonec nad Jizerou 214"
-  },
-  {
-   "n": "Družba",
-   "typ": "restaurant",
-   "lat": 50.72183,
-   "lon": 15.48833,
-   "oh": null,
-   "tel": "+420 603 857 798",
-   "web": "https://www.druzba-rokytnice.cz/",
-   "kuch": null,
-   "adr": "Horní Rokytnice 400"
-  },
-  {
-   "n": "Fibich",
-   "typ": "restaurant",
-   "lat": 50.72327,
-   "lon": 15.48771,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Genziana Café",
-   "typ": "cafe",
-   "lat": 50.7286,
-   "lon": 15.46879,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": "Horní Rokytnice 476"
-  },
-  {
-   "n": "Hospůdka u Vocta",
-   "typ": "restaurant",
-   "lat": 50.72598,
-   "lon": 15.46582,
-   "oh": "Mo-Su 11:00-23:00",
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Hostinec u Zemánků",
-   "typ": "restaurant",
-   "lat": 50.7014,
-   "lon": 15.42613,
-   "oh": null,
-   "tel": null,
-   "web": "http://www.penzionuzemanku.cz",
-   "kuch": "regional",
-   "adr": "Jablonec nad Jizerou 571"
-  },
-  {
-   "n": "hotel Centrum",
-   "typ": "restaurant",
-   "lat": 50.77087,
-   "lon": 15.4332,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Hotel Helena",
-   "typ": "restaurant",
-   "lat": 50.72873,
-   "lon": 15.47231,
-   "oh": "Mo-Su 12:00-20:00",
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Hotel Prajsko",
-   "typ": "restaurant",
-   "lat": 50.70244,
-   "lon": 15.43081,
    "oh": null,
    "tel": null,
    "web": null,
@@ -208,17 +43,6 @@
    "tel": "+420 481 522 364",
    "web": "https://www.dvoracky.cz/cs/restaurace",
    "kuch": "regional",
-   "adr": null
-  },
-  {
-   "n": "Istanbul kebab",
-   "typ": "fast_food",
-   "lat": 50.77275,
-   "lon": 15.42916,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
    "adr": null
   },
   {
@@ -244,219 +68,10 @@
    "adr": null
   },
   {
-   "n": "Krakonos",
-   "typ": "restaurant",
-   "lat": 50.77415,
-   "lon": 15.4253,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Lesní Zátiší",
-   "typ": "restaurant",
-   "lat": 50.75549,
-   "lon": 15.45135,
-   "oh": "Mo-Sa 10:00-22:00; Su 10:00-20:00",
-   "tel": null,
-   "web": null,
-   "kuch": "regional",
-   "adr": null
-  },
-  {
-   "n": "Locale Friuli",
-   "typ": "restaurant",
-   "lat": 50.77403,
-   "lon": 15.42744,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
    "n": "Lovčenka",
    "typ": "restaurant",
    "lat": 50.74596,
    "lon": 15.48947,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Matula",
-   "typ": "restaurant",
-   "lat": 50.72699,
-   "lon": 15.46718,
-   "oh": "Mo-Su 17:00-22:00",
-   "tel": "+420 481 522397",
-   "web": "http://www.rokytnice.com/matula",
-   "kuch": "regional",
-   "adr": "Horní Rokytnice 625"
-  },
-  {
-   "n": "Mumlava bistro",
-   "typ": "fast_food",
-   "lat": 50.77048,
-   "lon": 15.44035,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Mumlavská Bouda",
-   "typ": "fast_food",
-   "lat": 50.77101,
-   "lon": 15.45246,
-   "oh": "Mo-Su 10:00-17:00",
-   "tel": "+420 739 028 060",
-   "web": null,
-   "kuch": "regional",
-   "adr": null
-  },
-  {
-   "n": "Na potoce",
-   "typ": "restaurant",
-   "lat": 50.72989,
-   "lon": 15.47189,
-   "oh": null,
-   "tel": "+420 776 698683",
-   "web": null,
-   "kuch": "regional",
-   "adr": "Horní Rokytnice 301"
-  },
-  {
-   "n": "Penzion Roxana",
-   "typ": "bouda",
-   "lat": 50.73527,
-   "lon": 15.44471,
-   "oh": null,
-   "tel": null,
-   "web": "http://www.rokytnice.com/roxana",
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Penzion Tesla",
-   "typ": "restaurant",
-   "lat": 50.77197,
-   "lon": 15.42684,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Pizzerie U Kouzelníka",
-   "typ": "restaurant",
-   "lat": 50.70571,
-   "lon": 15.4279,
-   "oh": "Mo-Fr 12:00-22:00;Sa-Su 15:00-22:00",
-   "tel": "+420 732 113 749",
-   "web": null,
-   "kuch": "italian_pizza",
-   "adr": "Jablonec nad Jizerou 430"
-  },
-  {
-   "n": "Pod Čerťákem",
-   "typ": "restaurant",
-   "lat": 50.76852,
-   "lon": 15.43493,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": "regional",
-   "adr": null
-  },
-  {
-   "n": "Provozní doba",
-   "typ": "fast_food",
-   "lat": 50.73065,
-   "lon": 15.47261,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Rejžák",
-   "typ": "bar",
-   "lat": 50.76457,
-   "lon": 15.44386,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": "Ryžoviště 682"
-  },
-  {
-   "n": "Restaurace autokemp Zátiší",
-   "typ": "restaurant",
-   "lat": 50.70915,
-   "lon": 15.42439,
-   "oh": null,
-   "tel": "+420 739 066 157",
-   "web": "https://www.autocampjablonec.com/",
-   "kuch": "regional",
-   "adr": "Jablonec nad Jizerou 643"
-  },
-  {
-   "n": "Restaurace Horský hotel Stráž",
-   "typ": "restaurant",
-   "lat": 50.71608,
-   "lon": 15.45178,
-   "oh": null,
-   "tel": null,
-   "web": "https://www.hotelstraz.cz/",
-   "kuch": null,
-   "adr": "Končiny 54"
-  },
-  {
-   "n": "Restaurace Kamenec",
-   "typ": "restaurant",
-   "lat": 50.70121,
-   "lon": 15.42321,
-   "oh": null,
-   "tel": null,
-   "web": "http://www.facebook.com/restaurace.kamenec",
-   "kuch": "pizza",
-   "adr": "Jablonec nad Jizerou 238"
-  },
-  {
-   "n": "Restaurace Krakonoš",
-   "typ": "restaurant",
-   "lat": 50.70451,
-   "lon": 15.42824,
-   "oh": null,
-   "tel": null,
-   "web": "https://www.breuer.cz/",
-   "kuch": "regional",
-   "adr": "Jablonec nad Jizerou 425"
-  },
-  {
-   "n": "Restaurace Pod Jasanem",
-   "typ": "restaurant",
-   "lat": 50.77229,
-   "lon": 15.43023,
-   "oh": "May-Sep Mo-Su 11:00-21:00; Oct-Apr Mo-Su 11:00-22:00",
-   "tel": "+420777279161",
-   "web": "https://www.podjasanem.cz/",
-   "kuch": "regional;local",
-   "adr": "Harrachov 641"
-  },
-  {
-   "n": "Restaurace Slunce",
-   "typ": "restaurant",
-   "lat": 50.77468,
-   "lon": 15.42662,
    "oh": null,
    "tel": null,
    "web": null,
@@ -475,61 +90,6 @@
    "adr": null
   },
   {
-   "n": "Restaurant Rezek-Jerusalem",
-   "typ": "restaurant",
-   "lat": 50.70629,
-   "lon": 15.51454,
-   "oh": "Fr,Sa 11:00-21:00, Su 11:00-17:00",
-   "tel": "+420 481582814",
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Roky",
-   "typ": "restaurant",
-   "lat": 50.72871,
-   "lon": 15.44964,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Roubenka",
-   "typ": "restaurant",
-   "lat": 50.77026,
-   "lon": 15.43366,
-   "oh": "Tu-We 16:00-22:00; Th-Su 12:00-22:00",
-   "tel": "+420 601 542 701",
-   "web": "https://roubenka-harrachov.cz/",
-   "kuch": "regional",
-   "adr": null
-  },
-  {
-   "n": "Sachrovka",
-   "typ": "fast_food",
-   "lat": 50.7277,
-   "lon": 15.47284,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Ski Bar",
-   "typ": "cafe",
-   "lat": 50.72935,
-   "lon": 15.47513,
-   "oh": "Mo-We 09:00-17:00; Th-Su 09:00-22:00",
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
    "n": "Skácelka",
    "typ": "restaurant",
    "lat": 50.74543,
@@ -539,61 +99,6 @@
    "web": "https://skacelka.cz",
    "kuch": null,
    "adr": "Horní Rokytnice 340"
-  },
-  {
-   "n": "Snekolend",
-   "typ": "restaurant",
-   "lat": 50.7275,
-   "lon": 15.45681,
-   "oh": "Fr,Sa 21:00-04:00",
-   "tel": "+420 736 610 252–1",
-   "web": "http://www.snekolend.cz",
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Sport Bar",
-   "typ": "pub",
-   "lat": 50.70308,
-   "lon": 15.42934,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": "Jablonec nad Jizerou 402"
-  },
-  {
-   "n": "Sportrelax 007",
-   "typ": "restaurant",
-   "lat": 50.76892,
-   "lon": 15.44351,
-   "oh": null,
-   "tel": null,
-   "web": "http://www.sportrelax-007.cz/",
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Srub U Lišáka",
-   "typ": "fast_food",
-   "lat": 50.77137,
-   "lon": 15.45158,
-   "oh": "Mo-Su 10:00-17:00",
-   "tel": null,
-   "web": null,
-   "kuch": "regional",
-   "adr": null
-  },
-  {
-   "n": "Stone",
-   "typ": "restaurant",
-   "lat": 50.77247,
-   "lon": 15.42675,
-   "oh": "Mo-Th 10:00-18:00; Fr-Sa 10:00-20:00; Su 10:00-18:00",
-   "tel": "+420 603 487 951",
-   "web": "https://www.restaurant-stone.cz/de/",
-   "kuch": null,
-   "adr": null
   },
   {
    "n": "Světlanka",
@@ -607,76 +112,10 @@
    "adr": "Horní domky 51"
   },
   {
-   "n": "Tady je Krakonošovo",
-   "typ": "fast_food",
-   "lat": 50.76567,
-   "lon": 15.50674,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": "international",
-   "adr": null
-  },
-  {
-   "n": "U Hajného Bedřicha",
-   "typ": "restaurant",
-   "lat": 50.77029,
-   "lon": 15.43451,
-   "oh": "Mo-Su 11:00-22:00",
-   "tel": null,
-   "web": null,
-   "kuch": "regional",
-   "adr": null
-  },
-  {
-   "n": "u Hásků",
-   "typ": "restaurant",
-   "lat": 50.71279,
-   "lon": 15.47595,
-   "oh": null,
-   "tel": null,
-   "web": "https://www.hasan.cz/",
-   "kuch": null,
-   "adr": "Františkov 42"
-  },
-  {
-   "n": "U Kroupů",
-   "typ": "pub",
-   "lat": 50.71864,
-   "lon": 15.4227,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "U Mojmira",
-   "typ": "restaurant",
-   "lat": 50.72639,
-   "lon": 15.46691,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
    "n": "U Sněhuláka",
    "typ": "fast_food",
    "lat": 50.73727,
    "lon": 15.4761,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "U Studny",
-   "typ": "restaurant",
-   "lat": 50.77419,
-   "lon": 15.42756,
    "oh": null,
    "tel": null,
    "web": null,
@@ -691,50 +130,6 @@
    "oh": "Tu-Su 11:00-22:00",
    "tel": "+420731459447",
    "web": "https://www.udatny.info/",
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "U Zastávky",
-   "typ": "restaurant",
-   "lat": 50.72717,
-   "lon": 15.45766,
-   "oh": "Mo-Su 11:00-22:00",
-   "tel": null,
-   "web": "https://www.korej.cz/",
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "V zelený",
-   "typ": "restaurant",
-   "lat": 50.72806,
-   "lon": 15.46883,
-   "oh": null,
-   "tel": null,
-   "web": null,
-   "kuch": "regional",
-   "adr": "Horní Rokytnice 375"
-  },
-  {
-   "n": "Varšavjanka",
-   "typ": "restaurant",
-   "lat": 50.77157,
-   "lon": 15.43049,
-   "oh": null,
-   "tel": null,
-   "web": "http://www.penzionvarsavjanka.cz/",
-   "kuch": null,
-   "adr": null
-  },
-  {
-   "n": "Čerťák",
-   "typ": "fast_food",
-   "lat": 50.76166,
-   "lon": 15.4299,
-   "oh": null,
-   "tel": null,
-   "web": null,
    "kuch": null,
    "adr": null
   }
