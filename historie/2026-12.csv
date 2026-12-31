@@ -977,3 +977,15 @@ cas_utc;id;nazev;vyska_m;teplota_c;cas_mereni_utc
 2026-12-31T03:29;chmi-labska;Labská bouda (ČHMÚ);1320;-2.7;2026-12-31T02:50
 2026-12-31T03:29;chmi-lucni;Luční bouda (ČHMÚ);1413;-2.4;2026-12-31T02:50
 2026-12-31T03:29;chmi-richtr;Richtrovy boudy (ČHMÚ);1222;-2.0;2026-12-31T02:10
+2026-12-31T11:27;harr-dole;Harrachov – areál;667;2.8;2026-12-31T11:27
+2026-12-31T11:27;certova;Čertova hora;1020;0.0;2026-12-31T11:27
+2026-12-31T11:27;hyd-rejdice;Rejdice;787;2.3;2026-12-31T11:27
+2026-12-31T11:27;hyd-jizerka;Jizerka (osada);861;1.2;2026-12-31T11:27
+2026-12-31T11:27;chmi-dvor;Dvoračky (ČHMÚ);1115;0.1;2026-12-31T10:50
+2026-12-31T11:27;chmi-harr;Harrachov (ČHMÚ);675;2.2;2026-12-31T10:50
+2026-12-31T11:27;chmi-desna;Desná, Souš (ČHMÚ);772;1.2;2026-12-31T10:50
+2026-12-31T11:27;chmi-prich;Příchovice (ČHMÚ);830;1.0;2026-12-31T10:10
+2026-12-31T11:27;chmi-jiz;Kořenov, Jizerka (ČHMÚ);858;1.2;2026-12-31T10:50
+2026-12-31T11:27;chmi-labska;Labská bouda (ČHMÚ);1320;-1.5;2026-12-31T10:50
+2026-12-31T11:27;chmi-lucni;Luční bouda (ČHMÚ);1413;-1.7;2026-12-31T10:50
+2026-12-31T11:27;chmi-richtr;Richtrovy boudy (ČHMÚ);1222;-1.0;2026-12-31T10:10
