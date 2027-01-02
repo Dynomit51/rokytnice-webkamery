@@ -82,3 +82,18 @@ cas_utc;id;nazev;vyska_m;teplota_c;cas_mereni_utc
 2027-01-02T09:00;chmi-labska;Labská bouda (ČHMÚ);1320;-4.7;2027-01-02T07:50
 2027-01-02T09:00;chmi-lucni;Luční bouda (ČHMÚ);1413;-4.7;2027-01-02T07:50
 2027-01-02T09:00;chmi-richtr;Richtrovy boudy (ČHMÚ);1222;-3.5;2027-01-02T07:10
+2027-01-02T16:04;dolni;Rokytnice – Dolní náměstí;536;0.4;2027-01-02T16:04
+2027-01-02T16:04;lysa;Lysá hora (Hydronet);1294;-3.9;2027-01-02T16:04
+2027-01-02T16:04;harr-dole;Harrachov – areál;667;0.3;2027-01-02T16:04
+2027-01-02T16:04;certova;Čertova hora;1020;-3.4;2027-01-02T16:04
+2027-01-02T16:04;hyd-kamenec;Kamenec (Jablonec n. J.);494;-0.1;2027-01-02T16:04
+2027-01-02T16:04;hyd-rejdice;Rejdice;787;-1.4;2027-01-02T16:04
+2027-01-02T16:04;hyd-jizerka;Jizerka (osada);861;-2.1;2027-01-02T16:04
+2027-01-02T16:04;chmi-dvor;Dvoračky (ČHMÚ);1115;-3.7;2027-01-02T15:50
+2027-01-02T16:04;chmi-harr;Harrachov (ČHMÚ);675;-0.7;2027-01-02T15:50
+2027-01-02T16:04;chmi-desna;Desná, Souš (ČHMÚ);772;-1.7;2027-01-02T15:50
+2027-01-02T16:04;chmi-prich;Příchovice (ČHMÚ);830;-1.8;2027-01-02T15:10
+2027-01-02T16:04;chmi-jiz;Kořenov, Jizerka (ČHMÚ);858;-2.0;2027-01-02T15:50
+2027-01-02T16:04;chmi-labska;Labská bouda (ČHMÚ);1320;-5.3;2027-01-02T15:50
+2027-01-02T16:04;chmi-lucni;Luční bouda (ČHMÚ);1413;-5.7;2027-01-02T15:50
+2027-01-02T16:04;chmi-richtr;Richtrovy boudy (ČHMÚ);1222;-4.5;2027-01-02T15:10
