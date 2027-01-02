@@ -69,3 +69,16 @@ cas_utc;id;nazev;vyska_m;teplota_c;cas_mereni_utc
 2027-01-02T02:08;chmi-labska;Labská bouda (ČHMÚ);1320;-3.6;2027-01-02T01:50
 2027-01-02T02:08;chmi-lucni;Luční bouda (ČHMÚ);1413;-4.0;2027-01-02T01:50
 2027-01-02T02:08;chmi-richtr;Richtrovy boudy (ČHMÚ);1222;-2.9;2027-01-02T01:10
+2027-01-02T09:00;dolni;Rokytnice – Dolní náměstí;536;0.9;2027-01-02T09:00
+2027-01-02T09:00;lysa;Lysá hora (Hydronet);1294;-4.1;2027-01-02T09:00
+2027-01-02T09:00;harr-dole;Harrachov – areál;667;-0.1;2027-01-02T09:00
+2027-01-02T09:00;certova;Čertova hora;1020;-3.1;2027-01-02T09:00
+2027-01-02T09:00;hyd-kamenec;Kamenec (Jablonec n. J.);494;0.4;2027-01-02T09:00
+2027-01-02T09:00;chmi-dvor;Dvoračky (ČHMÚ);1115;-3.1;2027-01-02T07:50
+2027-01-02T09:00;chmi-harr;Harrachov (ČHMÚ);675;-0.2;2027-01-02T07:50
+2027-01-02T09:00;chmi-desna;Desná, Souš (ČHMÚ);772;-1.2;2027-01-02T07:50
+2027-01-02T09:00;chmi-prich;Příchovice (ČHMÚ);830;-1.5;2027-01-02T07:10
+2027-01-02T09:00;chmi-jiz;Kořenov, Jizerka (ČHMÚ);858;-1.9;2027-01-02T07:50
+2027-01-02T09:00;chmi-labska;Labská bouda (ČHMÚ);1320;-4.7;2027-01-02T07:50
+2027-01-02T09:00;chmi-lucni;Luční bouda (ČHMÚ);1413;-4.7;2027-01-02T07:50
+2027-01-02T09:00;chmi-richtr;Richtrovy boudy (ČHMÚ);1222;-3.5;2027-01-02T07:10
